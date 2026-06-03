@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Contact Us | Trek Mate</title>
+    </head>
+
+    <body>
+
+        <header>
+            <div>
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
+            </div>
+
+            <div>
+                <h1>Trek Mate</h1>
+                <p><em>Explore the Himalayas with locals</em></p>
+            </div>
+        </header>
+
+        <section>
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
+        </section>
+
+        <nav>
+
+            <div>
+                <form action="{{ url_for('treks') }}" method="get">
+                    <input type="text"
+                           name="search"
+                           placeholder="Search treks...">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
+                <li><a href="{{ url_for('login') }}">Sign In</a></li>
+            </ul>
+
+        </nav>
+
+        <main>
+
+            <h2>Contact Us</h2>
+
+            <p>
+                Have a question about a trek, booking, equipment,
+                or difficulty level? We'd love to hear from you.
+            </p>
+
+            <form action="{{ url_for('contact') }}"
+                  method="post">
+
+                <p>
+                    <label for="name">
+                        Full Name
+                    </label>
+                    <br>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           required>
+                </p>
+
+                <p>
+                    <label for="email">
+                        Email Address
+                    </label>
+                    <br>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
+                </p>
+
+                <p>
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <br>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           required>
+                </p>
+
+                <p>
+                    <label for="subject">
+                        Subject
+                    </label>
+                    <br>
+
+                    <input type="text"
+                           id="subject"
+                           name="subject"
+                           required>
+                </p>
+
+                <p>
+                    <label for="question">
+                        Question
+                    </label>
+                    <br>
+
+                    <textarea id="question"
+                              name="question"
+                              rows="6"
+                              cols="50"
+                              required></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">
+                        Submit
+                    </button>
+                </p>
+
+            </form>
+
+        </main>
+
+        <footer>
+
+            <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
+            <p>&copy; Trek Mate</p>
+
+        </footer>
+
+    </body>
+</html>
