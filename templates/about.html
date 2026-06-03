@@ -8,7 +8,9 @@
 
         <header>
             <div>
-                <img src="../static/images/logo.png" alt="Trek Mate Logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
             </div>
 
             <div>
@@ -18,19 +20,24 @@
         </header>
 
         <section>
-            <img src="../static/images/banner.png" alt="Banner Image">
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
         </section>
 
         <nav>
             <div>
-                <input type="text" placeholder="Search treks...">
+                <form>
+                    <input type="text" placeholder="Search treks...">
+                    <button type="submit">Search</button>
+                </form>
             </div>
 
             <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="user_login.html">Login</a></li>
-                <li><a href="staff_login.html">Staff</a></li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
+                <li><a href="{{ url_for('login') }}">Sign In</a></li>
             </ul>
         </nav>
 
@@ -59,7 +66,7 @@
             </section>
 
             <section>
-                <h3>Why Join Trek Mate?</h3>
+                <h3>Why choose Trek Mate?</h3>
 
                 <ul>
                     <li>Guided treks led by experienced local experts</li>
@@ -73,52 +80,58 @@
             <section>
                 <h3>Our People</h3>
 
-                <table>
-                    <tr>
-                        <td>
-                            <img src="../static/images/founder.png"
-                                 alt="Founder"
-                                 width="150">
-                            <p><strong>Amit Sharma</strong></p>
-                            <p>Founder & Trek Leader</p>
-                            <p> Amit is the Founder & Trek Leader at Trek Mate. An ex-army officer, Amit was trained at the prestigious HAWS in Kashmir. He has led several army expeditions in the Himalayas, and started Trek Mate to engage locals in mountain tourism.</p>
-                        </td>
+                {% for member in staff %}
 
-                        <td width="50"></td>
+                <div>
+                    <img src="{{ url_for('static', filename='images/' ~ member.img) }}"
+                        alt="{{ member.name }}"
+                        width="150">
+                    <p>
+                        <strong>{{ member.name }} </strong>
+                    </p>
 
-                        <td>
-                            <img src="../static/images/op_man.png"
-                                 alt="Operations Manager"
-                                 width="150">
-                            <p><strong>Priya Lal</strong></p>
-                            <p>Operations Manager</p>
-                            <p>Priya is an avid mountaineer and trekker from Mandi, Himachal Pradesh. She has completed her mountaineering training at NIMAS Dirang, and led several expeditions for IMF including to Mount Nun in 2024. She has led several treks across the Himalayas in India and Nepal.</p>
-                        </td>
-                    </tr>
-                </table>
+                    <p>
+                        {{ member.position }}
+                    </p>
+
+                    <p>
+                        {{ member.description }}
+                    </p>
+
+                </div>
+
+                <br>
+
+                {% endfor %}
+
             </section>
 
             <section>
                 <h3>Reviews</h3>
 
-                <blockquote>
-                    "My first Himalayan trek was unforgettable. The guides were
-                    knowledgeable, friendly, and supportive throughout the trip."
-                    <br>
-                    <strong>— Rahul K.</strong>
-                </blockquote>
+                {% for review in reviews %}
 
                 <blockquote>
-                    "Excellent organization and amazing local knowledge.
-                    I will definitely trek with Trek Mate again."
+
+                    {{ review.message }}
+        
+                    <br><br>
+
+                    <strong> 
+                        - {{ review.user }}
+                    </strong>
+
                     <br>
-                    <strong>— Neha P.</strong>
+
+                    {{ review.trek_name }} | {{ review.month }}
+
                 </blockquote>
+
+                <br>
+
+                {% endfor %}
             </section>
-
         </main>
-
-    </body>
 
     <footer>
         <hr>
@@ -130,5 +143,7 @@
         <p>Mailing Address: 245, E-Block, Mall Road, Himachal Pradesh, India</p>
         <p>&copy; Trek Mate</p>
     </footer>
+
+    </body>
 
 </html>
