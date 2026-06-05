@@ -7,69 +7,185 @@
     <body>
 
         <header>
+
             <div>
-                <img src="../static/images/logo.png" alt="Trek Mate Logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
             </div>
 
             <div>
                 <h1>Trek Mate</h1>
                 <p><em>Explore the Himalayas with locals</em></p>
             </div>
+
         </header>
 
         <section>
-            <img src="../static/images/banner.png" alt="Banner Image">
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
         </section>
 
         <nav>
+
+            <div>
+                <form action="{{ url_for('treks') }}"
+                      method="get">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search treks...">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+            </div>
+
             <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="user_login.html">Login</a></li>
-                <li><a href="staff_login.html">Staff</a></li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('staff_login') }}">Staff Login</a></li>
             </ul>
+
         </nav>
 
         <main>
 
             <h2>New User Registration</h2>
 
-            <form action="#" method="post">
+            <p>
+                Create an account to book treks, manage your profile,
+                and view your booking history.
+            </p>
 
-                <label>First Name</label><br>
-                <input type="text" name="first_name" required>
+            <form action="{{ url_for('register') }}"
+                  method="post">
 
-                <br><br>
+                <p>
 
-                <label>Last Name</label><br>
-                <input type="text" name="last_name" required>
+                    <label for="first_name">
+                        First Name
+                    </label>
 
-                <br><br>
+                    <br>
 
-                <label>Email Address</label><br>
-                <input type="email" name="email" required>
+                    <input type="text"
+                           id="first_name"
+                           name="first_name"
+                           required>
 
-                <br><br>
+                </p>
 
-                <label>Phone Number</label><br>
-                <input type="tel" name="phone" required>
+                <p>
 
-                <br><br>
+                    <label for="last_name">
+                        Last Name
+                    </label>
 
-                <label>Username</label><br>
-                <input type="text" name="username" required>
+                    <br>
 
-                <br><br>
+                    <input type="text"
+                           id="last_name"
+                           name="last_name"
+                           required>
 
-                <label>Password</label><br>
-                <input type="password" name="password" required>
+                </p>
 
-                <br><br>
+                <p>
 
-                <label>Confirm Password</label><br>
-                <input type="password" name="confirm_password" required>
+                    <label for="email">
+                        Email Address
+                    </label>
 
-                <br><br>
+                    <br>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <br>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <br>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <br>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <br>
+
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <input type="checkbox"
+                           id="terms"
+                           name="terms"
+                           required>
+
+                    <label for="terms">
+                        I agree to the
+                        <a href="{{ url_for('terms') }}">
+                            Terms and Conditions
+                        </a>
+                    </label>
+
+                </p>
 
                 <button type="submit">
                     Register
@@ -80,15 +196,37 @@
             <br>
 
             <p>
+
                 Already have an account?
-                <a href="user_login.html">Login here</a>
+
+                <a href="{{ url_for('login') }}">
+                    Login Here
+                </a>
+
             </p>
 
         </main>
 
         <footer>
+
             <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
             <p>&copy; Trek Mate</p>
+
         </footer>
 
     </body>
