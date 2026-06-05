@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile | Trek Mate</title>
+</head>
+
+<body>
+
+<header>
+    <!-- Same Header -->
+</header>
+
+<section>
+    <img src="{{ url_for('static', filename='images/banner.png') }}"
+         width="100%">
+</section>
+
+<nav>
+    <!-- Same Nav -->
+</nav>
+
+<main>
+
+    <h2>Edit Profile</h2>
+
+    <form action="{{ url_for('edit_profile') }}"
+          method="post">
+
+        <h3>Personal Information</h3>
+
+        <p>
+            <label>First Name</label><br>
+            <input type="text"
+                   name="first_name"
+                   value="{{ user.first_name }}">
+        </p>
+
+        <p>
+            <label>Last Name</label><br>
+            <input type="text"
+                   name="last_name"
+                   value="{{ user.last_name }}">
+        </p>
+
+        <p>
+            <label>Email</label><br>
+            <input type="email"
+                   name="email"
+                   value="{{ user.email }}">
+        </p>
+
+        <p>
+            <label>Phone</label><br>
+            <input type="tel"
+                   name="phone"
+                   value="{{ user.phone }}">
+        </p>
+
+        <p>
+            <label>Address</label><br>
+            <textarea name="address">{{ user.address }}</textarea>
+        </p>
+
+        <p>
+            <label>Age</label><br>
+            <input type="number"
+                   name="age"
+                   value="{{ user.age }}">
+        </p>
+
+        <p>
+            <label>Gender</label><br>
+
+            <select name="gender">
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+            </select>
+
+        </p>
+
+        <h3>Fitness Information</h3>
+
+        <p>
+            <label>Height (cm)</label><br>
+            <input type="number"
+                   name="height"
+                   value="{{ user.height }}">
+        </p>
+
+        <p>
+            <label>Weight (kg)</label><br>
+            <input type="number"
+                   name="weight"
+                   value="{{ user.weight }}">
+        </p>
+
+        <p>
+            <label>Activities</label><br>
+            <textarea name="activities">{{ user.activities }}</textarea>
+        </p>
+
+        <p>
+            <label>Experience</label><br>
+            <textarea name="experience">{{ user.experience }}</textarea>
+        </p>
+
+        <h3>Account Information</h3>
+
+        <p>
+            <label>Username</label><br>
+            <input type="text"
+                   name="username"
+                   value="{{ user.username }}">
+        </p>
+
+        <p>
+            <label>New Password</label><br>
+            <input type="password"
+                   name="password">
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+</main>
+
+<footer>
+<hr>
+<h3>Trek Mate</h3>
+<p>Run by locals, for locals</p>
+</footer>
+
+</body>
+</html>
