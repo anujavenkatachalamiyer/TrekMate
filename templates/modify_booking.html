@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modify Booking | Trek Mate</title>
+</head>
+
+<body>
+
+<header>
+    <!-- Same Header -->
+</header>
+
+<section>
+    <img src="{{ url_for('static', filename='images/banner.png') }}"
+         width="100%">
+</section>
+
+<nav>
+    <!-- Same Nav -->
+</nav>
+
+<main>
+
+    <h2>Modify Booking</h2>
+
+    <p>
+        <strong>Trek:</strong>
+        {{ booking.trek_name }}
+    </p>
+
+    <form action="{{ url_for('modify_booking',
+                             booking_id=booking.booking_id) }}"
+          method="post">
+
+        <p>
+            <label>Participants</label><br>
+
+            <input type="number"
+                   name="participants"
+                   value="{{ booking.participants }}"
+                   min="1">
+        </p>
+
+        <p>
+
+            <label>Food Preference</label><br>
+
+            <select name="food_preference">
+
+                <option>Vegetarian</option>
+
+                <option>Non-Vegetarian</option>
+
+            </select>
+
+        </p>
+
+        <p>
+
+            <label>Offloading Service</label><br>
+
+            <select name="offloading">
+
+                <option>No</option>
+
+                <option>Yes</option>
+
+            </select>
+
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+    <br>
+
+    <form action="{{ url_for('cancel_booking',
+                             booking_id=booking.booking_id) }}"
+          method="post">
+
+        <button type="submit">
+            Cancel Booking
+        </button>
+
+    </form>
+
+</main>
+
+<footer>
+<hr>
+<h3>Trek Mate</h3>
+<p>Run by locals, for locals</p>
+</footer>
+
+</body>
+</html>
