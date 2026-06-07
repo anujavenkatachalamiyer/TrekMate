@@ -1,0 +1,106 @@
+<main>
+
+    <h2>Staff Dashboard</h2>
+
+    <p>
+        Welcome {{ staff.first_name }}!
+    </p>
+
+    <p>
+        <strong>Employee ID:</strong>
+        {{ staff.employee_id }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ staff.status }}
+    </p>
+
+    {% if staff.status != 'Approved' %}
+
+    <section>
+
+        <h3>Application Under Review</h3>
+
+        <p>
+            Your staff application is currently awaiting
+            administrator approval.
+
+            Dashboard functionality will become available
+            once your application has been approved.
+        </p>
+
+    </section>
+
+    {% else %}
+
+    <section>
+
+        <h3>Assigned Treks</h3>
+
+        {% if treks %}
+
+        <table border="1">
+
+            <tr>
+                <th>Trek ID</th>
+                <th>Trek Name</th>
+                <th>Start Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for trek in treks %}
+
+            <tr>
+
+                <td>{{ trek.trek_id }}</td>
+
+                <td>{{ trek.trek_name }}</td>
+
+                <td>{{ trek.start_date }}</td>
+
+                <td>{{ trek.status }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('staff_trek_details',
+                                         trek_id=trek.trek_id) }}">
+                        View Details
+                    </a>
+
+                    |
+
+                    <a href="{{ url_for('staff_participants',
+                                         trek_id=trek.trek_id) }}">
+                        Participants
+                    </a>
+
+                    |
+
+                    <a href="{{ url_for('staff_update_trek',
+                                         trek_id=trek.trek_id) }}">
+                        Update Trek
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No treks have been assigned to you yet.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</main>
