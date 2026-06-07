@@ -45,8 +45,10 @@
             </div>
 
             <ul>
-                <li><a href="{{ url_for('staff_dashboard') }}">Dashboard</a></li>
-                <li><a href="{{ url_for('staff_login') }}">Logout</a></li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
+                <li><a href="{{ url_for('login') }}">Logout</a></li>
             </ul>
 
         </nav>
@@ -82,11 +84,6 @@
                 <p>
                     <strong>Duration:</strong>
                     {{ trek.duration }} days
-                </p>
-
-                <p>
-                    <strong>Season:</strong>
-                    {{ trek.season }}
                 </p>
 
             </section>
@@ -150,7 +147,7 @@
 
                             <a href="{{ url_for('staff_update_trek',
                                                  slot_id=slot.slot_id) }}">
-                                Update
+                                Update Trek
                             </a>
 
                         </td>
@@ -175,7 +172,7 @@
 
             <section>
 
-                <h3>Quick Actions</h3>
+                <h3>Actions</h3>
 
                 <ul>
 
