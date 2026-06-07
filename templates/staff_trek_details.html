@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Assigned Trek Details | Trek Mate</title>
+    </head>
+
+    <body>
+
+        <header>
+
+            <div>
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
+            </div>
+
+            <div>
+                <h1>Trek Mate</h1>
+                <p><em>Explore the Himalayas with locals</em></p>
+            </div>
+
+        </header>
+
+        <section>
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
+        </section>
+
+        <nav>
+
+            <div>
+                <form action="{{ url_for('treks') }}"
+                      method="get">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search treks...">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+            </div>
+
+            <ul>
+                <li><a href="{{ url_for('staff_dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('staff_login') }}">Logout</a></li>
+            </ul>
+
+        </nav>
+
+        <main>
+
+            <h2>Assigned Trek Details</h2>
+
+            <section>
+
+                <img src="{{ url_for('static',
+                        filename='images/' ~ trek.image) }}"
+                     alt="{{ trek.trek_name }}"
+                     width="300">
+
+                <h3>{{ trek.trek_name }}</h3>
+
+                <p>
+                    <strong>Country:</strong>
+                    {{ trek.country }}
+                </p>
+
+                <p>
+                    <strong>Region:</strong>
+                    {{ trek.region }}
+                </p>
+
+                <p>
+                    <strong>Difficulty:</strong>
+                    {{ trek.difficulty }}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ trek.duration }} days
+                </p>
+
+                <p>
+                    <strong>Season:</strong>
+                    {{ trek.season }}
+                </p>
+
+            </section>
+
+            <hr>
+
+            <section>
+
+                <h3>Itinerary</h3>
+
+                <p>
+                    {{ trek.itinerary }}
+                </p>
+
+            </section>
+
+            <hr>
+
+            <section>
+
+                <h3>Your Assigned Departures</h3>
+
+                {% if slots %}
+
+                <table border="1">
+
+                    <tr>
+                        <th>Slot ID</th>
+                        <th>Start Date</th>
+                        <th>Capacity</th>
+                        <th>Booked</th>
+                        <th>Available Places</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                    {% for slot in slots %}
+
+                    <tr>
+
+                        <td>{{ slot.slot_id }}</td>
+
+                        <td>{{ slot.start_date }}</td>
+
+                        <td>{{ slot.capacity }}</td>
+
+                        <td>{{ slot.booked }}</td>
+
+                        <td>{{ slot.available_places }}</td>
+
+                        <td>{{ slot.status }}</td>
+
+                        <td>
+
+                            <a href="{{ url_for('staff_participants',
+                                                 slot_id=slot.slot_id) }}">
+                                Participants
+                            </a>
+
+                            |
+
+                            <a href="{{ url_for('staff_update_trek',
+                                                 slot_id=slot.slot_id) }}">
+                                Update
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+                {% else %}
+
+                <p>
+                    No departures have been assigned to you for this trek.
+                </p>
+
+                {% endif %}
+
+            </section>
+
+            <hr>
+
+            <section>
+
+                <h3>Quick Actions</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('staff_dashboard') }}">
+                            Back to Dashboard
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+        <footer>
+
+            <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
+            <p>&copy; Trek Mate</p>
+
+        </footer>
+
+    </body>
+
+</html>
