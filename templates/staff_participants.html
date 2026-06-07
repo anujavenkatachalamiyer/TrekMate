@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Assigned Trek Details | Trek Mate</title>
+    </head>
+
+    <body>
+
+        <header>
+
+            <div>
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
+            </div>
+
+            <div>
+                <h1>Trek Mate</h1>
+                <p><em>Explore the Himalayas with locals</em></p>
+            </div>
+
+        </header>
+
+        <section>
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
+        </section>
+
+        <nav>
+
+            <div>
+                <form action="{{ url_for('treks') }}"
+                      method="get">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search treks...">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+            </div>
+
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
+                <li><a href="{{ url_for('login') }}">Logout</a></li>
+            </ul>
+
+        </nav>
+
+        <main>
+
+            <h2>Participants</h2>
+
+            {% if assigned_slots %}
+
+                {% for slot in assigned_slots %}
+
+                    <section>
+
+                        <h3>
+                            {{ slot.trek_name }}
+                        </h3>
+
+                        <p>
+                            <strong>Departure Date:</strong>
+                            {{ slot.start_date }}
+                        </p>
+
+                        {% if slot.bookings %}
+
+                            <table border="1">
+
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>No. of Participants</th>
+                                    <th>Emergency Contact</th>
+                                    <th>Emergency Phone</th>
+                                    <th>Food Preference</th>
+                                    <th>Offloading</th>
+                                    <th>Status</th>
+                                </tr>
+
+                                {% for booking in slot.bookings %}
+
+                                    <tr>
+
+                                        <td>{{ booking.booking_id }}</td>
+
+                                        <td>
+                                            {{ booking.first_name }}
+                                            {{ booking.last_name }}
+                                        </td>
+
+                                        <td>{{ booking.email }}</td>
+
+                                        <td>{{ booking.phone }}</td>
+
+                                        <td>{{ booking.participants }}</td>
+
+                                        <td>{{ booking.emergency_contact }}</td>
+
+                                        <td>{{ booking.emergency_phone }}</td>
+
+                                        <td>{{ booking.food_preference }}</td>
+
+                                        <td>{{ booking.offloading }}</td>
+
+                                        <td>{{ booking.status }}</td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </table>
+
+                        {% else %}
+
+                            <p>
+                                No participants have booked this departure yet.
+                            </p>
+
+                        {% endif %}
+
+                    </section>
+
+                    <hr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No departures have been assigned to you.
+                </p>
+
+            {% endif %}
+
+            <section>
+
+                <h3>Actions</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('staff_dashboard') }}">
+                            Back to Dashboard
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+        <footer>
+
+            <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
+            <p>&copy; Trek Mate</p>
+
+        </footer>
+
+    </body>
+
+</html>
