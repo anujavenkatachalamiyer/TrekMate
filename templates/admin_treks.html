@@ -32,23 +32,6 @@
 
         <nav>
 
-            <div>
-
-                <form action="{{ url_for('admin_treks') }}"
-                      method="get">
-
-                    <input type="text"
-                           name="search"
-                           placeholder="Search treks...">
-
-                    <button type="submit">
-                        Search
-                    </button>
-
-                </form>
-
-            </div>
-
             <ul>
 
                 <li>
@@ -58,7 +41,7 @@
                 </li>
 
                 <li>
-                    <a href="{{ url_for('admin_login') }}">
+                    <a href="{{ url_for('logout') }}">
                         Logout
                     </a>
                 </li>
@@ -71,173 +54,88 @@
 
             <h2>Manage Treks</h2>
 
+            <p>
+
+                <a href="{{ url_for('admin_add_trek') }}">
+                    Add New Trek
+                </a>
+
+            </p>
+
             {% if treks %}
+
+            <table border="1">
+
+                <tr>
+
+                    <th>Trek ID</th>
+                    <th>Trek Name</th>
+                    <th>Country</th>
+                    <th>Region</th>
+                    <th>Duration</th>
+                    <th>Difficulty</th>
+                    <th>Season</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
 
                 {% for trek in treks %}
 
-                <section>
+                <tr>
 
-                    <h3>
-                        Trek ID: {{ trek.trek_id }}
-                    </h3>
+                    <td>
+                        {{ trek.trek_id }}
+                    </td>
 
-                    <form action="{{ url_for('admin_update_trek',
-                                             trek_id=trek.trek_id) }}"
-                          method="post">
+                    <td>
+                        {{ trek.trek_name }}
+                    </td>
 
-                        <p>
+                    <td>
+                        {{ trek.country }}
+                    </td>
 
-                            <label>Trek Name</label><br>
+                    <td>
+                        {{ trek.region }}
+                    </td>
 
-                            <input type="text"
-                                   name="trek_name"
-                                   value="{{ trek.trek_name }}"
-                                   required>
+                    <td>
+                        {{ trek.duration }} days
+                    </td>
 
-                        </p>
+                    <td>
+                        {{ trek.difficulty }}
+                    </td>
 
-                        <p>
+                    <td>
+                        {{ trek.season }}
+                    </td>
 
-                            <label>Country</label><br>
+                    <td>
+                        {{ trek.status }}
+                    </td>
 
-                            <input type="text"
-                                   name="country"
-                                   value="{{ trek.country }}"
-                                   required>
+                    <td>
 
-                        </p>
+                        <a href="{{ url_for('admin_edit_trek',
+                                            trek_id=trek.trek_id) }}">
+                            Edit
+                        </a>
 
-                        <p>
+                    </td>
 
-                            <label>Region</label><br>
-
-                            <input type="text"
-                                   name="region"
-                                   value="{{ trek.region }}"
-                                   required>
-
-                        </p>
-
-                        <p>
-
-                            <label>Duration (Days)</label><br>
-
-                            <input type="number"
-                                   name="duration"
-                                   value="{{ trek.duration }}"
-                                   required>
-
-                        </p>
-
-                        <p>
-
-                            <label>Difficulty</label><br>
-
-                            <select name="difficulty">
-
-                                <option value="Easy"
-                                    {% if trek.difficulty == 'Easy' %}
-                                    selected
-                                    {% endif %}>
-                                    Easy
-                                </option>
-
-                                <option value="Moderate"
-                                    {% if trek.difficulty == 'Moderate' %}
-                                    selected
-                                    {% endif %}>
-                                    Moderate
-                                </option>
-
-                                <option value="Difficult"
-                                    {% if trek.difficulty == 'Difficult' %}
-                                    selected
-                                    {% endif %}>
-                                    Difficult
-                                </option>
-
-                            </select>
-
-                        </p>
-
-                        <p>
-
-                            <label>Season</label><br>
-
-                            <input type="text"
-                                   name="season"
-                                   value="{{ trek.season }}">
-
-                        </p>
-
-                        <p>
-
-                            <label>Itinerary</label><br>
-
-                            <textarea name="itinerary"
-                                      rows="6"
-                                      cols="80">{{ trek.itinerary }}</textarea>
-
-                        </p>
-
-                        <p>
-
-                            <label>Image Filename</label><br>
-
-                            <input type="text"
-                                   name="image"
-                                   value="{{ trek.image }}">
-
-                        </p>
-
-                        <p>
-
-                            <label>Status</label><br>
-
-                            <select name="status">
-
-                                <option value="Open"
-                                    {% if trek.status == 'Open' %}
-                                    selected
-                                    {% endif %}>
-                                    Open
-                                </option>
-
-                                <option value="Closed"
-                                    {% if trek.status == 'Closed' %}
-                                    selected
-                                    {% endif %}>
-                                    Closed
-                                </option>
-
-                                <option value="Cancelled"
-                                    {% if trek.status == 'Cancelled' %}
-                                    selected
-                                    {% endif %}>
-                                    Cancelled
-                                </option>
-
-                            </select>
-
-                        </p>
-
-                        <button type="submit">
-                            Update Trek
-                        </button>
-
-                    </form>
-
-                </section>
-
-                <hr>
+                </tr>
 
                 {% endfor %}
 
+            </table>
+
             {% else %}
 
-                <p>
-                    No treks available.
-                </p>
+            <p>
+                No treks found.
+            </p>
 
             {% endif %}
 
