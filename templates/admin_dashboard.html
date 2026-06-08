@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Admin Dashboard | Trek Mate</title>
+    </head>
+
+    <body>
+
+        <header>
+
+            <div>
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
+            </div>
+
+            <div>
+                <h1>Trek Mate</h1>
+                <p><em>Explore the Himalayas with locals</em></p>
+            </div>
+
+        </header>
+
+        <section>
+
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
+
+        </section>
+
+        <nav>
+
+            <div>
+
+                <form action="{{ url_for('treks') }}"
+                      method="get">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search treks...">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="{{ url_for('home') }}">Home</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('about') }}">About Us</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('treks') }}">Upcoming Treks</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('staff_login') }}">Staff Login</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <main>
+
+            <h2>Administrator Dashboard</h2>
+
+            <section>
+
+                <p>
+
+                    <a href="{{ url_for('admin_treks') }}">
+                        Manage Treks
+                    </a>
+
+                </p>
+
+                <p>
+
+                    <a href="{{ url_for('admin_staff') }}">
+                        Manage Staff
+                    </a>
+
+                </p>
+
+                <p>
+
+                    <a href="{{ url_for('admin_users') }}">
+                        Manage Users
+                    </a>
+
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer>
+
+            <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
+            <p>&copy; Trek Mate</p>
+
+        </footer>
+
+    </body>
+
+</html>
