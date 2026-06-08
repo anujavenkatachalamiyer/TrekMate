@@ -1,104 +1,209 @@
-<main>
+<!DOCTYPE html>
+<html>
 
-    <h2>Add New Trek</h2>
+    <head>
+        <title>Add Trek | Trek Mate</title>
+    </head>
 
-    <form action="{{ url_for('admin_add_trek') }}"
-          method="post">
+    <body>
 
-        <p>
-            <label>Trek Name</label><br>
-            <input type="text"
-                   name="trek_name"
-                   required>
-        </p>
+        <header>
 
-        <p>
-            <label>Country</label><br>
-            <input type="text"
-                   name="country"
-                   required>
-        </p>
+            <div>
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Trek Mate Logo"
+                     width="120">
+            </div>
 
-        <p>
-            <label>Region</label><br>
-            <input type="text"
-                   name="region"
-                   required>
-        </p>
+            <div>
+                <h1>Trek Mate</h1>
+                <p><em>Explore the Himalayas with locals</em></p>
+            </div>
 
-        <p>
-            <label>Duration (Days)</label><br>
-            <input type="number"
-                   name="duration"
-                   required>
-        </p>
+        </header>
 
-        <p>
-            <label>Difficulty</label><br>
+        <section>
 
-            <select name="difficulty">
+            <img src="{{ url_for('static', filename='images/banner.png') }}"
+                 alt="Banner Image"
+                 width="100%">
 
-                <option value="Easy">
-                    Easy
-                </option>
+        </section>
 
-                <option value="Moderate">
-                    Moderate
-                </option>
+        <nav>
 
-                <option value="Difficult">
-                    Difficult
-                </option>
+            <ul>
 
-            </select>
-        </p>
+                <li>
+                    <a href="{{ url_for('admin_dashboard') }}">
+                        Dashboard
+                    </a>
+                </li>
 
-        <p>
-            <label>Image Filename</label><br>
-            <input type="text"
-                   name="image">
-        </p>
+                <li>
+                    <a href="{{ url_for('logout') }}">
+                        Logout
+                    </a>
+                </li>
 
-        <p>
-            <label>Status</label><br>
+            </ul>
 
-            <select name="status">
+        </nav>
 
-                <option value="Open">
-                    Open
-                </option>
+        <main>
 
-                <option value="Closed">
-                    Closed
-                </option>
+            <h2>Add New Trek</h2>
 
-            </select>
+            <form action="{{ url_for('admin_add_trek') }}"
+                  method="post">
 
-        </p>
+                <p>
 
-        <p>
-            <label>Itinerary</label><br>
+                    <label>Trek Name</label><br>
 
-            <textarea name="itinerary"
-                      rows="8"
-                      cols="80"></textarea>
+                    <input type="text"
+                           name="trek_name"
+                           required>
 
-        </p>
+                </p>
 
-        <button type="submit">
-            Create Trek
-        </button>
+                <p>
 
-    </form>
+                    <label>Country</label><br>
 
-    <br>
+                    <input type="text"
+                           name="country"
+                           required>
 
-    <p>
+                </p>
 
-        <a href="{{ url_for('admin_treks') }}">
-            Back to Manage Treks
-        </a>
+                <p>
 
-    </p>
+                    <label>Region</label><br>
 
-</main>
+                    <input type="text"
+                           name="region"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label>Duration (Days)</label><br>
+
+                    <input type="number"
+                           name="duration"
+                           required>
+
+                </p>
+
+                <p>
+
+                    <label>Difficulty</label><br>
+
+                    <select name="difficulty">
+
+                        <option value="Easy">
+                            Easy
+                        </option>
+
+                        <option value="Moderate">
+                            Moderate
+                        </option>
+
+                        <option value="Difficult">
+                            Difficult
+                        </option>
+
+                    </select>
+
+                </p>
+
+                <p>
+
+                    <label>Image Filename</label><br>
+
+                    <input type="text"
+                           name="image">
+
+                </p>
+
+                <p>
+
+                    <label>Status</label><br>
+
+                    <select name="status">
+
+                        <option value="Open">
+                            Open
+                        </option>
+
+                        <option value="Closed">
+                            Closed
+                        </option>
+
+                    </select>
+
+                </p>
+
+                <p>
+
+                    <label>Itinerary</label><br>
+
+                    <textarea name="itinerary"
+                              rows="8"
+                              cols="80"></textarea>
+
+                </p>
+
+                <button type="submit">
+                    Create Trek
+                </button>
+
+            </form>
+
+            <br>
+
+             <p>
+
+                <a href="{{ url_for('admin_edit_trek') }}">
+                    Add Slots
+                </a>
+
+            </p>
+
+            <p>
+
+                <a href="{{ url_for('admin_treks') }}">
+                    Back to Manage Treks
+                </a>
+
+            </p>
+
+        </main>
+
+        <footer>
+
+            <hr>
+
+            <h3>Trek Mate</h3>
+
+            <p>Run by locals, for locals</p>
+
+            <p>Email: contact@trekmate.com</p>
+
+            <p>Phone/WhatsApp: +91 9999999999</p>
+
+            <p>
+                Mailing Address:
+                245, E-Block, Mall Road,
+                Himachal Pradesh, India
+            </p>
+
+            <p>&copy; Trek Mate</p>
+
+        </footer>
+
+    </body>
+
+</html>
