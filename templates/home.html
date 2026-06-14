@@ -4,14 +4,14 @@
 
 {% block content %}
 
-    <section>
+    <div class="py-4">
         <h2>Run by locals, for locals</h2>
-        <p>
+        <p class="lead">
             Discover the beauty of the outdoors with locals.
             Whether you're a beginner or an experienced trekker,
             Trek Mate has the perfect trek for you.
         </p>
-        <a href="{{ url_for('treks') }}">Take me trekking!</a>
-    </section>
+        <a href="{{ url_for('treks') }}" class="btn btn-dark">Take me trekking!</a>
+    </div>
 
 {% endblock %}
