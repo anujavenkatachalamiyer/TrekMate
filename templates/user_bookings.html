@@ -1,129 +1,41 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Bookings | Trek Mate</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}My Bookings | Trek Mate{% endblock %}
 
-<header>
-    <div>
-        <img src="{{ url_for('static', filename='images/logo.png') }}"
-             alt="Trek Mate Logo"
-             width="120">
-    </div>
-
-    <div>
-        <h1>Trek Mate</h1>
-        <p><em>Explore the Himalayas with locals</em></p>
-    </div>
-</header>
-
-<section>
-    <img src="{{ url_for('static', filename='images/banner.png') }}"
-         alt="Banner Image"
-         width="100%">
-</section>
-
-<nav>
-
-    <div>
-        <form action="{{ url_for('treks') }}" method="get">
-            <input type="text"
-                   name="search"
-                   placeholder="Search treks...">
-
-            <button type="submit">Search</button>
-        </form>
-    </div>
-
-    <ul>
-        <li><a href="{{ url_for('home') }}">Home</a></li>
-        <li><a href="{{ url_for('about') }}">About Us</a></li>
-        <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-        <li><a href="{{ url_for('logout') }}">Logout</a></li>
-    </ul>
-
-</nav>
-
-<main>
+{% block content %}
 
     <h2>My Bookings</h2>
 
     <h3>Upcoming Treks</h3>
 
     {% for booking in upcoming_bookings %}
-
     <div>
-
         <h4>{{ booking.trek_name }}</h4>
-
         <p><strong>Location:</strong> {{ booking.country }}</p>
-
         <p><strong>Difficulty:</strong> {{ booking.difficulty }}</p>
-
         <p><strong>Start Date:</strong> {{ booking.start_date }}</p>
-
         <p><strong>End Date:</strong> {{ booking.end_date }}</p>
-
         <p><strong>Status:</strong> {{ booking.status }}</p>
-
-        <a href="{{ url_for('modify_booking',
-                            booking_id=booking.booking_id) }}">
-            Modify Booking
-        </a>
-
+        <a href="{{ url_for('modify_booking', booking_id=booking.booking_id) }}">Modify Booking</a>
     </div>
-
     <hr>
-
     {% endfor %}
 
     <h3>Past Treks</h3>
 
     {% for booking in past_bookings %}
-
     <div>
-
         <h4>{{ booking.trek_name }}</h4>
-
         <p><strong>Location:</strong> {{ booking.country }}</p>
-
         <p><strong>Difficulty:</strong> {{ booking.difficulty }}</p>
-
-        <p><strong>Dates:</strong>
-           {{ booking.start_date }} - {{ booking.end_date }}
-        </p>
-
-        <a href="{{ url_for('leave_review',
-                            booking_id=booking.booking_id) }}">
-            Leave Review
-        </a>
-
+        <p><strong>Dates:</strong> {{ booking.start_date }} - {{ booking.end_date }}</p>
+        <a href="{{ url_for('leave_review', booking_id=booking.booking_id) }}">Leave Review</a>
     </div>
-
     <hr>
-
     {% endfor %}
 
     <p>
-        <a href="{{ url_for('treks') }}">
-            Book Another Trek
-        </a>
+        <a href="{{ url_for('treks') }}">Book Another Trek</a>
     </p>
 
-</main>
-
-<footer>
-<hr>
-
-<h3>Trek Mate</h3>
-<p>Run by locals, for locals</p>
-<p>Email: contact@trekmate.com</p>
-<p>Phone/WhatsApp: +91 9999999999</p>
-<p>&copy; Trek Mate</p>
-
-</footer>
-
-</body>
-</html>
+{% endblock %}
