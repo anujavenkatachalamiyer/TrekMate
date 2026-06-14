@@ -4,30 +4,34 @@
 
 {% block content %}
 
-    <h2>Leave Review</h2>
+    <h2 class="mb-4">Leave Review</h2>
 
     <p><strong>Trek:</strong> {{ booking.trek_name }}</p>
 
-    <form action="{{ url_for('leave_review', booking_id=booking.booking_id) }}" method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <form action="{{ url_for('leave_review', booking_id=booking.booking_id) }}" method="post">
 
-        <p>
-            <label>Rating</label><br>
-            <select name="rating">
-                <option>5</option>
-                <option>4</option>
-                <option>3</option>
-                <option>2</option>
-                <option>1</option>
-            </select>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Rating</label>
+                    <select name="rating" class="form-select">
+                        <option>5</option>
+                        <option>4</option>
+                        <option>3</option>
+                        <option>2</option>
+                        <option>1</option>
+                    </select>
+                </div>
 
-        <p>
-            <label>Review</label><br>
-            <textarea name="message" rows="6" cols="60" required></textarea>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Review</label>
+                    <textarea name="message" rows="6" class="form-control" required></textarea>
+                </div>
 
-        <button type="submit">Submit Review</button>
+                <button type="submit" class="btn btn-dark">Submit Review</button>
 
-    </form>
+            </form>
+        </div>
+    </div>
 
 {% endblock %}
