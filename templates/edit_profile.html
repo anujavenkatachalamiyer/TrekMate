@@ -4,87 +4,91 @@
 
 {% block content %}
 
-    <h2>Edit Profile</h2>
+    <h2 class="mb-4">Edit Profile</h2>
 
-    <form action="{{ url_for('edit_profile') }}" method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <form action="{{ url_for('edit_profile') }}" method="post">
 
-        <h3>Personal Information</h3>
+                <h4 class="mb-3">Personal Information</h4>
 
-        <p>
-            <label>First Name</label><br>
-            <input type="text" name="first_name" value="{{ user.first_name }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" value="{{ user.first_name }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Last Name</label><br>
-            <input type="text" name="last_name" value="{{ user.last_name }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" value="{{ user.last_name }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Email</label><br>
-            <input type="email" name="email" value="{{ user.email }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" value="{{ user.email }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Phone</label><br>
-            <input type="tel" name="phone" value="{{ user.phone }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" name="phone" value="{{ user.phone }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Address</label><br>
-            <textarea name="address">{{ user.address }}</textarea>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control">{{ user.address }}</textarea>
+                </div>
 
-        <p>
-            <label>Age</label><br>
-            <input type="number" name="age" value="{{ user.age }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="number" name="age" value="{{ user.age }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Gender</label><br>
-            <select name="gender">
-                <option>Female</option>
-                <option>Male</option>
-                <option>Other</option>
-            </select>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <select name="gender" class="form-select">
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                    </select>
+                </div>
 
-        <h3>Fitness Information</h3>
+                <h4 class="mb-3">Fitness Information</h4>
 
-        <p>
-            <label>Height (cm)</label><br>
-            <input type="number" name="height" value="{{ user.height }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Height (cm)</label>
+                    <input type="number" name="height" value="{{ user.height }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Weight (kg)</label><br>
-            <input type="number" name="weight" value="{{ user.weight }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Weight (kg)</label>
+                    <input type="number" name="weight" value="{{ user.weight }}" class="form-control">
+                </div>
 
-        <p>
-            <label>Activities</label><br>
-            <textarea name="activities">{{ user.activities }}</textarea>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Activities</label>
+                    <textarea name="activities" class="form-control">{{ user.activities }}</textarea>
+                </div>
 
-        <p>
-            <label>Experience</label><br>
-            <textarea name="experience">{{ user.experience }}</textarea>
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Experience</label>
+                    <textarea name="experience" class="form-control">{{ user.experience }}</textarea>
+                </div>
 
-        <h3>Account Information</h3>
+                <h4 class="mb-3">Account Information</h4>
 
-        <p>
-            <label>Username</label><br>
-            <input type="text" name="username" value="{{ user.username }}">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" value="{{ user.username }}" class="form-control">
+                </div>
 
-        <p>
-            <label>New Password</label><br>
-            <input type="password" name="password">
-        </p>
+                <div class="mb-3">
+                    <label class="form-label">New Password</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
 
-        <button type="submit">Save Changes</button>
+                <button type="submit" class="btn btn-dark">Save Changes</button>
 
-    </form>
+            </form>
+        </div>
+    </div>
 
 {% endblock %}
