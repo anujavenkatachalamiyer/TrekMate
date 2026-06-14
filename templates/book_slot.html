@@ -1,253 +1,89 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Book Trek | Trek Mate</title>
-    </head>
+{% extends "base.html" %}
 
-    <body>
+{% block title %}Book Trek | Trek Mate{% endblock %}
 
-        <header>
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                     alt="Trek Mate Logo"
-                     width="120">
-            </div>
+{% block content %}
 
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
-        </header>
+    <h2>Book Trek</h2>
 
-        <section>
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                 alt="Banner Image"
-                 width="100%">
-        </section>
+    <section>
+        <h3>Trek Details</h3>
 
-        <nav>
+        <img src="{{ url_for('static', filename='images/' ~ trek.image) }}"
+             alt="{{ trek.trek_name }}"
+             width="300">
 
-            <div>
-                <form action="{{ url_for('treks') }}" method="get">
-                    <input type="text"
-                           name="search"
-                           placeholder="Search treks...">
-                    <button type="submit">Search</button>
-                </form>
-            </div>
+        <p><strong>Trek:</strong> {{ trek.trek_name }}</p>
+        <p><strong>Country:</strong> {{ trek.country }}</p>
+        <p><strong>Region:</strong> {{ trek.region }}</p>
+        <p><strong>Duration:</strong> {{ trek.duration }} days</p>
+        <p><strong>Difficulty:</strong> {{ trek.difficulty }}</p>
+        <p><strong>Departure Date:</strong> {{ slot.start_date }}</p>
+        <p><strong>Available Places:</strong> {{ slot.available_places }}</p>
+    </section>
 
-            <ul>
-                <li><a href="{{ url_for('home') }}">Home</a></li>
-                <li><a href="{{ url_for('about') }}">About Us</a></li>
-                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-                <li><a href="{{ url_for('login') }}">Sign In</a></li>
-            </ul>
+    <hr>
 
-        </nav>
+    <section>
+        <h3>Booking Information</h3>
 
-        <main>
+        <form action="{{ url_for('book_slot') }}" method="post">
 
-            <h2>Book Trek</h2>
-
-            <section>
-
-                <h3>Trek Details</h3>
-
-                <img src="{{ url_for('static',
-                     filename='images/' ~ trek.image) }}"
-                     alt="{{ trek.trek_name }}"
-                     width="300">
-
-                <p>
-                    <strong>Trek:</strong>
-                    {{ trek.trek_name }}
-                </p>
-
-                <p>
-                    <strong>Country:</strong>
-                    {{ trek.country }}
-                </p>
-
-                <p>
-                    <strong>Region:</strong>
-                    {{ trek.region }}
-                </p>
-
-                <p>
-                    <strong>Duration:</strong>
-                    {{ trek.duration }} days
-                </p>
-
-                <p>
-                    <strong>Difficulty:</strong>
-                    {{ trek.difficulty }}
-                </p>
-
-                <p>
-                    <strong>Departure Date:</strong>
-                    {{ slot.start_date }}
-                </p>
-
-                <p>
-                    <strong>Available Places:</strong>
-                    {{ slot.available_places }}
-                </p>
-
-            </section>
-
-            <hr>
-
-            <section>
-
-                <h3>Booking Information</h3>
-
-                <form action="{{ url_for('book_slot') }}"
-                      method="post">
-
-                    <input type="hidden"
-                           name="slot_id"
-                           value="{{ slot.slot_id }}">
-
-                    <p>
-                        <label for="participants">
-                            Number of Participants
-                        </label>
-                        <br>
-
-                        <input type="number"
-                               id="participants"
-                               name="participants"
-                               min="1"
-                               max="{{ slot.available_places }}"
-                               value="1"
-                               required>
-                    </p>
-
-                    <p>
-                        <label for="emergency_contact">
-                            Emergency Contact Name
-                        </label>
-                        <br>
-
-                        <input type="text"
-                               id="emergency_contact"
-                               name="emergency_contact"
-                               required>
-                    </p>
-
-                    <p>
-                        <label for="emergency_phone">
-                            Emergency Contact Number
-                        </label>
-                        <br>
-
-                        <input type="tel"
-                               id="emergency_phone"
-                               name="emergency_phone"
-                               required>
-                    </p>
-
-                    <p>
-
-                        <label for="offloading">
-                            Offloading Service
-                        </label>
-                        <br>
-
-                        <select id="offloading"
-                                name="offloading"
-                                required>
-
-                            <option value="">
-                                Select an Option
-                            </option>
-
-                            <option value="No">
-                                No Offloading Required
-                            </option>
-
-                            <option value="Yes">
-                                Offloading (maximum 2 bags, 10 kg each)
-                            </option>
-
-                         
-
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="food_preference">
-                            Food Preference
-                        </label>
-                        <br>
-
-                        <select id="food_preference"
-                                name="food_preference">
-
-                            <option value="Vegetarian">Vegetarian</option>
-                            <option value="Non-Vegetarian">Non-Vegetarian</option>
-
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="comments">
-                            Additional Notes
-                        </label>
-                        <br>
-
-                        <textarea id="comments"
-                                  name="comments"
-                                  rows="4"
-                                  cols="50"></textarea>
-                    </p>
-                    
-                    <p>
-
-                        <input type="checkbox"
-                            name="terms"
-                            required>
-
-                        I confirm that I have read the
-                        <a href="{{ url_for('terms') }}">
-                            Terms and Conditions
-                        </a>
-                        and understand the risks involved.
-
-                    </p>
-
-                    <button type="submit">
-                        Confirm Booking
-                    </button>
-
-                </form>
-
-            </section>
-
-        </main>
-
-        <footer>
-
-            <hr>
-
-            <h3>Trek Mate</h3>
-
-            <p>Run by locals, for locals</p>
-
-            <p>Email: contact@trekmate.com</p>
-
-            <p>Phone/WhatsApp: +91 9999999999</p>
+            <input type="hidden" name="slot_id" value="{{ slot.slot_id }}">
 
             <p>
-                Mailing Address:
-                245, E-Block, Mall Road,
-                Himachal Pradesh, India
+                <label for="participants">Number of Participants</label><br>
+                <input type="number"
+                       id="participants"
+                       name="participants"
+                       min="1"
+                       max="{{ slot.available_places }}"
+                       value="1"
+                       required>
             </p>
 
-            <p>&copy; Trek Mate</p>
+            <p>
+                <label for="emergency_contact">Emergency Contact Name</label><br>
+                <input type="text" id="emergency_contact" name="emergency_contact" required>
+            </p>
 
-        </footer>
+            <p>
+                <label for="emergency_phone">Emergency Contact Number</label><br>
+                <input type="tel" id="emergency_phone" name="emergency_phone" required>
+            </p>
 
-    </body>
+            <p>
+                <label for="offloading">Offloading Service</label><br>
+                <select id="offloading" name="offloading" required>
+                    <option value="">Select an Option</option>
+                    <option value="No">No Offloading Required</option>
+                    <option value="Yes">Offloading (maximum 2 bags, 10 kg each)</option>
+                </select>
+            </p>
 
-</html>
+            <p>
+                <label for="food_preference">Food Preference</label><br>
+                <select id="food_preference" name="food_preference">
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="comments">Additional Notes</label><br>
+                <textarea id="comments" name="comments" rows="4" cols="50"></textarea>
+            </p>
+
+            <p>
+                <input type="checkbox" name="terms" required>
+                I confirm that I have read the
+                <a href="{{ url_for('terms') }}">Terms and Conditions</a>
+                and understand the risks involved.
+            </p>
+
+            <button type="submit">Confirm Booking</button>
+
+        </form>
+    </section>
+
+{% endblock %}
