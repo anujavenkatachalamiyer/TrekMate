@@ -4,33 +4,38 @@
 
 {% block content %}
 
-    <h2>User Login</h2>
+    <h2 class="mb-4">User Login</h2>
 
-    <section>
-        <form action="{{ url_for('login') }}" method="post">
+    <div class="row">
+        <div class="col-md-4">
 
-            <p>
-                <label for="username"><strong>Username</strong></label><br>
-                <input type="text" id="username" name="username" required><br>
-                <a href="{{ url_for('recover_username') }}">Forgot Username?</a>
-            </p>
+            <form action="{{ url_for('login') }}" method="post">
 
-            <p>
-                <label for="password"><strong>Password</strong></label><br>
-                <input type="password" id="password" name="password" required><br>
-                <a href="{{ url_for('reset_password') }}">Forgot / Reset Password?</a>
-            </p>
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                    <div class="form-text">
+                        <a href="{{ url_for('recover_username') }}">Forgot Username?</a>
+                    </div>
+                </div>
 
-            <button type="submit">Login</button>
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-bold">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                    <div class="form-text">
+                        <a href="{{ url_for('reset_password') }}">Forgot / Reset Password?</a>
+                    </div>
+                </div>
 
-        </form>
+                <button type="submit" class="btn btn-dark">Login</button>
 
-        <br>
+            </form>
 
-        <p>
-            New User?
-            <a href="{{ url_for('register') }}">Register Here</a>
-        </p>
-    </section>
+            <hr>
+
+            <p>New User? <a href="{{ url_for('register') }}">Register Here</a></p>
+
+        </div>
+    </div>
 
 {% endblock %}
