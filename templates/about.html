@@ -4,68 +4,53 @@
 
 {% block content %}
 
-    <h2>About Us</h2>
+    <h2 class="mb-4">About Us</h2>
 
-    <section>
+    <section class="mb-4">
         <h3>Run by locals, for locals</h3>
-        <p>
-            Trek Mate was founded by a group of mountain lovers who
-            wanted to make trekking more accessible to everyone.
-            We believe that the best adventures are shared with the
-            people who know the mountains best — the local communities
-            who live among them.
-        </p>
-        <p>
-            Our goal is to connect trekkers with authentic outdoor
-            experiences while supporting local guides, homestays,
-            and businesses. Whether you're planning your first trek
-            or your next high-altitude adventure, Trek Mate has
-            something for you.
-        </p>
+        <p>Trek Mate was founded by a group of mountain lovers who wanted to make trekking more accessible to everyone. We believe that the best adventures are shared with the people who know the mountains best — the local communities who live among them.</p>
+        <p>Our goal is to connect trekkers with authentic outdoor experiences while supporting local guides, homestays, and businesses. Whether you're planning your first trek or your next high-altitude adventure, Trek Mate has something for you.</p>
     </section>
 
-    <section>
+    <section class="mb-4">
         <h3>Why choose Trek Mate?</h3>
-        <ul>
-            <li>Guided treks led by experienced local experts</li>
-            <li>Routes suitable for beginners and experienced trekkers</li>
-            <li>Affordable and community-focused adventures</li>
-            <li>Meet fellow outdoor enthusiasts</li>
-            <li>Safe and well-organized trekking experiences</li>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Guided treks led by experienced local experts</li>
+            <li class="list-group-item">Routes suitable for beginners and experienced trekkers</li>
+            <li class="list-group-item">Affordable and community-focused adventures</li>
+            <li class="list-group-item">Meet fellow outdoor enthusiasts</li>
+            <li class="list-group-item">Safe and well-organized trekking experiences</li>
         </ul>
     </section>
 
-    <section>
+    <section class="mb-4">
         <h3>Our People</h3>
-
-        {% for member in staff %}
-        <div>
-            <img src="{{ url_for('static', filename='images/' ~ member.img) }}"
-                 alt="{{ member.name }}"
-                 width="150">
-            <p><strong>{{ member.first_name }} {{ member.last_name }}</strong></p>
-            <p>{{ member.position }}</p>
-            <p>{{ member.description }}</p>
+        <div class="row">
+            {% for member in staff %}
+            <div class="col-md-3 mb-4 text-center">
+                <img src="{{ url_for('static', filename='images/' ~ member.img) }}"
+                     alt="{{ member.name }}"
+                     width="150"
+                     class="img-thumbnail mb-2">
+                <p><strong>{{ member.first_name }} {{ member.last_name }}</strong></p>
+                <p class="text-muted">{{ member.position }}</p>
+                <p>{{ member.description }}</p>
+            </div>
+            {% endfor %}
         </div>
-        <br>
-        {% endfor %}
-
     </section>
 
-    <section>
+    <section class="mb-4">
         <h3>Reviews</h3>
-
         {% for review in reviews %}
-        <blockquote>
-            {{ review.message }}
-            <br><br>
-            <strong>- {{ review.user }}</strong>
-            <br>
-            {{ review.trek_name }} | {{ review.month_year }}
+        <blockquote class="blockquote border-start ps-3 mb-4">
+            <p>{{ review.message }}</p>
+            <footer class="blockquote-footer">
+                {{ review.user }} —
+                {{ review.trek_name }} | {{ review.month_year }}
+            </footer>
         </blockquote>
-        <br>
         {% endfor %}
-
     </section>
 
 {% endblock %}
