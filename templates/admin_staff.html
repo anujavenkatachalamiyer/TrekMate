@@ -1,389 +1,153 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-    <head>
-        <title>Staff Management | Trek Mate</title>
-    </head>
+{% block title %}Staff Management | Trek Mate{% endblock %}
 
-    <body>
+{% block content %}
 
-        <header>
+    <h2>Staff Management</h2>
 
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                     alt="Trek Mate Logo"
-                     width="120">
-            </div>
+    <section>
+        <h3>Pending Approval</h3>
 
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
+        {% if pending_staff %}
 
-        </header>
-
-        <section>
-
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                 alt="Banner Image"
-                 width="100%">
-
-        </section>
-
-        <nav>
-
-            <div>
-
-                <form action="{{ url_for('treks') }}"
-                      method="get">
-
-                    <input type="text"
-                           name="search"
-                           placeholder="Search treks...">
-
-                    <button type="submit">
-                        Search
-                    </button>
-
-                </form>
-
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="{{ url_for('home') }}">Home</a>
-                </li>
-
-                <li>
-                    <a href="{{ url_for('about') }}">About Us</a>
-                </li>
-
-                <li>
-                    <a href="{{ url_for('treks') }}">Upcoming Treks</a>
-                </li>
-
-                <li>
-                    <a href="{{ url_for('admin_login') }}">Logout</a>
-                </li>
-
-            </ul>
-
-        </nav>
-                <main>
-
-            <h2>Staff Management</h2>
-
+            {% for staff in pending_staff %}
             <section>
 
-                <h3>Pending Approval</h3>
-
-                {% if pending_staff %}
-
-                    {% for staff in pending_staff %}
-
-                    <section>
-
-                        <h4>
-                            {{ staff.first_name }}
-                            {{ staff.last_name }}
-                        </h4>
-
-                        <p>
-                            <strong>Position:</strong>
-                            {{ staff.position }}
-                        </p>
-
-                        <p>
-                            <strong>Description:</strong><br>
-                            {{ staff.description }}
-                        </p>
-
-                        <hr>
-
-                        <h4>Basic Mountaineering Course</h4>
-
-                        <p>Completed: {{ staff.bmc_completed }}</p>
-                        <p>Institute: {{ staff.bmc_institute }}</p>
-                        <p>Year: {{ staff.bmc_year }}</p>
-                        <p>Grade: {{ staff.bmc_grade }}</p>
-
-                        <p>
-
-                            Certificate:
-
-                            {% if staff.bmc_certificate %}
-
-                            <a href="{{ url_for('static',
-                                                filename='uploads/' ~
-                                                staff.bmc_certificate) }}">
-                                View Certificate
-                            </a>
-
-                            {% else %}
-
-                            Not Uploaded
-
-                            {% endif %}
-
-                        </p>
-
-                        <hr>
-
-                        <h4>Advanced Mountaineering Course</h4>
-
-                        <p>Completed: {{ staff.amc_completed }}</p>
-                        <p>Institute: {{ staff.amc_institute }}</p>
-                        <p>Year: {{ staff.amc_year }}</p>
-                        <p>Grade: {{ staff.amc_grade }}</p>
-
-                        <p>
-
-                            Certificate:
-
-                            {% if staff.amc_certificate %}
-
-                            <a href="{{ url_for('static',
-                                                filename='uploads/' ~
-                                                staff.amc_certificate) }}">
-                                View Certificate
-                            </a>
-
-                            {% else %}
-
-                            Not Uploaded
-
-                            {% endif %}
-
-                        </p>
-
-                        <hr>
-
-                        <h4>Search & Rescue</h4>
-
-                        <p>Completed: {{ staff.sar_completed }}</p>
-                        <p>Institute: {{ staff.sar_institute }}</p>
-                        <p>Year: {{ staff.sar_year }}</p>
-                        <p>Grade: {{ staff.sar_grade }}</p>
-
-                        <p>
-
-                            Certificate:
-
-                            {% if staff.sar_certificate %}
-
-                            <a href="{{ url_for('static',
-                                                filename='uploads/' ~
-                                                staff.sar_certificate) }}">
-                                View Certificate
-                            </a>
-
-                            {% else %}
-
-                            Not Uploaded
-
-                            {% endif %}
-
-                        </p>
-
-                        <hr>
-
-                        <h4>Method of Instruction</h4>
-
-                        <p>Completed: {{ staff.moi_completed }}</p>
-                        <p>Institute: {{ staff.moi_institute }}</p>
-                        <p>Year: {{ staff.moi_year }}</p>
-                        <p>Grade: {{ staff.moi_grade }}</p>
-
-                        <p>
-
-                            Certificate:
-
-                            {% if staff.moi_certificate %}
-
-                            <a href="{{ url_for('static',
-                                                filename='uploads/' ~
-                                                staff.moi_certificate) }}">
-                                View Certificate
-                            </a>
-
-                            {% else %}
-
-                            Not Uploaded
-
-                            {% endif %}
-
-                        </p>
-
-                        <hr>
-
-                        <p>
-                            <strong>Other Certifications</strong>
-                            <br>
-                            {{ staff.other_certifications }}
-                        </p>
-
-                        <p>
-                            <strong>Experience</strong>
-                            <br>
-                            {{ staff.experience }}
-                        </p>
-
-                        <form action="{{ url_for('admin_approve_staff',
-                                                 staff_id=staff.staff_id) }}"
-                              method="post">
-
-                            <button type="submit">
-                                Approve
-                            </button>
-
-                        </form>
-
-                        <br>
-
-                        <form action="{{ url_for('admin_reject_staff',
-                                                 staff_id=staff.staff_id) }}"
-                              method="post">
-
-                            <button type="submit">
-                                Reject
-                            </button>
-
-                        </form>
-
-                    </section>
-
-                    <hr>
-
-                    {% endfor %}
-
-                {% else %}
-
-                    <p>
-                        No staff applications pending approval.
-                    </p>
-
-                {% endif %}
-
-            </section>
-
-            <hr>
-
-            <section>
-
-                <h3>Approved Staff</h3>
-
-                {% if approved_staff %}
-
-                <table border="1">
-
-                    <tr>
-
-                        <th>Employee ID</th>
-                        <th>Name</th>
-                        <th>Position</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-
-                    </tr>
-
-                    {% for staff in approved_staff %}
-
-                    <tr>
-
-                        <td>
-                            {{ staff.employee_id }}
-                        </td>
-
-                        <td>
-                            {{ staff.first_name }}
-                            {{ staff.last_name }}
-                        </td>
-
-                        <td>
-                            {{ staff.position }}
-                        </td>
-
-                        <td>
-                            {{ staff.status }}
-                        </td>
-
-                        <td>
-
-                            <form action="{{ url_for('admin_remove_staff',
-                                                     staff_id=staff.staff_id) }}"
-                                  method="post">
-
-                                <button type="submit">
-                                    Remove
-                                </button>
-
-                            </form>
-
-                            <br>
-
-                            <form action="{{ url_for('admin_blacklist_staff',
-                                                     staff_id=staff.staff_id) }}"
-                                  method="post">
-
-                                <button type="submit">
-                                    Blacklist
-                                </button>
-
-                            </form>
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </table>
-
-                {% else %}
-
-                <p>
-                    No approved staff.
+                <h4>{{ staff.first_name }} {{ staff.last_name }}</h4>
+                <p><strong>Position:</strong> {{ staff.position }}</p>
+                <p><strong>Description:</strong><br>{{ staff.description }}</p>
+
+                <hr>
+
+                <h4>Basic Mountaineering Course</h4>
+                <p>Completed: {{ staff.bmc_completed }}</p>
+                <p>Institute: {{ staff.bmc_institute }}</p>
+                <p>Year: {{ staff.bmc_year }}</p>
+                <p>Grade: {{ staff.bmc_grade }}</p>
+                <p>Certificate:
+                    {% if staff.bmc_certificate %}
+                        <a href="{{ url_for('static', filename='uploads/' ~ staff.bmc_certificate) }}">View Certificate</a>
+                    {% else %}
+                        Not Uploaded
+                    {% endif %}
                 </p>
 
-                {% endif %}
+                <hr>
+
+                <h4>Advanced Mountaineering Course</h4>
+                <p>Completed: {{ staff.amc_completed }}</p>
+                <p>Institute: {{ staff.amc_institute }}</p>
+                <p>Year: {{ staff.amc_year }}</p>
+                <p>Grade: {{ staff.amc_grade }}</p>
+                <p>Certificate:
+                    {% if staff.amc_certificate %}
+                        <a href="{{ url_for('static', filename='uploads/' ~ staff.amc_certificate) }}">View Certificate</a>
+                    {% else %}
+                        Not Uploaded
+                    {% endif %}
+                </p>
+
+                <hr>
+
+                <h4>Search & Rescue</h4>
+                <p>Completed: {{ staff.sar_completed }}</p>
+                <p>Institute: {{ staff.sar_institute }}</p>
+                <p>Year: {{ staff.sar_year }}</p>
+                <p>Grade: {{ staff.sar_grade }}</p>
+                <p>Certificate:
+                    {% if staff.sar_certificate %}
+                        <a href="{{ url_for('static', filename='uploads/' ~ staff.sar_certificate) }}">View Certificate</a>
+                    {% else %}
+                        Not Uploaded
+                    {% endif %}
+                </p>
+
+                <hr>
+
+                <h4>Method of Instruction</h4>
+                <p>Completed: {{ staff.moi_completed }}</p>
+                <p>Institute: {{ staff.moi_institute }}</p>
+                <p>Year: {{ staff.moi_year }}</p>
+                <p>Grade: {{ staff.moi_grade }}</p>
+                <p>Certificate:
+                    {% if staff.moi_certificate %}
+                        <a href="{{ url_for('static', filename='uploads/' ~ staff.moi_certificate) }}">View Certificate</a>
+                    {% else %}
+                        Not Uploaded
+                    {% endif %}
+                </p>
+
+                <hr>
+
+                <p><strong>Other Certifications</strong><br>{{ staff.other_certifications }}</p>
+                <p><strong>Experience</strong><br>{{ staff.experience }}</p>
+
+                <form action="{{ url_for('admin_approve_staff', staff_id=staff.staff_id) }}" method="post">
+                    <button type="submit">Approve</button>
+                </form>
+
+                <br>
+
+                <form action="{{ url_for('admin_reject_staff', staff_id=staff.staff_id) }}" method="post">
+                    <button type="submit">Reject</button>
+                </form>
 
             </section>
-
-            <br>
-
-            <p>
-
-                <a href="{{ url_for('admin_dashboard') }}">
-                    Back to Dashboard
-                </a>
-
-            </p>
-
-        </main>
-
-        <footer>
-
             <hr>
+            {% endfor %}
 
-            <h3>Trek Mate</h3>
+        {% else %}
+            <p>No staff applications pending approval.</p>
+        {% endif %}
 
-            <p>Run by locals, for locals</p>
+    </section>
 
-            <p>Email: contact@trekmate.com</p>
+    <hr>
 
-            <p>Phone/WhatsApp: +91 9999999999</p>
+    <section>
+        <h3>Approved Staff</h3>
 
-            <p>
-                Mailing Address:
-                245, E-Block, Mall Road,
-                Himachal Pradesh, India
-            </p>
+        {% if approved_staff %}
+        <table border="1">
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
 
-            <p>&copy; Trek Mate</p>
+            {% for staff in approved_staff %}
+            <tr>
+                <td>{{ staff.employee_id }}</td>
+                <td>{{ staff.first_name }} {{ staff.last_name }}</td>
+                <td>{{ staff.position }}</td>
+                <td>{{ staff.status }}</td>
+                <td>
+                    <form action="{{ url_for('admin_remove_staff', staff_id=staff.staff_id) }}" method="post">
+                        <button type="submit">Remove</button>
+                    </form>
+                    <br>
+                    <form action="{{ url_for('admin_blacklist_staff', staff_id=staff.staff_id) }}" method="post">
+                        <button type="submit">Blacklist</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
 
-        </footer>
+        </table>
 
-    </body>
+        {% else %}
+            <p>No approved staff.</p>
+        {% endif %}
 
-</html>
+    </section>
+
+    <br>
+
+    <p>
+        <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    </p>
+
+{% endblock %}
