@@ -1,181 +1,98 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
-    <head>
-        <title>Terms and Conditions | Trek Mate</title>
-    </head>
+{% block title %}Terms and Conditions | Trek Mate{% endblock %}
 
-```
-<body>
+{% block content %}
 
-    <header>
-        <div>
-            <img src="{{ url_for('static', filename='images/logo.png') }}"
-                 alt="Trek Mate Logo"
-                 width="120">
-        </div>
-
-        <div>
-            <h1>Trek Mate</h1>
-            <p><em>Explore the Himalayas with locals</em></p>
-        </div>
-    </header>
+    <h2>Terms and Conditions</h2>
 
     <section>
-        <img src="{{ url_for('static', filename='images/banner.png') }}"
-             alt="Banner Image"
-             width="100%">
-    </section>
 
-    <nav>
-
-        <div>
-            <form action="{{ url_for('treks') }}" method="get">
-                <input type="text"
-                       name="search"
-                       placeholder="Search treks...">
-                <button type="submit">Search</button>
-            </form>
-        </div>
-
-        <ul>
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('about') }}">About Us</a></li>
-            <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-            <li><a href="{{ url_for('login') }}">Sign In</a></li>
-        </ul>
-
-    </nav>
-
-    <main>
-
-        <h2>Terms and Conditions</h2>
-
-        <section>
-
-            <h3>1. Booking Policy</h3>
-
-            <p>
-                All trek bookings are subject to availability.
-                A booking is considered confirmed only after
-                successful registration and payment.
-            </p>
-
-            <h3>2. Fitness Requirements</h3>
-
-            <p>
-                Participants are responsible for ensuring that
-                they possess the physical fitness required for
-                their chosen trek. Trek Mate reserves the right
-                to refuse participation if a trek leader believes
-                that continuing may pose a risk to the participant
-                or the group.
-            </p>
-
-            <h3>3. Medical Conditions</h3>
-
-            <p>
-                Participants must disclose any medical conditions,
-                allergies, injuries, or medications that may affect
-                their ability to participate safely in a trek.
-            </p>
-
-            <h3>4. Trek Itinerary</h3>
-
-            <p>
-                Trek Mate may modify routes, schedules, campsites,
-                or itineraries due to weather conditions, safety
-                concerns, natural disasters, government regulations,
-                or other circumstances beyond our control.
-            </p>
-
-            <h3>5. Equipment Responsibility</h3>
-
-            <p>
-                Participants are responsible for bringing the
-                required clothing and equipment unless rental
-                equipment has been arranged through Trek Mate.
-            </p>
-
-            <h3>6. Offloading Service</h3>
-
-            <p>
-                Offloading services are subject to availability.
-                Offloaded baggage must not exceed the weight limits
-                specified during booking.
-            </p>
-
-            <h3>7. Cancellation Policy</h3>
-
-            <p>
-                Cancellation requests must be submitted before
-                the trek departure date. Refunds, if applicable,
-                will be processed according to Trek Mate's
-                cancellation policy.
-            </p>
-
-            <h3>8. Safety and Risk Acknowledgement</h3>
-
-            <p>
-                Trekking involves inherent risks including but not
-                limited to falls, altitude sickness, weather-related
-                hazards, wildlife encounters, and transportation
-                delays. By participating, trekkers acknowledge
-                these risks and agree to follow the instructions
-                of Trek Mate staff and guides.
-            </p>
-
-            <h3>9. Photography</h3>
-
-            <p>
-                Trek Mate may use photographs taken during treks
-                for promotional purposes unless participants
-                specifically request otherwise.
-            </p>
-
-            <h3>10. Privacy</h3>
-
-            <p>
-                Personal information collected during registration
-                will be used solely for trek management, safety,
-                communication, and operational purposes.
-            </p>
-
-            <h3>11. Acceptance of Terms</h3>
-
-            <p>
-                By booking a trek through Trek Mate, participants
-                confirm that they have read, understood, and agreed
-                to these Terms and Conditions.
-            </p>
-
-        </section>
-
-    </main>
-
-    <footer>
-
-        <hr>
-
-        <h3>Trek Mate</h3>
-
-        <p>Run by locals, for locals</p>
-
-        <p>Email: contact@trekmate.com</p>
-
-        <p>Phone/WhatsApp: +91 9999999999</p>
-
+        <h3>1. Booking Policy</h3>
         <p>
-            Mailing Address:
-            245, E-Block, Mall Road,
-            Himachal Pradesh, India
+            All trek bookings are subject to availability.
+            A booking is considered confirmed only after
+            successful registration and payment.
         </p>
 
-        <p>&copy; Trek Mate</p>
+        <h3>2. Fitness Requirements</h3>
+        <p>
+            Participants are responsible for ensuring that
+            they possess the physical fitness required for
+            their chosen trek. Trek Mate reserves the right
+            to refuse participation if a trek leader believes
+            that continuing may pose a risk to the participant
+            or the group.
+        </p>
 
-    </footer>
+        <h3>3. Medical Conditions</h3>
+        <p>
+            Participants must disclose any medical conditions,
+            allergies, injuries, or medications that may affect
+            their ability to participate safely in a trek.
+        </p>
 
-</body>
-```
+        <h3>4. Trek Itinerary</h3>
+        <p>
+            Trek Mate may modify routes, schedules, campsites,
+            or itineraries due to weather conditions, safety
+            concerns, natural disasters, government regulations,
+            or other circumstances beyond our control.
+        </p>
 
-</html>
+        <h3>5. Equipment Responsibility</h3>
+        <p>
+            Participants are responsible for bringing the
+            required clothing and equipment unless rental
+            equipment has been arranged through Trek Mate.
+        </p>
+
+        <h3>6. Offloading Service</h3>
+        <p>
+            Offloading services are subject to availability.
+            Offloaded baggage must not exceed the weight limits
+            specified during booking.
+        </p>
+
+        <h3>7. Cancellation Policy</h3>
+        <p>
+            Cancellation requests must be submitted before
+            the trek departure date. Refunds, if applicable,
+            will be processed according to Trek Mate's
+            cancellation policy.
+        </p>
+
+        <h3>8. Safety and Risk Acknowledgement</h3>
+        <p>
+            Trekking involves inherent risks including but not
+            limited to falls, altitude sickness, weather-related
+            hazards, wildlife encounters, and transportation
+            delays. By participating, trekkers acknowledge
+            these risks and agree to follow the instructions
+            of Trek Mate staff and guides.
+        </p>
+
+        <h3>9. Photography</h3>
+        <p>
+            Trek Mate may use photographs taken during treks
+            for promotional purposes unless participants
+            specifically request otherwise.
+        </p>
+
+        <h3>10. Privacy</h3>
+        <p>
+            Personal information collected during registration
+            will be used solely for trek management, safety,
+            communication, and operational purposes.
+        </p>
+
+        <h3>11. Acceptance of Terms</h3>
+        <p>
+            By booking a trek through Trek Mate, participants
+            confirm that they have read, understood, and agreed
+            to these Terms and Conditions.
+        </p>
+
+    </section>
+
+{% endblock %}
