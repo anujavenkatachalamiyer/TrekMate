@@ -4,36 +4,34 @@
 
 {% block content %}
 
-    <h2>Staff Login</h2>
+    <h2 class="mb-4">Staff Login</h2>
 
-    <section>
-        <form action="{{ url_for('staff_login') }}" method="post">
+    <div class="row">
+        <div class="col-md-4">
+            <form action="{{ url_for('staff_login') }}" method="post">
 
-            <p>
-                <label for="username"><strong>Username</strong></label><br>
-                <input type="text" id="username" name="username" required>
-            </p>
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
 
-            <p>
-                <label for="password"><strong>Password</strong></label><br>
-                <input type="password" id="password" name="password" required><br>
-                <a href="{{ url_for('reset_password') }}">Forgot / Reset Password?</a>
-            </p>
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-bold">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                    <div class="form-text">
+                        <a href="{{ url_for('reset_password') }}">Forgot / Reset Password?</a>
+                    </div>
+                </div>
 
-            <button type="submit">Login</button>
+                <button type="submit" class="btn btn-dark">Login</button>
 
-        </form>
+            </form>
 
-        <br>
+            <hr>
 
-        <p>
-            New Staff Member?
-            <a href="{{ url_for('staff_register') }}">Register Here</a>
-        </p>
-
-        <p>
-            <em>Staff accounts require administrator approval before access is granted.</em>
-        </p>
-    </section>
+            <p>New Staff Member? <a href="{{ url_for('staff_register') }}">Register Here</a></p>
+            <p><em>Staff accounts require administrator approval before access is granted.</em></p>
+        </div>
+    </div>
 
 {% endblock %}
