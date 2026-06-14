@@ -1,168 +1,49 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-    <head>
-        <title>Manage Treks | Trek Mate</title>
-    </head>
+{% block title %}Manage Treks | Trek Mate{% endblock %}
 
-    <body>
+{% block content %}
 
-        <header>
+    <h2>Manage Treks</h2>
 
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                     alt="Trek Mate Logo"
-                     width="120">
-            </div>
+    <p>
+        <a href="{{ url_for('admin_add_trek') }}">Add New Trek</a>
+    </p>
 
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
+    {% if treks %}
+    <table border="1">
+        <tr>
+            <th>Trek ID</th>
+            <th>Trek Name</th>
+            <th>Country</th>
+            <th>Region</th>
+            <th>Duration</th>
+            <th>Difficulty</th>
+            <th>Season</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
 
-        </header>
+        {% for trek in treks %}
+        <tr>
+            <td>{{ trek.trek_id }}</td>
+            <td>{{ trek.trek_name }}</td>
+            <td>{{ trek.country }}</td>
+            <td>{{ trek.region }}</td>
+            <td>{{ trek.duration }} days</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.season }}</td>
+            <td>{{ trek.status }}</td>
+            <td>
+                <a href="{{ url_for('admin_edit_trek', trek_id=trek.trek_id) }}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
 
-        <section>
+    </table>
 
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                 alt="Banner Image"
-                 width="100%">
+    {% else %}
+        <p>No treks found.</p>
+    {% endif %}
 
-        </section>
-
-        <nav>
-
-            <ul>
-
-                <li>
-                    <a href="{{ url_for('admin_dashboard') }}">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{{ url_for('logout') }}">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-        <main>
-
-            <h2>Manage Treks</h2>
-
-            <p>
-
-                <a href="{{ url_for('admin_add_trek') }}">
-                    Add New Trek
-                </a>
-
-            </p>
-
-            {% if treks %}
-
-            <table border="1">
-
-                <tr>
-
-                    <th>Trek ID</th>
-                    <th>Trek Name</th>
-                    <th>Country</th>
-                    <th>Region</th>
-                    <th>Duration</th>
-                    <th>Difficulty</th>
-                    <th>Season</th>
-                    <th>Status</th>
-                    <th>Action</th>
-
-                </tr>
-
-                {% for trek in treks %}
-
-                <tr>
-
-                    <td>
-                        {{ trek.trek_id }}
-                    </td>
-
-                    <td>
-                        {{ trek.trek_name }}
-                    </td>
-
-                    <td>
-                        {{ trek.country }}
-                    </td>
-
-                    <td>
-                        {{ trek.region }}
-                    </td>
-
-                    <td>
-                        {{ trek.duration }} days
-                    </td>
-
-                    <td>
-                        {{ trek.difficulty }}
-                    </td>
-
-                    <td>
-                        {{ trek.season }}
-                    </td>
-
-                    <td>
-                        {{ trek.status }}
-                    </td>
-
-                    <td>
-
-                        <a href="{{ url_for('admin_edit_trek',
-                                            trek_id=trek.trek_id) }}">
-                            Edit
-                        </a>
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-            {% else %}
-
-            <p>
-                No treks found.
-            </p>
-
-            {% endif %}
-
-        </main>
-
-        <footer>
-
-            <hr>
-
-            <h3>Trek Mate</h3>
-
-            <p>Run by locals, for locals</p>
-
-            <p>Email: contact@trekmate.com</p>
-
-            <p>Phone/WhatsApp: +91 9999999999</p>
-
-            <p>
-                Mailing Address:
-                245, E-Block, Mall Road,
-                Himachal Pradesh, India
-            </p>
-
-            <p>&copy; Trek Mate</p>
-
-        </footer>
-
-    </body>
-
-</html>
+{% endblock %}
