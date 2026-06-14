@@ -1,77 +1,33 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Leave Review | Trek Mate</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}Leave Review | Trek Mate{% endblock %}
 
-<header>
-    <!-- Same Header -->
-</header>
-
-<section>
-    <img src="{{ url_for('static', filename='images/banner.png') }}"
-         width="100%">
-</section>
-
-<nav>
-    <!-- Same Nav -->
-</nav>
-
-<main>
+{% block content %}
 
     <h2>Leave Review</h2>
 
-    <p>
-        <strong>Trek:</strong>
-        {{ booking.trek_name }}
-    </p>
+    <p><strong>Trek:</strong> {{ booking.trek_name }}</p>
 
-    <form action="{{ url_for('leave_review',
-                             booking_id=booking.booking_id) }}"
-          method="post">
+    <form action="{{ url_for('leave_review', booking_id=booking.booking_id) }}" method="post">
 
         <p>
-
             <label>Rating</label><br>
-
             <select name="rating">
-
                 <option>5</option>
                 <option>4</option>
                 <option>3</option>
                 <option>2</option>
                 <option>1</option>
-
             </select>
-
         </p>
 
         <p>
-
             <label>Review</label><br>
-
-            <textarea name="message"
-                      rows="6"
-                      cols="60"
-                      required></textarea>
-
+            <textarea name="message" rows="6" cols="60" required></textarea>
         </p>
 
-        <button type="submit">
-            Submit Review
-        </button>
+        <button type="submit">Submit Review</button>
 
     </form>
 
-</main>
-
-<footer>
-<hr>
-<h3>Trek Mate</h3>
-<p>Run by locals, for locals</p>
-</footer>
-
-</body>
-</html>
+{% endblock %}
