@@ -4,99 +4,88 @@
 
 {% block content %}
 
-    <h2>Staff Management</h2>
+    <h2 class="mb-4">Staff Management</h2>
 
-    <section>
+    <section class="mb-4">
         <h3>Pending Approval</h3>
 
         {% if pending_staff %}
-
             {% for staff in pending_staff %}
-            <section>
+            <div class="card mb-4">
+                <div class="card-body">
 
-                <h4>{{ staff.first_name }} {{ staff.last_name }}</h4>
-                <p><strong>Position:</strong> {{ staff.position }}</p>
-                <p><strong>Description:</strong><br>{{ staff.description }}</p>
+                    <h4 class="card-title">{{ staff.first_name }} {{ staff.last_name }}</h4>
+                    <p><strong>Position:</strong> {{ staff.position }}</p>
+                    <p><strong>Description:</strong><br>{{ staff.description }}</p>
 
-                <hr>
+                    <hr>
 
-                <h4>Basic Mountaineering Course</h4>
-                <p>Completed: {{ staff.bmc_completed }}</p>
-                <p>Institute: {{ staff.bmc_institute }}</p>
-                <p>Year: {{ staff.bmc_year }}</p>
-                <p>Grade: {{ staff.bmc_grade }}</p>
-                <p>Certificate:
-                    {% if staff.bmc_certificate %}
-                        <a href="{{ url_for('static', filename='uploads/' ~ staff.bmc_certificate) }}">View Certificate</a>
-                    {% else %}
-                        Not Uploaded
-                    {% endif %}
-                </p>
+                    <h5>Basic Mountaineering Course</h5>
+                    <p>Completed: {{ staff.bmc_completed }}</p>
+                    <p>Institute: {{ staff.bmc_institute }}</p>
+                    <p>Year: {{ staff.bmc_year }}</p>
+                    <p>Grade: {{ staff.bmc_grade }}</p>
+                    <p>Certificate:
+                        {% if staff.bmc_certificate %}
+                            <a href="{{ url_for('static', filename='uploads/' ~ staff.bmc_certificate) }}">View Certificate</a>
+                        {% else %}Not Uploaded{% endif %}
+                    </p>
 
-                <hr>
+                    <hr>
 
-                <h4>Advanced Mountaineering Course</h4>
-                <p>Completed: {{ staff.amc_completed }}</p>
-                <p>Institute: {{ staff.amc_institute }}</p>
-                <p>Year: {{ staff.amc_year }}</p>
-                <p>Grade: {{ staff.amc_grade }}</p>
-                <p>Certificate:
-                    {% if staff.amc_certificate %}
-                        <a href="{{ url_for('static', filename='uploads/' ~ staff.amc_certificate) }}">View Certificate</a>
-                    {% else %}
-                        Not Uploaded
-                    {% endif %}
-                </p>
+                    <h5>Advanced Mountaineering Course</h5>
+                    <p>Completed: {{ staff.amc_completed }}</p>
+                    <p>Institute: {{ staff.amc_institute }}</p>
+                    <p>Year: {{ staff.amc_year }}</p>
+                    <p>Grade: {{ staff.amc_grade }}</p>
+                    <p>Certificate:
+                        {% if staff.amc_certificate %}
+                            <a href="{{ url_for('static', filename='uploads/' ~ staff.amc_certificate) }}">View Certificate</a>
+                        {% else %}Not Uploaded{% endif %}
+                    </p>
 
-                <hr>
+                    <hr>
 
-                <h4>Search & Rescue</h4>
-                <p>Completed: {{ staff.sar_completed }}</p>
-                <p>Institute: {{ staff.sar_institute }}</p>
-                <p>Year: {{ staff.sar_year }}</p>
-                <p>Grade: {{ staff.sar_grade }}</p>
-                <p>Certificate:
-                    {% if staff.sar_certificate %}
-                        <a href="{{ url_for('static', filename='uploads/' ~ staff.sar_certificate) }}">View Certificate</a>
-                    {% else %}
-                        Not Uploaded
-                    {% endif %}
-                </p>
+                    <h5>Search & Rescue</h5>
+                    <p>Completed: {{ staff.sar_completed }}</p>
+                    <p>Institute: {{ staff.sar_institute }}</p>
+                    <p>Year: {{ staff.sar_year }}</p>
+                    <p>Grade: {{ staff.sar_grade }}</p>
+                    <p>Certificate:
+                        {% if staff.sar_certificate %}
+                            <a href="{{ url_for('static', filename='uploads/' ~ staff.sar_certificate) }}">View Certificate</a>
+                        {% else %}Not Uploaded{% endif %}
+                    </p>
 
-                <hr>
+                    <hr>
 
-                <h4>Method of Instruction</h4>
-                <p>Completed: {{ staff.moi_completed }}</p>
-                <p>Institute: {{ staff.moi_institute }}</p>
-                <p>Year: {{ staff.moi_year }}</p>
-                <p>Grade: {{ staff.moi_grade }}</p>
-                <p>Certificate:
-                    {% if staff.moi_certificate %}
-                        <a href="{{ url_for('static', filename='uploads/' ~ staff.moi_certificate) }}">View Certificate</a>
-                    {% else %}
-                        Not Uploaded
-                    {% endif %}
-                </p>
+                    <h5>Method of Instruction</h5>
+                    <p>Completed: {{ staff.moi_completed }}</p>
+                    <p>Institute: {{ staff.moi_institute }}</p>
+                    <p>Year: {{ staff.moi_year }}</p>
+                    <p>Grade: {{ staff.moi_grade }}</p>
+                    <p>Certificate:
+                        {% if staff.moi_certificate %}
+                            <a href="{{ url_for('static', filename='uploads/' ~ staff.moi_certificate) }}">View Certificate</a>
+                        {% else %}Not Uploaded{% endif %}
+                    </p>
 
-                <hr>
+                    <hr>
 
-                <p><strong>Other Certifications</strong><br>{{ staff.other_certifications }}</p>
-                <p><strong>Experience</strong><br>{{ staff.experience }}</p>
+                    <p><strong>Other Certifications</strong><br>{{ staff.other_certifications }}</p>
+                    <p><strong>Experience</strong><br>{{ staff.experience }}</p>
 
-                <form action="{{ url_for('admin_approve_staff', staff_id=staff.staff_id) }}" method="post">
-                    <button type="submit">Approve</button>
-                </form>
+                    <form action="{{ url_for('admin_approve_staff', staff_id=staff.staff_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                    </form>
 
-                <br>
+                    <form action="{{ url_for('admin_reject_staff', staff_id=staff.staff_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
 
-                <form action="{{ url_for('admin_reject_staff', staff_id=staff.staff_id) }}" method="post">
-                    <button type="submit">Reject</button>
-                </form>
-
-            </section>
-            <hr>
+                </div>
+            </div>
             {% endfor %}
-
         {% else %}
             <p>No staff applications pending approval.</p>
         {% endif %}
@@ -105,49 +94,45 @@
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Approved Staff</h3>
 
         {% if approved_staff %}
-        <table border="1">
-            <tr>
-                <th>Employee ID</th>
-                <th>Name</th>
-                <th>Position</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-
-            {% for staff in approved_staff %}
-            <tr>
-                <td>{{ staff.employee_id }}</td>
-                <td>{{ staff.first_name }} {{ staff.last_name }}</td>
-                <td>{{ staff.position }}</td>
-                <td>{{ staff.status }}</td>
-                <td>
-                    <form action="{{ url_for('admin_remove_staff', staff_id=staff.staff_id) }}" method="post">
-                        <button type="submit">Remove</button>
-                    </form>
-                    <br>
-                    <form action="{{ url_for('admin_blacklist_staff', staff_id=staff.staff_id) }}" method="post">
-                        <button type="submit">Blacklist</button>
-                    </form>
-                </td>
-            </tr>
-            {% endfor %}
-
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for staff in approved_staff %}
+                <tr>
+                    <td>{{ staff.employee_id }}</td>
+                    <td>{{ staff.first_name }} {{ staff.last_name }}</td>
+                    <td>{{ staff.position }}</td>
+                    <td>{{ staff.status }}</td>
+                    <td>
+                        <form action="{{ url_for('admin_remove_staff', staff_id=staff.staff_id) }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-warning btn-sm">Remove</button>
+                        </form>
+                        <form action="{{ url_for('admin_blacklist_staff', staff_id=staff.staff_id) }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm">Blacklist</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
-
         {% else %}
             <p>No approved staff.</p>
         {% endif %}
 
     </section>
 
-    <br>
-
-    <p>
-        <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
-    </p>
+    <p><a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a></p>
 
 {% endblock %}
