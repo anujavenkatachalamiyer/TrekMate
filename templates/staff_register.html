@@ -4,127 +4,189 @@
 
 {% block content %}
 
-    <h2>Staff Registration</h2>
+    <h2 class="mb-4">Staff Registration</h2>
 
-    <p>
-        Interested in leading treks with Trek Mate?
-        Complete the application below. Staff applications
-        must be approved by an administrator before access
-        is granted.
-    </p>
+    <p>Interested in leading treks with Trek Mate? Complete the application below. Staff applications must be approved by an administrator before access is granted.</p>
 
-    <form action="{{ url_for('staff_register') }}" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-7">
+            <form action="{{ url_for('staff_register') }}" method="post" enctype="multipart/form-data">
 
-        <section>
-            <h3>Personal Information</h3>
+                <h4 class="mb-3">Personal Information</h4>
 
-            <p><label>First Name</label><br><input type="text" name="first_name" required></p>
-            <p><label>Last Name</label><br><input type="text" name="last_name" required></p>
-            <p><label>Email Address</label><br><input type="email" name="email" required></p>
-            <p><label>Phone Number</label><br><input type="tel" name="phone" required></p>
-            <p><label>Username</label><br><input type="text" name="username" required></p>
-            <p><label>Password</label><br><input type="password" name="password" required></p>
-            <p><label>Confirm Password</label><br><input type="password" name="confirm_password" required></p>
-            <p><label>Position</label><br><input type="text" name="position"></p>
-            <p><label>Description</label><br><input type="text" name="description"></p>
-            <p><label>Image Upload</label><br><input type="file" name="img"></p>
-        </section>
+                <div class="mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Position</label>
+                    <input type="text" name="position" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <input type="text" name="description" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Image Upload</label>
+                    <input type="file" name="img" class="form-control">
+                </div>
 
-        <hr>
+                <hr>
+                <h4 class="mb-3">Mountaineering Certifications</h4>
 
-        <section>
-            <h3>Mountaineering Certifications</h3>
+                <h5>Basic Mountaineering Course (BMC)</h5>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="bmc_completed" class="form-check-input">
+                    <label class="form-check-label">Completed</label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Institute</label>
+                    <input type="text" name="bmc_institute" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="number" name="bmc_year" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Grade</label>
+                    <input type="text" name="bmc_grade" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Certificate Upload</label>
+                    <input type="file" name="bmc_certificate" class="form-control">
+                </div>
 
-            <h4>Basic Mountaineering Course (BMC)</h4>
-            <p><input type="checkbox" name="bmc_completed"> Completed</p>
-            <p><label>Institute</label><br><input type="text" name="bmc_institute"></p>
-            <p><label>Graduation Year</label><br><input type="number" name="bmc_year"></p>
-            <p><label>Grade</label><br><input type="text" name="bmc_grade"></p>
-            <p><label>Certificate Upload</label><br><input type="file" name="bmc_certificate"></p>
+                <hr>
+
+                <h5>Advanced Mountaineering Course (AMC)</h5>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="amc_completed" class="form-check-input">
+                    <label class="form-check-label">Completed</label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Institute</label>
+                    <input type="text" name="amc_institute" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="number" name="amc_year" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Grade</label>
+                    <input type="text" name="amc_grade" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Certificate Upload</label>
+                    <input type="file" name="amc_certificate" class="form-control">
+                </div>
+
+                <hr>
+
+                <h5>Search &amp; Rescue</h5>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="sar_completed" class="form-check-input">
+                    <label class="form-check-label">Completed</label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Institute</label>
+                    <input type="text" name="sar_institute" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="number" name="sar_year" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Grade</label>
+                    <input type="text" name="sar_grade" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Certificate Upload</label>
+                    <input type="file" name="sar_certificate" class="form-control">
+                </div>
+
+                <hr>
+
+                <h5>Method of Instruction</h5>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="moi_completed" class="form-check-input">
+                    <label class="form-check-label">Completed</label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Institute</label>
+                    <input type="text" name="moi_institute" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="number" name="moi_year" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Grade</label>
+                    <input type="text" name="moi_grade" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Certificate Upload</label>
+                    <input type="file" name="moi_certificate" class="form-control">
+                </div>
+
+                <hr>
+                <h4 class="mb-3">Other Certifications</h4>
+                <div class="mb-3">
+                    <label for="other_certifications" class="form-label">Other Relevant Certifications</label>
+                    <textarea id="other_certifications" name="other_certifications" rows="5" class="form-control"
+                              placeholder="List any additional certifications, workshops, first aid courses, etc."></textarea>
+                </div>
+
+                <hr>
+                <h4 class="mb-3">Trekking &amp; Guiding Experience</h4>
+                <div class="mb-3">
+                    <label for="experience" class="form-label">Trekking and Guiding Experience</label>
+                    <textarea id="experience" name="experience" rows="10" class="form-control"
+                              placeholder="Describe your trekking, mountaineering, guiding, and expedition experience."></textarea>
+                </div>
+
+                <hr>
+                <h4 class="mb-3">Declaration</h4>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" id="declaration" name="declaration" class="form-check-input" required>
+                    <label for="declaration" class="form-check-label">
+                        I certify that the information and certificates submitted are accurate.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Submit Application</button>
+
+            </form>
 
             <hr>
 
-            <h4>Advanced Mountaineering Course (AMC)</h4>
-            <p><input type="checkbox" name="amc_completed"> Completed</p>
-            <p><label>Institute</label><br><input type="text" name="amc_institute"></p>
-            <p><label>Graduation Year</label><br><input type="number" name="amc_year"></p>
-            <p><label>Grade</label><br><input type="text" name="amc_grade"></p>
-            <p><label>Certificate Upload</label><br><input type="file" name="amc_certificate"></p>
+            <p>Already registered? <a href="{{ url_for('staff_login') }}">Staff Login</a></p>
+            <p><em>Staff applications are reviewed by Trek Mate administrators. Approved staff members will receive an Employee ID and access to the staff dashboard after approval.</em></p>
 
-            <hr>
-
-            <h4>Search &amp; Rescue</h4>
-            <p><input type="checkbox" name="sar_completed"> Completed</p>
-            <p><label>Institute</label><br><input type="text" name="sar_institute"></p>
-            <p><label>Graduation Year</label><br><input type="number" name="sar_year"></p>
-            <p><label>Grade</label><br><input type="text" name="sar_grade"></p>
-            <p><label>Certificate Upload</label><br><input type="file" name="sar_certificate"></p>
-
-            <hr>
-
-            <h4>Method of Instruction</h4>
-            <p><input type="checkbox" name="moi_completed"> Completed</p>
-            <p><label>Institute</label><br><input type="text" name="moi_institute"></p>
-            <p><label>Graduation Year</label><br><input type="number" name="moi_year"></p>
-            <p><label>Grade</label><br><input type="text" name="moi_grade"></p>
-            <p><label>Certificate Upload</label><br><input type="file" name="moi_certificate"></p>
-        </section>
-
-        <hr>
-
-        <section>
-            <h3>Other Certifications</h3>
-            <p>
-                <label for="other_certifications">Other Relevant Certifications</label><br>
-                <textarea id="other_certifications" name="other_certifications" rows="5" cols="80"
-                          placeholder="List any additional certifications, workshops, first aid courses, wilderness medicine training, avalanche courses, climbing certifications, etc.">
-                </textarea>
-            </p>
-        </section>
-
-        <hr>
-
-        <section>
-            <h3>Trekking &amp; Guiding Experience</h3>
-            <p>
-                <label for="experience">Trekking and Guiding Experience</label><br>
-                <textarea id="experience" name="experience" rows="10" cols="80"
-                          placeholder="Describe your trekking, mountaineering, guiding, expedition leadership, rescue, or outdoor instruction experience. Include trek names, years, organizations, and responsibilities.">
-                </textarea>
-            </p>
-        </section>
-
-        <hr>
-
-        <section>
-            <h3>Declaration</h3>
-            <p>
-                <input type="checkbox" id="declaration" name="declaration" required>
-                <label for="declaration">
-                    I certify that the information and certificates submitted are accurate.
-                </label>
-            </p>
-        </section>
-
-        <br>
-
-        <button type="submit">Submit Application</button>
-
-    </form>
-
-    <br>
-
-    <p>
-        Already registered?
-        <a href="{{ url_for('staff_login') }}">Staff Login</a>
-    </p>
-
-    <p>
-        <em>
-            Staff applications are reviewed by Trek Mate administrators.
-            Approved staff members will receive an Employee ID and access
-            to the staff dashboard after approval.
-        </em>
-    </p>
+        </div>
+    </div>
 
 {% endblock %}
