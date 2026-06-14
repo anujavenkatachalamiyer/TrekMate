@@ -4,18 +4,12 @@
 
 {% block content %}
 
-    <h2>Administrator Dashboard</h2>
+    <h2 class="mb-4">Administrator Dashboard</h2>
 
-    <section>
-        <p>
-            <a href="{{ url_for('admin_treks') }}">Manage Treks</a>
-        </p>
-        <p>
-            <a href="{{ url_for('admin_staff') }}">Manage Staff</a>
-        </p>
-        <p>
-            <a href="{{ url_for('admin_users') }}">Manage Users</a>
-        </p>
-    </section>
+    <div class="list-group col-md-3">
+        <a href="{{ url_for('admin_treks') }}" class="list-group-item list-group-item-action">Manage Treks</a>
+        <a href="{{ url_for('admin_staff') }}" class="list-group-item list-group-item-action">Manage Staff</a>
+        <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">Manage Users</a>
+    </div>
 
 {% endblock %}
