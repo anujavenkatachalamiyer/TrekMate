@@ -1,65 +1,17 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Trek Mate</title>
-    </head>
+{% extends "base.html" %}
 
-    <body>
-        <header>
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                    alt="Trek Mate Logo"
-                    width="120">
-            </div>
+{% block title %}Trek Mate{% endblock %}
 
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
-        </header>
+{% block content %}
 
-        <section>
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                alt="Banner Image"
-                width="100%">
-        </section>
+    <section>
+        <h2>Run by locals, for locals</h2>
+        <p>
+            Discover the beauty of the outdoors with locals.
+            Whether you're a beginner or an experienced trekker,
+            Trek Mate has the perfect trek for you.
+        </p>
+        <a href="{{ url_for('treks') }}">Take me trekking!</a>
+    </section>
 
-        <nav>
-            <div>
-                <form>
-                    <input type="text" placeholder="Search treks...">
-                    <button type="submit">Search</button>
-                </form>
-            </div>
-            <ul>
-                <li><a href="{{ url_for('home') }}">Home</a></li>
-                <li><a href="{{ url_for('about') }}">About Us</a></li>
-                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-                <li><a href="{{ url_for('login') }}">Sign In</a></li>
-            </ul>
-        </nav>
-
-        <main>
-            <section>
-                <h2>Run by locals, for locals</h2>
-                <p>
-                    Discover the beauty of the outdoors with locals.
-                    Whether you're a beginner or an experienced trekker,
-                    Trek Mate has the perfect trek for you.
-                </p>
-                <a href="{{ url_for('treks') }}">Take me trekking!</a>
-            </section>
-        </main>
-    </body>
-
-    <footer>
-        <hr>
-        <h3>Trek Mate</h3>
-        <p>Run by locals, for locals</p>
-        <p>Email: contact@trekmate.com</p>
-        <p>Phone/WhatsApp: + 91 9999999999</p>
-        <p>Mailing Address: 245, E-Block, Mall Road, Himachal Pradesh, India</p>
-        <p>&copy; Trek Mate</p>
-    </footer>
-
-</html>
+{% endblock %}
