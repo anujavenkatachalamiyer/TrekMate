@@ -1,99 +1,34 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Staff Dashboard | Trek Mate</title>
-    </head>
+{% extends "base.html" %}
 
-    <body>
+{% block title %}Staff Dashboard | Trek Mate{% endblock %}
 
-        <header>
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                     alt="Trek Mate Logo"
-                     width="120">
-            </div>
-
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
-        </header>
-
-        <section>
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                 alt="Banner Image"
-                 width="100%">
-        </section>
-
-        <nav>
-
-            <div>
-                <form action="{{ url_for('treks') }}" method="get">
-                    <input type="text"
-                           name="search"
-                           placeholder="Search treks...">
-
-                    <button type="submit">
-                        Search
-                    </button>
-                </form>
-            </div>
-
-            <ul>
-                <li><a href="{{ url_for('home') }}">Home</a></li>
-                <li><a href="{{ url_for('about') }}">About Us</a></li>
-                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-                <li><a href="{{ url_for('staff_login') }}">Logout</a></li>
-            </ul>
-
-        </nav>
-
-<main>
+{% block content %}
 
     <h2>Staff Dashboard</h2>
 
-    <p>
-        Welcome {{ staff.first_name }}!
-    </p>
-
-    <p>
-        <strong>Employee ID:</strong>
-        {{ staff.employee_id }}
-    </p>
-
-    <p>
-        <strong>Status:</strong>
-        {{ staff.status }}
-    </p>
+    <p>Welcome {{ staff.first_name }}!</p>
+    <p><strong>Employee ID:</strong> {{ staff.employee_id }}</p>
+    <p><strong>Status:</strong> {{ staff.status }}</p>
 
     {% if staff.status != 'Approved' %}
 
     <section>
-
         <h3>Application Under Review/Rejected</h3>
-
         <p>
             Your staff application is currently awaiting
-            administrator approval.
-
-            Dashboard  will become available
+            administrator approval. Dashboard will become available
             once your application has been approved.
-
             If Rejected, check with the administrator.
         </p>
-
     </section>
 
     {% else %}
 
     <section>
-
         <h3>Assigned Treks</h3>
 
         {% if treks %}
-
         <table border="1">
-
             <tr>
                 <th>Trek ID</th>
                 <th>Trek Name</th>
@@ -103,82 +38,29 @@
             </tr>
 
             {% for trek in treks %}
-
             <tr>
-
                 <td>{{ trek.trek_id }}</td>
-
                 <td>{{ trek.trek_name }}</td>
-
                 <td>{{ trek.start_date }}</td>
-
                 <td>{{ trek.status }}</td>
-
                 <td>
-
-                    <a href="{{ url_for('staff_trek_details',
-                                         trek_id=trek.trek_id) }}">
-                        View Details
-                    </a>
-
+                    <a href="{{ url_for('staff_trek_details', trek_id=trek.trek_id) }}">View Details</a>
                     |
-
-                    <a href="{{ url_for('staff_participants',
-                                         trek_id=trek.trek_id) }}">
-                        Participants
-                    </a>
-
+                    <a href="{{ url_for('staff_participants', trek_id=trek.trek_id) }}">Participants</a>
                     |
-
-                    <a href="{{ url_for('staff_update_trek',
-                                         trek_id=trek.trek_id) }}">
-                        Update Trek
-                    </a>
-
+                    <a href="{{ url_for('staff_update_trek', trek_id=trek.trek_id) }}">Update Trek</a>
                 </td>
-
             </tr>
-
             {% endfor %}
 
         </table>
 
         {% else %}
-
-        <p>
-            No treks have been assigned to you yet.
-        </p>
-
+            <p>No treks have been assigned to you yet.</p>
         {% endif %}
 
     </section>
 
     {% endif %}
 
-</main>
-
-        <footer>
-
-            <hr>
-
-            <h3>Trek Mate</h3>
-
-            <p>Run by locals, for locals</p>
-
-            <p>Email: contact@trekmate.com</p>
-
-            <p>Phone/WhatsApp: +91 9999999999</p>
-
-            <p>
-                Mailing Address:
-                245, E-Block, Mall Road,
-                Himachal Pradesh, India
-            </p>
-
-            <p>&copy; Trek Mate</p>
-
-        </footer>
-
-    </body>
-
-</html>
+{% endblock %}
