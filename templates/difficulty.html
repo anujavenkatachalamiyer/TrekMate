@@ -4,106 +4,82 @@
 
 {% block content %}
 
-    <h2>Trek Difficulty Guide</h2>
+    <h2 class="mb-4">Trek Difficulty Guide</h2>
 
-    <p>
-        Trek difficulty depends on altitude, terrain,
-        daily walking distance, weather conditions,
-        and previous trekking experience.
-    </p>
+    <p>Trek difficulty depends on altitude, terrain, daily walking distance, weather conditions, and previous trekking experience.</p>
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Easy</h3>
-        <p>
-            Suitable for beginners with basic fitness.
-            Trails are generally well-defined and do not
-            require prior trekking experience.
-        </p>
-
-        <h4>Typical Characteristics</h4>
-        <ul>
-            <li>3–6 hours walking per day</li>
-            <li>Good trails and gradual ascents</li>
-            <li>Low risk of altitude sickness</li>
-            <li>No technical equipment required</li>
+        <p>Suitable for beginners with basic fitness. Trails are generally well-defined and do not require prior trekking experience.</p>
+        <h5>Typical Characteristics</h5>
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">3–6 hours walking per day</li>
+            <li class="list-group-item">Good trails and gradual ascents</li>
+            <li class="list-group-item">Low risk of altitude sickness</li>
+            <li class="list-group-item">No technical equipment required</li>
         </ul>
-
-        <h4>Recommended For</h4>
-        <ul>
-            <li>First-time trekkers</li>
-            <li>Families</li>
-            <li>Casual outdoor enthusiasts</li>
+        <h5>Recommended For</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">First-time trekkers</li>
+            <li class="list-group-item">Families</li>
+            <li class="list-group-item">Casual outdoor enthusiasts</li>
         </ul>
     </section>
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Moderate</h3>
-        <p>
-            Suitable for trekkers with reasonable fitness.
-            Longer days, steeper ascents, and higher
-            altitudes may be involved.
-        </p>
-
-        <h4>Typical Characteristics</h4>
-        <ul>
-            <li>5–8 hours walking per day</li>
-            <li>Steep ascents and descents</li>
-            <li>Altitude up to 5,000 metres</li>
-            <li>Basic trekking experience helpful</li>
+        <p>Suitable for trekkers with reasonable fitness. Longer days, steeper ascents, and higher altitudes may be involved.</p>
+        <h5>Typical Characteristics</h5>
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">5–8 hours walking per day</li>
+            <li class="list-group-item">Steep ascents and descents</li>
+            <li class="list-group-item">Altitude up to 5,000 metres</li>
+            <li class="list-group-item">Basic trekking experience helpful</li>
         </ul>
-
-        <h4>Recommended For</h4>
-        <ul>
-            <li>Regular hikers</li>
-            <li>Runners and endurance athletes</li>
-            <li>Experienced trekkers seeking a challenge</li>
+        <h5>Recommended For</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Regular hikers</li>
+            <li class="list-group-item">Runners and endurance athletes</li>
+            <li class="list-group-item">Experienced trekkers seeking a challenge</li>
         </ul>
     </section>
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Difficult</h3>
-        <p>
-            Suitable for experienced trekkers with strong
-            physical fitness and prior mountain experience.
-        </p>
-
-        <h4>Typical Characteristics</h4>
-        <ul>
-            <li>6–10 hours walking per day</li>
-            <li>High altitude environments</li>
-            <li>Rough terrain and exposed sections</li>
-            <li>Possible snow and glacier travel</li>
+        <p>Suitable for experienced trekkers with strong physical fitness and prior mountain experience.</p>
+        <h5>Typical Characteristics</h5>
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">6–10 hours walking per day</li>
+            <li class="list-group-item">High altitude environments</li>
+            <li class="list-group-item">Rough terrain and exposed sections</li>
+            <li class="list-group-item">Possible snow and glacier travel</li>
         </ul>
-
-        <h4>Recommended For</h4>
-        <ul>
-            <li>Experienced trekkers</li>
-            <li>Mountaineers</li>
-            <li>Those comfortable above 5,000 metres</li>
+        <h5>Recommended For</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Experienced trekkers</li>
+            <li class="list-group-item">Mountaineers</li>
+            <li class="list-group-item">Those comfortable above 5,000 metres</li>
         </ul>
     </section>
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Preparing for Your Trek</h3>
-        <ul>
-            <li>Build aerobic fitness through walking, running, or cycling.</li>
-            <li>Practice carrying a backpack before your trek.</li>
-            <li>Wear well-fitted trekking shoes.</li>
-            <li>Stay hydrated and acclimatize properly at altitude.</li>
-            <li>Contact Trek Mate if you are unsure which trek is right for you.</li>
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">Build aerobic fitness through walking, running, or cycling.</li>
+            <li class="list-group-item">Practice carrying a backpack before your trek.</li>
+            <li class="list-group-item">Wear well-fitted trekking shoes.</li>
+            <li class="list-group-item">Stay hydrated and acclimatize properly at altitude.</li>
+            <li class="list-group-item">Contact Trek Mate if you are unsure which trek is right for you.</li>
         </ul>
-
-        <p>
-            <a href="{{ url_for('contact') }}">Contact Us for Trek Recommendations</a>
-        </p>
+        <a href="{{ url_for('contact') }}" class="btn btn-dark">Contact Us for Trek Recommendations</a>
     </section>
 
 {% endblock %}
