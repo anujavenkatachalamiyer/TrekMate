@@ -1,153 +1,36 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>User Login | Trek Mate</title>
-    </head>
+{% extends "base.html" %}
 
-    <body>
+{% block title %}User Login | Trek Mate{% endblock %}
 
-        <header>
+{% block content %}
 
-            <div>
-                <img src="{{ url_for('static', filename='images/logo.png') }}"
-                     alt="Trek Mate Logo"
-                     width="120">
-            </div>
+    <h2>User Login</h2>
 
-            <div>
-                <h1>Trek Mate</h1>
-                <p><em>Explore the Himalayas with locals</em></p>
-            </div>
-
-        </header>
-
-        <section>
-            <img src="{{ url_for('static', filename='images/banner.png') }}"
-                 alt="Banner Image"
-                 width="100%">
-        </section>
-
-        <nav>
-
-            <div>
-                <form action="{{ url_for('treks') }}"
-                      method="get">
-
-                    <input type="text"
-                           name="search"
-                           placeholder="Search treks...">
-
-                    <button type="submit">
-                        Search
-                    </button>
-
-                </form>
-            </div>
-
-            <ul>
-                <li><a href="{{ url_for('home') }}">Home</a></li>
-                <li><a href="{{ url_for('about') }}">About Us</a></li>
-                <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-                <li><a href="{{ url_for('staff_login') }}">Staff Login</a></li>
-            </ul>
-
-        </nav>
-
-        <main>
-
-            <h2>User Login</h2>
-
-            <section>
-
-                <form action="{{ url_for('login') }}"
-                      method="post">
-
-                    <p>
-
-                        <label for="username">
-                            <strong>Username</strong>
-                        </label>
-
-                        <br>
-
-                        <input type="text"
-                               id="username"
-                               name="username"
-                               required>
-
-                        <br>
-
-                        <a href="{{ url_for('recover_username') }}">
-                            Forgot Username?
-                        </a>
-
-                    </p>
-
-                    <p>
-
-                        <label for="password">
-                            <strong>Password</strong>
-                        </label>
-
-                        <br>
-
-                        <input type="password"
-                               id="password"
-                               name="password"
-                               required>
-
-                        <br>
-
-                        <a href="{{ url_for('reset_password') }}">
-                            Forgot / Reset Password?
-                        </a>
-
-                    </p>
-
-                    <button type="submit">
-                        Login
-                    </button>
-
-                </form>
-
-                <br>
-
-                <p>
-
-                    New User?
-
-                    <a href="{{ url_for('register') }}">
-                        Register Here
-                    </a>
-
-                </p>
-
-            </section>
-
-        </main>
-
-        <footer>
-
-            <hr>
-
-            <h3>Trek Mate</h3>
-
-            <p>Run by locals, for locals</p>
-
-            <p>Email: contact@trekmate.com</p>
-
-            <p>Phone/WhatsApp: +91 9999999999</p>
+    <section>
+        <form action="{{ url_for('login') }}" method="post">
 
             <p>
-                Mailing Address:
-                245, E-Block, Mall Road,
-                Himachal Pradesh, India
+                <label for="username"><strong>Username</strong></label><br>
+                <input type="text" id="username" name="username" required><br>
+                <a href="{{ url_for('recover_username') }}">Forgot Username?</a>
             </p>
 
-            <p>&copy; Trek Mate</p>
+            <p>
+                <label for="password"><strong>Password</strong></label><br>
+                <input type="password" id="password" name="password" required><br>
+                <a href="{{ url_for('reset_password') }}">Forgot / Reset Password?</a>
+            </p>
 
-        </footer>
+            <button type="submit">Login</button>
 
-    </body>
+        </form>
 
-</html>
+        <br>
+
+        <p>
+            New User?
+            <a href="{{ url_for('register') }}">Register Here</a>
+        </p>
+    </section>
+
+{% endblock %}
