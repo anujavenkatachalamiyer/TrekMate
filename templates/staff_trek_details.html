@@ -4,13 +4,11 @@
 
 {% block content %}
 
-    <h2>Assigned Trek Details</h2>
+    <h2 class="mb-4">Assigned Trek Details</h2>
 
-    <section>
+    <section class="mb-4">
         <img src="{{ url_for('static', filename='images/' ~ trek.image) }}"
-             alt="{{ trek.trek_name }}"
-             width="300">
-
+             alt="{{ trek.trek_name }}" width="300" class="img-thumbnail mb-3">
         <h3>{{ trek.trek_name }}</h3>
         <p><strong>Country:</strong> {{ trek.country }}</p>
         <p><strong>Region:</strong> {{ trek.region }}</p>
@@ -20,61 +18,51 @@
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Itinerary</h3>
         <p>{{ trek.itinerary }}</p>
     </section>
 
     <hr>
 
-    <section>
+    <section class="mb-4">
         <h3>Your Assigned Departures</h3>
 
         {% if slots %}
-        <table border="1">
-            <tr>
-                <th>Slot ID</th>
-                <th>Start Date</th>
-                <th>Capacity</th>
-                <th>Booked</th>
-                <th>Available Places</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-
-            {% for slot in slots %}
-            <tr>
-                <td>{{ slot.slot_id }}</td>
-                <td>{{ slot.start_date }}</td>
-                <td>{{ slot.capacity }}</td>
-                <td>{{ slot.booked }}</td>
-                <td>{{ slot.available_places }}</td>
-                <td>{{ slot.status }}</td>
-                <td>
-                    <a href="{{ url_for('staff_participants', slot_id=slot.slot_id) }}">Participants</a>
-                    |
-                    <a href="{{ url_for('staff_update_trek', slot_id=slot.slot_id) }}">Update Trek</a>
-                </td>
-            </tr>
-            {% endfor %}
-
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Slot ID</th>
+                    <th>Start Date</th>
+                    <th>Capacity</th>
+                    <th>Booked</th>
+                    <th>Available Places</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in slots %}
+                <tr>
+                    <td>{{ slot.slot_id }}</td>
+                    <td>{{ slot.start_date }}</td>
+                    <td>{{ slot.capacity }}</td>
+                    <td>{{ slot.booked }}</td>
+                    <td>{{ slot.available_places }}</td>
+                    <td>{{ slot.status }}</td>
+                    <td>
+                        <a href="{{ url_for('staff_participants', slot_id=slot.slot_id) }}" class="btn btn-secondary btn-sm">Participants</a>
+                        <a href="{{ url_for('staff_update_trek', slot_id=slot.slot_id) }}" class="btn btn-secondary btn-sm">Update Trek</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
-
         {% else %}
             <p>No departures have been assigned to you for this trek.</p>
         {% endif %}
-
     </section>
 
-    <hr>
-
-    <section>
-        <h3>Actions</h3>
-        <ul>
-            <li>
-                <a href="{{ url_for('staff_dashboard') }}">Back to Dashboard</a>
-            </li>
-        </ul>
-    </section>
+    <a href="{{ url_for('staff_dashboard') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
 
 {% endblock %}
