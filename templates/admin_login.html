@@ -4,26 +4,28 @@
 
 {% block content %}
 
-    <h2>Administrator Login</h2>
+    <h2 class="mb-4">Administrator Login</h2>
 
     <p>Access is restricted to Trek Mate administrators.</p>
 
-    <section>
-        <form action="{{ url_for('admin_login') }}" method="post">
+    <div class="row">
+        <div class="col-md-4">
+            <form action="{{ url_for('admin_login') }}" method="post">
 
-            <p>
-                <label for="username"><strong>Admin Username</strong></label><br>
-                <input type="text" id="username" name="username" required>
-            </p>
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold">Admin Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
 
-            <p>
-                <label for="password"><strong>Password</strong></label><br>
-                <input type="password" id="password" name="password" required>
-            </p>
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-bold">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
 
-            <button type="submit">Login</button>
+                <button type="submit" class="btn btn-dark">Login</button>
 
-        </form>
-    </section>
+            </form>
+        </div>
+    </div>
 
 {% endblock %}
