@@ -35,34 +35,50 @@ TrekMate/
 ├── instance/                  
 │   └── trekking.db             
 │
-├── static/                    
-│   ├── css/
-│   │   └── style.css           
+├── static/                            
 │   ├── images/
-│   │   └── (trek photos, logo, etc.)
+│       ├── banner.png      
+│       ├── founder.png  
+│       ├── logo.png     
+│   │   └── 
 │
 ├── templates/                 
-│   ├── base.html               
-│   ├── login.html
-│   ├── register.html
+│   ├── about.html               
+│   ├── base.html
+│   ├── contact.html
+│   ├── difficulty.html
+│   ├── home.html
+│   ├── terms.html
+│   ├── treks.html
 │   │
 │   ├── admin/
-│   │   ├── dashboard.html
-│   │   ├── manage_treks.html
-│   │   ├── manage_staff.html
-│   │   ├── view_users.html
-│   │   └── view_bookings.html
+│   │   ├── admin_add_trek.html
+│   │   ├── admin_dashboard.html
+│   │   ├── admin_edit_trek.html
+│   │   ├── admin_login.html
+│   │   ├── admin_staff.html
+│   │   ├── admin_treks.html
+│   │   └── admin_users.html
 │   │
 │   ├── staff/
-│   │   ├── dashboard.html
-│   │   ├── trek_details.html
-│   │   └── participants.html
+│   │   ├── staff_dashboard.html
+│   │   ├── staff_login.html
+│   │   ├── staff_participants.html
+│   │   ├── staff_register.html
+│   │   ├── staff_trek_details.html
+│   │   └── staff_update_trek.html
 │   │
 │   └── user/
-│       ├── dashboard.html
-│       ├── browse_treks.html
-│       ├── booking_history.html
-│       └── profile.html
+│       ├── book_slot.html
+│       ├── edit_profile.html
+│       ├── leave_review.html
+│       ├── login.html
+│       ├── modify_booking.html
+│       ├── recover_username.html
+│       ├── register.html
+│       ├── reset_password.html
+│       ├── user_bookings.html
+│       └── user_dashboard.html
 │
 ├── routes/                    
 │   ├── __init__.py
