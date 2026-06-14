@@ -1,314 +1,132 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
-    <head>
-        <title>Upcoming Treks | Trek Mate</title>
-    </head>
+{% block title %}Upcoming Treks | Trek Mate{% endblock %}
 
-```
-<body>
+{% block content %}
 
-    <header>
-        <div>
-            <img src="{{ url_for('static', filename='images/logo.png') }}"
-                 alt="Trek Mate Logo"
-                 width="120">
-        </div>
-
-        <div>
-            <h1>Trek Mate</h1>
-            <p><em>Explore the Himalayas with locals</em></p>
-        </div>
-    </header>
+    <h2>Upcoming Treks</h2>
 
     <section>
-        <img src="{{ url_for('static', filename='images/banner.png') }}"
-             alt="Banner Image"
-             width="100%">
+        <h3>Filters</h3>
+
+        <form method="get">
+
+            <p>
+                <label>Country</label><br>
+                <select name="country">
+                    <option value="">All Countries</option>
+                    {% for country in countries %}
+                    <option value="{{ country }}">{{ country }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label>Region</label><br>
+                <select name="region">
+                    <option value="">All Regions</option>
+                    {% for region in regions %}
+                    <option value="{{ region }}">{{ region }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label>Duration</label><br>
+                <input type="checkbox" name="duration" value="7-10"> 7–10 Days<br>
+                <input type="checkbox" name="duration" value="11-15"> 11–15 Days<br>
+                <input type="checkbox" name="duration" value="15+"> 15+ Days
+            </p>
+
+            <p>
+                <label>Difficulty</label><br>
+                <select name="difficulty">
+                    <option value="">All</option>
+                    <option>Easy</option>
+                    <option>Moderate</option>
+                    <option>Difficult</option>
+                </select>
+            </p>
+
+            <p>
+                <label>Season</label><br>
+                <select name="season">
+                    <option value="">All Seasons</option>
+                    <option>Spring</option>
+                    <option>Summer</option>
+                    <option>Autumn</option>
+                    <option>Winter</option>
+                </select>
+            </p>
+
+            <p>
+                <label>Status</label><br>
+                <select name="status">
+                    <option value="">All</option>
+                    <option>Open</option>
+                    <option>Closed</option>
+                </select>
+            </p>
+
+            <button type="submit">Apply Filters</button>
+
+        </form>
     </section>
 
-    <nav>
-
-        <div>
-            <form action="{{ url_for('treks') }}" method="get">
-                <input type="text"
-                       name="search"
-                       placeholder="Search treks...">
-                <button type="submit">Search</button>
-            </form>
-        </div>
-
-        <ul>
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('about') }}">About Us</a></li>
-            <li><a href="{{ url_for('treks') }}">Upcoming Treks</a></li>
-            <li><a href="{{ url_for('login') }}">Sign In</a></li>
-        </ul>
-
-    </nav>
-
-    <main>
-
-        <h2>Upcoming Treks</h2>
-
-        <section>
-
-            <h3>Filters</h3>
-
-            <form method="get">
-
-                <p>
-
-                    <label>Country</label><br>
-                    <select name="country">
-                        <option value="">All Countries</option>
-
-                        {% for country in countries %}
-                        <option value="{{ country }}">
-                            {{ country }}
-                        </option>
-                        {% endfor %}
-
-                    </select>
-
-                </p>
-
-                <p>
-
-                    <label>Region</label><br>
-                    <select name="region">
-                        <option value="">All Regions</option>
-
-                        {% for region in regions %}
-                        <option value="{{ region }}">
-                            {{ region }}
-                        </option>
-                        {% endfor %}
-
-                    </select>
-
-                </p>
-
-                <p>
-
-                    <label>Duration</label><br>
-
-                    <input type="checkbox"
-                           name="duration"
-                           value="7-10">
-                    7–10 Days
-
-                    <br>
-
-                    <input type="checkbox"
-                           name="duration"
-                           value="11-15">
-                    11–15 Days
-
-                    <br>
-
-                    <input type="checkbox"
-                           name="duration"
-                           value="15+">
-                    15+ Days
-
-                </p>
-
-                <p>
-
-                    <label>Difficulty</label><br>
-
-                    <select name="difficulty">
-                        <option value="">All</option>
-                        <option>Easy</option>
-                        <option>Moderate</option>
-                        <option>Difficult</option>
-                    </select>
-
-                </p>
-
-                <p>
-
-                    <label>Season</label><br>
-
-                    <select name="season">
-                        <option value="">All Seasons</option>
-                        <option>Spring</option>
-                        <option>Summer</option>
-                        <option>Autumn</option>
-                        <option>Winter</option>
-                    </select>
-
-                </p>
-
-                <p>
-
-                    <label>Status</label><br>
-
-                    <select name="status">
-                        <option value="">All</option>
-                        <option>Open</option>
-                        <option>Closed</option>
-                    </select>
-
-                </p>
-
-                <button type="submit">
-                    Apply Filters
-                </button>
-
-            </form>
-
-        </section>
-
-        <hr>
-
-        {% for trek in treks %}
-
-        <section>
-
-            <img src="{{ url_for('static', filename='images/' ~ trek.image) }}"
-                 alt="{{ trek.trek_name }}"
-                 width="350">
-
-            <h3>
-                {{ trek.trek_name }}
-            </h3>
-
-            <p>
-                <strong>Trek ID:</strong>
-                {{ trek.trek_id }}
-            </p>
-
-            <p>
-                <strong>Country:</strong>
-                {{ trek.country }}
-            </p>
-
-            <p>
-                <strong>Region:</strong>
-                {{ trek.region }}
-            </p>
-
-            <p>
-                <strong>Duration:</strong>
-                {{ trek.duration }} days
-            </p>
-
-            <p>
-                <strong>Difficulty:</strong>
-                {{ trek.difficulty }}
-                <a href="{{ url_for('difficulty') }}">
-                    Learn More
-                </a>
-            </p>
-
-            <p>
-                <strong>Season:</strong>
-                {{ trek.season }}
-            </p>
-
-            <p>
-                <strong>Itinerary:</strong><br>
-                {{ trek.itinerary }}
-            </p>
-
-            <h4>Available Slots</h4>
-
-            <table border="1">
-
-                <tr>
-                    <th>Slot</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-
-                {% for slot in slots %}
-
-                {% if slot.trek_id == trek.trek_id %}
-
-                <tr>
-
-                    <td>
-                        {{ slot.slot }}
-                    </td>
-
-                    <td>
-                        {{ slot.status }}
-                        ({{ slot.booked }}/{{ slot.capacity }}
-                        booked)
-                    </td>
-
-                    <td>
-
-                        {% if slot.status == 'Open' %}
-
-                        <a href="{{ url_for('book_slot',
-                                            slot_id=slot.slot_id) }}">
-                            Book
-                        </a>
-
-                        {% else %}
-
+    <hr>
+
+    {% for trek in treks %}
+    <section>
+
+        <img src="{{ url_for('static', filename='images/' ~ trek.image) }}"
+             alt="{{ trek.trek_name }}"
+             width="350">
+
+        <h3>{{ trek.trek_name }}</h3>
+        <p><strong>Trek ID:</strong> {{ trek.trek_id }}</p>
+        <p><strong>Country:</strong> {{ trek.country }}</p>
+        <p><strong>Region:</strong> {{ trek.region }}</p>
+        <p><strong>Duration:</strong> {{ trek.duration }} days</p>
+        <p>
+            <strong>Difficulty:</strong> {{ trek.difficulty }}
+            <a href="{{ url_for('difficulty') }}">Learn More</a>
+        </p>
+        <p><strong>Season:</strong> {{ trek.season }}</p>
+        <p><strong>Itinerary:</strong><br>{{ trek.itinerary }}</p>
+
+        <h4>Available Slots</h4>
+
+        <table border="1">
+            <tr>
+                <th>Slot</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for slot in slots %}
+            {% if slot.trek_id == trek.trek_id %}
+            <tr>
+                <td>{{ slot.slot }}</td>
+                <td>{{ slot.status }} ({{ slot.booked }}/{{ slot.capacity }} booked)</td>
+                <td>
+                    {% if slot.status == 'Open' %}
+                        <a href="{{ url_for('book_slot', slot_id=slot.slot_id) }}">Book</a>
+                    {% else %}
                         Closed
+                    {% endif %}
+                </td>
+            </tr>
+            {% endif %}
+            {% endfor %}
 
-                        {% endif %}
+        </table>
 
-                    </td>
+        <br>
 
-                </tr>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
 
-                {% endif %}
+    </section>
+    <hr>
+    {% endfor %}
 
-                {% endfor %}
-
-            </table>
-
-            <br>
-
-            <a href="{{ url_for('contact') }}">
-                Contact Us
-            </a>
-
-        </section>
-
-        <hr>
-
-        {% endfor %}
-
-    </main>
-
-    <footer>
-
-        <hr>
-
-        <h3>Trek Mate</h3>
-
-        <p>
-            Run by locals, for locals
-        </p>
-
-        <p>
-            Email: contact@trekmate.com
-        </p>
-
-        <p>
-            Phone/WhatsApp: +91 9999999999
-        </p>
-
-        <p>
-            Mailing Address:
-            245, E-Block, Mall Road,
-            Himachal Pradesh, India
-        </p>
-
-        <p>
-            &copy; Trek Mate
-        </p>
-
-    </footer>
-
-</body>
-```
-
-</html>
+{% endblock %}
