@@ -2,7 +2,7 @@ from app import db
 
 class User(db.Model):
     __tablename__ = 'user'
-    user_id       = db.Column(db.Integer, primary_key=True)
+    user_id       = db.Column(db.Integer, primary_key=True, autoincrement=True)
     first_name    = db.Column(db.String(50), nullable=False)
     last_name     = db.Column(db.String(50), nullable=False)
     email         = db.Column(db.String(100), unique=True, nullable=False)
@@ -21,12 +21,12 @@ class User(db.Model):
 
 class Staff(db.Model):
     __tablename__       = 'staff'
-    staff_id            = db.Column(db.Integer, primary_key=True)
+    staff_id            = db.Column(db.Integer, primary_key=True, autoincrement=True)
     employee_id         = db.Column(db.String(20), unique=True)
     first_name          = db.Column(db.String(50), nullable=False)
     last_name           = db.Column(db.String(50), nullable=False)
     email               = db.Column(db.String(100), unique=True, nullable=False)
-    phone               = db.Column(db.String(20))
+    phone               = db.Column(db.String(20), nullable=False)
     username            = db.Column(db.String(50), unique=True, nullable=False)
     password_hash       = db.Column(db.String(255), nullable=False)
     position            = db.Column(db.String(100))
@@ -59,7 +59,7 @@ class Staff(db.Model):
 
 class Trek(db.Model):
     __tablename__ = 'treks'
-    trek_id       = db.Column(db.Integer, primary_key=True)
+    trek_id       = db.Column(db.Integer, primary_key=True, autoincrement=True)
     trek_name     = db.Column(db.String(100), nullable=False)
     country       = db.Column(db.String(50))
     region        = db.Column(db.String(50))
@@ -73,7 +73,7 @@ class Trek(db.Model):
 
 class Slot(db.Model):
     __tablename__    = 'slots'
-    slot_id          = db.Column(db.Integer, primary_key=True)
+    slot_id          = db.Column(db.Integer, primary_key=True, autoincrement=True)
     trek_id          = db.Column(db.Integer, db.ForeignKey('treks.trek_id'), nullable=False)
     slot             = db.Column(db.String(50))
     start_date       = db.Column(db.Date)
@@ -86,14 +86,14 @@ class Slot(db.Model):
 
 class Booking(db.Model):
     __tablename__     = 'bookings'
-    booking_id        = db.Column(db.Integer, primary_key=True)
+    booking_id        = db.Column(db.Integer, primary_key=True, autoincrement=True)
     user_id           = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
     slot_id           = db.Column(db.Integer, db.ForeignKey('slots.slot_id'), nullable=False)
     participants      = db.Column(db.Integer)
     emergency_contact = db.Column(db.String(100))
     emergency_phone   = db.Column(db.String(20))
-    offloading        = db.Column(db.String(10))
-    food_preference   = db.Column(db.String(20))
+    offloading        = db.Column(db.String(10), default='No')
+    food_preference   = db.Column(db.String(20), default='Vegetarian')
     comments          = db.Column(db.Text)
     status            = db.Column(db.String(20), default='Confirmed')
     booking_date      = db.Column(db.Date)
@@ -101,7 +101,7 @@ class Booking(db.Model):
 
 class Review(db.Model):
     __tablename__ = 'reviews'
-    review_id     = db.Column(db.Integer, primary_key=True)
+    review_id     = db.Column(db.Integer, primary_key=True, autoincrement=True)
     booking_id    = db.Column(db.Integer, db.ForeignKey('bookings.booking_id'), nullable=False)
     user_id       = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
     trek_name     = db.Column(db.String(100))
@@ -112,7 +112,7 @@ class Review(db.Model):
 
 class ContactQuery(db.Model):
     __tablename__ = 'contact_queries'
-    query_id      = db.Column(db.Integer, primary_key=True)
+    query_id      = db.Column(db.Integer, primary_key=True, autoincrement=True)
     name          = db.Column(db.String(100), nullable=False)
     email         = db.Column(db.String(100), nullable=False)
     phone         = db.Column(db.String(20))
