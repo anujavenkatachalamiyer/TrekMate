@@ -9,3 +9,8 @@ app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///trekmate.db"
 
 db = SQLAlchemy(app)
+
+
+from models import *
+with app.app_context():
+    db.create_all()
