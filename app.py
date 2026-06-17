@@ -1,16 +1,15 @@
 import os
-from flask import Flask
-from flask import render_template
-from flask import request
+from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 
+current_dir = os.path.abspath(os.path.dirname(__file__))
+
 app = Flask(__name__)
-
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///trekmate.db"
-
-db = SQLAlchemy(app)
-
+app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///" + os.path.join(current_dir, "trekmate.db")
+db = SQLAlchemy()
+db.init_app(app)
+app.app_context().push()
 
 from models import *
-with app.app_context():
-    db.create_all()
+
+db.create_all()
