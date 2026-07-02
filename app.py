@@ -168,7 +168,8 @@ def admin_treks():
 def admin_users():
     return render_template("admin/admin_users.html")
 
-
-
+# RUN APP
+if __name__ == "__main__":
+    app.run(debug=True)
 
 
