@@ -48,78 +48,127 @@ def treks():
 
 # USER
 # 7 
-@app.route("user/book_slot")
+@app.route("/user/book_slot")
 def book_slot():
     return render_template("user/book_slot.html")
 
 # 8
-@app.route("user/edit_profile")
+@app.route("/user/edit_profile")
 def edit_profile():
     return render_template("user/edit_profile.html")
 
 # 9
-@app.route("user/leave_review")
+@app.route("/user/leave_review")
 def leave_review():
     return render_template("user/leave_review.html")
 
 # 10
-@app.route("user/login")
+@app.route("/user/login")
 def login():
     return render_template("user/login.html")
 
 # 11
-@app.route("user/modify_booking")
+@app.route("/user/modify_booking")
 def modify_booking():
     return render_template("user/modify_booking.html")
 
 # 12
-@app.route("user/recover_username")
+@app.route("/user/recover_username")
 def recover_username():
     return render_template("user/recover_username.html")
 
 # 13
-@app.route("user/register")
+@app.route("/user/register")
 def register():
     return render_template("user/register.html")
 
 
 # 14
-@app.route("user/reset_password")
+@app.route("/user/reset_password")
 def reset_password():
     return render_template("user/reset_password.html")
 
 
 # 15
-@app.route("user/user_bookings")
+@app.route("/user/user_bookings")
 def user_bookings():
     return render_template("user/user_bookings.html")
 
 
 # 16
-@app.route("user/user_dashboard")
+@app.route("/user/user_dashboard")
 def user_dashboard():
     return render_template("user/user_dashboard.html")
 
 # STAFF
 # 17
-@app.route("staff/staff_dashboard")
+@app.route("/staff/staff_dashboard")
 def staff_dashboard():
     return render_template("staff/staff_dashboard.html")
 
 # 18
-@app.route("staff/staff_login")
+@app.route("/staff/staff_login")
 def staff_login():
     return render_template("staff/staff_login.html")
 
 # 19
-@app.route("staff/staff_participants")
+@app.route("/staff/staff_participants")
 def staff_participants():
     return render_template("staff/staff_participants.html")
 
 # 20
-@app.route("staff/staff_register")
+@app.route("/staff/staff_register")
 def staff_register():
     return render_template("staff/staff_register.html")
+
+# 21
+@app.route("/staff/staff_trek_details")
+def staff_trek_details():
+    return render_template("staff/staff_trek_details.html")
+
+# 22
+@app.route("/staff/staff_update_trek")
+def staff_update_trek():
+    return render_template("staff/staff_update_trek.html")
+
+
+# ADMIN
+# 23
+@app.route("/admin/admin_add_trek")
+def admin_add_trek():
+    return render_template("admin/admin_add_trek.html")
+
+# 24
+@app.route("/admin/admin_dashboard")
+def admin_dashboard():
+    return render_template("admin/admin_dashboard.html")
+
+# 25
+@app.route("/admin/admin_edit_trek")
+def admin_edit_trek():
+    return render_template("admin/admin_edit_trek.html")
+
+# 26
+@app.route("/admin/admin_login")
+def admin_login():
+    return render_template("admin/admin_login.html")
+
+# 27
+@app.route("/admin/admin_staff")
+def admin_staff():
+    return render_template("admin/admin_staff.html")
+
+# 28
+@app.route("/admin/admin_treks")
+def admin_treks():
+    return render_template("admin/admin_treks.html")
+
+# 29
+@app.route("/admin/admin_users")
+def admin_users():
+    return render_template("admin/admin_users.html")
+
+
 
 
 
