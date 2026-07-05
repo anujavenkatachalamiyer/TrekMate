@@ -4,57 +4,83 @@
 
 {% block content %}
 
-    <h2 class="mb-4">Participants</h2>
+<h2 class="mb-4">Participants</h2>
 
-    {% if assigned_slots %}
-        {% for slot in assigned_slots %}
-        <section class="mb-4">
-            <h3>{{ slot.trek_name }}</h3>
-            <p><strong>Departure Date:</strong> {{ slot.start_date }}</p>
+{% if participants %}
 
-            {% if slot.bookings %}
-            <table class="table table-bordered table-hover">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Booking ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Participants</th>
-                        <th>Emergency Contact</th>
-                        <th>Emergency Phone</th>
-                        <th>Food Preference</th>
-                        <th>Offloading</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for booking in slot.bookings %}
-                    <tr>
-                        <td>{{ booking.booking_id }}</td>
-                        <td>{{ booking.first_name }} {{ booking.last_name }}</td>
-                        <td>{{ booking.email }}</td>
-                        <td>{{ booking.phone }}</td>
-                        <td>{{ booking.participants }}</td>
-                        <td>{{ booking.emergency_contact }}</td>
-                        <td>{{ booking.emergency_phone }}</td>
-                        <td>{{ booking.food_preference }}</td>
-                        <td>{{ booking.offloading }}</td>
-                        <td>{{ booking.status }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            {% else %}
-                <p>No participants have booked this departure yet.</p>
-            {% endif %}
-        </section>
-        <hr>
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Trek</th>
+            <th>Departure</th>
+            <th>Booking ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Participants</th>
+            <th>Emergency Contact</th>
+            <th>Emergency Phone</th>
+            <th>Food Preference</th>
+            <th>Offloading</th>
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for participant in participants %}
+
+        <tr>
+
+            <td>{{ participant.trek_name }}</td>
+
+            <td>{{ participant.start_date }}</td>
+
+            <td>{{ participant.booking_id }}</td>
+
+            <td>
+                {{ participant.first_name }}
+                {{ participant.last_name }}
+            </td>
+
+            <td>{{ participant.email }}</td>
+
+            <td>{{ participant.phone }}</td>
+
+            <td>{{ participant.participants }}</td>
+
+            <td>{{ participant.emergency_contact }}</td>
+
+            <td>{{ participant.emergency_phone }}</td>
+
+            <td>{{ participant.food_preference }}</td>
+
+            <td>{{ participant.offloading }}</td>
+
+            <td>{{ participant.status }}</td>
+
+        </tr>
+
         {% endfor %}
-    {% else %}
-        <p>No departures have been assigned to you.</p>
-    {% endif %}
 
-    <a href="{{ url_for('staff_dashboard') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p>No participants have been assigned to your treks.</p>
+
+{% endif %}
+
+<a href="{{ url_for('staff_dashboard') }}"
+   class="btn btn-secondary btn-sm">
+    Back to Dashboard
+</a>
 
 {% endblock %}
