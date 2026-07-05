@@ -1,6 +1,6 @@
 import os
 from flask import Flask, render_template, request
-from flask_sqlalchemy import SQLAlchemy
+from flask_sqlalchemy import SQLAlchemy, session
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
 
@@ -175,10 +175,37 @@ def user_dashboard():
     return render_template("user/user_dashboard.html")
 
 # STAFF
-# 17
+# 17 - staff, slots and treks + session
 @app.route("/staff/staff_dashboard")
 def staff_dashboard():
-    return render_template("staff/staff_dashboard.html")
+
+    staff = (
+        db.session.query(
+            Staff.first_name,
+            Staff.employee_id,
+            Staff.status
+        )
+        .filter_by(employee_id=session["employee_id"])
+        .first()
+    )
+
+    treks = (
+        db.session.query(
+            Slot.trek_id,
+            Trek.trek_name,
+            Slot.start_date,
+            Slot.status
+        )
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .filter(Slot.employee_id == session["employee_id"])
+        .all()
+    )
+
+    return render_template(
+        "staff/staff_dashboard.html",
+        staff=staff,
+        treks=treks
+    )
 
 # 18
 @app.route("/staff/staff_login")
