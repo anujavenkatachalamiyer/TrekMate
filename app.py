@@ -308,10 +308,28 @@ def admin_staff():
         approved_staff=approved_staff
     )
 
-# 28
+# 28 - treks
 @app.route("/admin/admin_treks")
 def admin_treks():
-    return render_template("admin/admin_treks.html")
+
+    treks = (
+        db.session.query(
+            Trek.trek_id,
+            Trek.trek_name,
+            Trek.country,
+            Trek.region,
+            Trek.duration,
+            Trek.difficulty,
+            Trek.season,
+            Trek.status
+        )
+        .all()
+    )
+
+    return render_template(
+        "admin/admin_treks.html",
+        treks=treks
+    )
 
 # 29
 @app.route("/admin/admin_users")
