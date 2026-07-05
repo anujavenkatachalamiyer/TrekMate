@@ -241,21 +241,69 @@ def staff_participants():
 )
     return render_template("staff/staff_participants.html", participants=participants)
 
-# 20
+# 20 - No DB
 @app.route("/staff/staff_register")
 def staff_register():
     return render_template("staff/staff_register.html")
 
-# 21
-@app.route("/staff/staff_trek_details")
-def staff_trek_details():
-    return render_template("staff/staff_trek_details.html")
+# 21 - route has trek_id, treks, slots
+@app.route("/staff/staff_trek_details/<int:trek_id>")
+def staff_trek_details(trek_id):
 
-# 22
-@app.route("/staff/staff_update_trek")
-def staff_update_trek():
-    return render_template("staff/staff_update_trek.html")
+    trek = (
+        db.session.query(Trek)
+        .filter_by(trek_id=trek_id)
+        .first()
+    )
 
+    slots = (
+        db.session.query(
+            Slot.slot_id,
+            Slot.start_date,
+            Slot.capacity,
+            Slot.booked,
+            (Slot.capacity - Slot.booked).label("available_places"),
+            Slot.status
+        )
+        .filter(
+            Slot.trek_id == trek_id,
+            Slot.employee_id == session["employee_id"]
+        )
+        .all()
+    )
+
+    return render_template(
+        "staff/staff_trek_details.html",
+        trek=trek,
+        slots=slots
+    )
+
+# 22 - route has slot_id, treks, slots
+@app.route("/staff/staff_update_trek/<int:slot_id>")
+def staff_update_trek(slot_id):
+
+    slot = (
+        db.session.query(
+            Slot.slot_id,
+            Trek.trek_name,
+            Slot.start_date,
+            Slot.capacity,
+            Slot.booked,
+            (Slot.capacity - Slot.booked).label("available_places"),
+            Slot.status
+        )
+        .join(Trek, Trek.trek_id == Slot.trek_id)
+        .filter(
+            Slot.slot_id == slot_id,
+            Slot.employee_id == session["employee_id"]
+        )
+        .first()
+    )
+
+    return render_template(
+        "staff/staff_update_trek.html",
+        slot=slot
+    )
 
 # ADMIN
 # 23 - No DB
