@@ -121,10 +121,33 @@ def treks():
                            slots=slots)
 
 # USER
-# 7 
-@app.route("/user/book_slot")
-def book_slot():
-    return render_template("user/book_slot.html")
+# 7 - slot_id in route, treks, slots
+@app.route("/user/book_slot/<int:slot_id>")
+def book_slot(slot_id):
+
+    booking = (
+        db.session.query(
+            Slot.slot_id,
+            Slot.start_date,
+            Slot.capacity,
+            Slot.booked,
+            (Slot.capacity - Slot.booked).label("available_places"),
+            Trek.trek_name,
+            Trek.country,
+            Trek.region,
+            Trek.duration,
+            Trek.difficulty,
+            Trek.image
+        )
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .filter(Slot.slot_id == slot_id)
+        .first()
+    )
+
+    return render_template(
+        "user/book_slot.html",
+        booking=booking
+    )
 
 # 8
 @app.route("/user/edit_profile")
