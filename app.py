@@ -331,10 +331,27 @@ def admin_treks():
         treks=treks
     )
 
-# 29
+# 29 - user
 @app.route("/admin/admin_users")
 def admin_users():
-    return render_template("admin/admin_users.html")
+
+    users = (
+        db.session.query(
+            User.user_id,
+            User.first_name,
+            User.last_name,
+            User.email,
+            User.phone,
+            User.username,
+            User.status
+        )
+        .all()
+    )
+
+    return render_template(
+        "admin/admin_users.html",
+        users=users
+    )
 
 # RUN APP
 if __name__ == "__main__":
