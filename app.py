@@ -207,20 +207,70 @@ def staff_update_trek():
 
 
 # ADMIN
-# 23
+# 23 - No DB
 @app.route("/admin/admin_add_trek")
 def admin_add_trek():
     return render_template("admin/admin_add_trek.html")
 
-# 24
+# 24 - No DB
 @app.route("/admin/admin_dashboard")
 def admin_dashboard():
     return render_template("admin/admin_dashboard.html")
 
-# 25
-@app.route("/admin/admin_edit_trek")
-def admin_edit_trek():
-    return render_template("admin/admin_edit_trek.html")
+# 25 - routed to trek_id, treks,slots,staff
+@app.route("/admin/admin_edit_trek/<int:trek_id>")
+def admin_edit_trek(trek_id):
+
+    # Matching trek
+    trek = (
+        db.session.query(
+            Trek.trek_id,
+            Trek.trek_name,
+            Trek.country,
+            Trek.region,
+            Trek.duration,
+            Trek.difficulty,
+            Trek.image,
+            Trek.itinerary,
+            Trek.status
+        )
+        .filter_by(trek_id=trek_id)
+        .first()
+    )
+
+    # Slots for the trek
+    slots = (
+        db.session.query(
+            Slot.slot_id,
+            Slot.trek_id,
+            Slot.start_date,
+            Slot.capacity,
+            Slot.booked,
+            (Slot.capacity - Slot.booked).label("available_places"),
+            Slot.status,
+            Slot.employee_id
+    )
+    .filter_by(trek_id=trek_id)
+    .all()
+    )
+
+    # Approved staff for dropdown
+    approved_staff = (
+        db.session.query(
+            Staff.employee_id,
+            Staff.first_name,
+            Staff.last_name
+        )
+        .filter_by(status="Approved")
+        .all()
+    )
+
+    return render_template(
+        "admin/admin_edit_trek.html",
+        trek=trek,
+        slots=slots,
+        approved_staff=approved_staff
+    )
 
 # 26
 @app.route("/admin/admin_login")
