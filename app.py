@@ -212,7 +212,7 @@ def staff_dashboard():
 def staff_login():
     return render_template("staff/staff_login.html")
 
-# 19
+# 19 - slots, treks, bookings, user
 @app.route("/staff/staff_participants")
 def staff_participants():
 
