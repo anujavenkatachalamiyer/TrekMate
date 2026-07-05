@@ -15,36 +15,110 @@ from models import *
 db.create_all()
 
 # flask routes
-# GENERAL
-# 1
+# PUBLIC
+# 1 - No DB
 @app.route("/")
 def home():
     return render_template("home.html")
 
-# 2
+# 2 - staff, reviews
 @app.route("/about")
 def about():
-    return render_template("about.html")
+    staff = (
+    db.session.query(
+        Staff.first_name,
+        Staff.last_name,
+        Staff.position,
+        Staff.description,
+        Staff.img
+    )
+    .filter(Staff.status == "Approved")
+    .all()
+)
+    reviews = (
+    db.session.query(
+        Review.message,
+        Review.trek_name,
+        Review.month_year,
+        User.first_name
+    )
+    .join(User, Review.user_id == User.user_id)
+    .filter(Review.rating > 3)
+    .limit(3)
+    .all()
+)
+    return render_template("about.html",
+                           staff=staff, 
+                           reviews=reviews)
 
-# 3
+# 3 - No DB
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
 
-# 4
+# 4 - No DB
 @app.route("/difficulty")
 def difficulty():
     return render_template("difficulty.html")
 
-# 5
+# 5 - No DB
 @app.route("/terms")
 def terms():
     return render_template("terms.html")
 
-# 6
+# 6 - countries, regions, treks, slots
 @app.route("/treks")
 def treks():
-    return render_template("treks.html")
+
+    countries_query = (
+        db.session.query(Trek.country)
+        .filter_by(status="Open")
+        .distinct()
+        .all())
+    
+    countries = [row.country for row in countries_query]
+
+
+    regions_query = (
+        db.session.query(Trek.region)
+        .filter_by(status="Open")
+        .distinct()
+        .all())
+
+    regions = [row.region for row in regions_query]
+
+    treks = (
+        db.session.query(
+            Trek.trek_name,
+            Trek.trek_id,
+            Trek.country,
+            Trek.region,
+            Trek.duration,
+            Trek.difficulty,
+            Trek.season,
+            Trek.itinerary,
+            Trek.image
+        )
+        .filter_by(status="Open")
+        .all()
+    )
+
+    slots = (
+        db.session.query(
+            Slot.trek_id,
+            Slot.slot_id,
+            Slot.slot,
+            Slot.status,
+            Slot.booked,
+            Slot.capacity
+        )
+        .all()
+    )
+    return render_template("treks.html", 
+                           countries=countries, 
+                           regions=regions, 
+                           treks=treks, 
+                           slots=slots)
 
 # USER
 # 7 
@@ -171,5 +245,3 @@ def admin_users():
 # RUN APP
 if __name__ == "__main__":
     app.run(debug=True)
-
-
