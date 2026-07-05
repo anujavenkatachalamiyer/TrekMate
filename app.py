@@ -207,7 +207,7 @@ def staff_dashboard():
         treks=treks
     )
 
-# 18
+# 18- No DB
 @app.route("/staff/staff_login")
 def staff_login():
     return render_template("staff/staff_login.html")
@@ -215,7 +215,31 @@ def staff_login():
 # 19
 @app.route("/staff/staff_participants")
 def staff_participants():
-    return render_template("staff/staff_participants.html")
+
+    participants = (
+    db.session.query(
+        Slot.slot_id,
+        Trek.trek_name,
+        Slot.start_date,
+        Booking.booking_id,
+        User.first_name,
+        User.last_name,
+        User.email,
+        User.phone,
+        Booking.participants,
+        Booking.emergency_contact,
+        Booking.emergency_phone,
+        Booking.food_preference,
+        Booking.offloading,
+        Booking.status
+    )
+    .join(Trek, Slot.trek_id == Trek.trek_id)
+    .join(Booking, Slot.slot_id == Booking.slot_id)
+    .join(User, Booking.user_id == User.user_id)
+    .filter(Slot.employee_id == session["employee_id"])
+    .all()
+)
+    return render_template("staff/staff_participants.html", participants=participants)
 
 # 20
 @app.route("/staff/staff_register")
