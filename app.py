@@ -277,10 +277,36 @@ def admin_edit_trek(trek_id):
 def admin_login():
     return render_template("admin/admin_login.html")
 
-# 27
+# 27 - staff
 @app.route("/admin/admin_staff")
 def admin_staff():
-    return render_template("admin/admin_staff.html")
+
+    # Pending staff applications - all fields
+    pending_staff = (
+        Staff.query
+        .filter_by(status="Pending")
+        .all()
+    )
+
+    # Approved staff
+    approved_staff = (
+        db.session.query(
+            Staff.staff_id,
+            Staff.employee_id,
+            Staff.first_name,
+            Staff.last_name,
+            Staff.position,
+            Staff.status
+        )
+        .filter_by(status="Approved")
+        .all()
+    )
+
+    return render_template(
+        "admin/admin_staff.html",
+        pending_staff=pending_staff,
+        approved_staff=approved_staff
+    )
 
 # 28
 @app.route("/admin/admin_treks")
