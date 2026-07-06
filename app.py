@@ -437,16 +437,27 @@ def staff_update_trek(slot_id):
 # 23 - No DB
 @app.route("/admin/admin_add_trek")
 def admin_add_trek():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+    
     return render_template("admin/admin_add_trek.html")
 
 # 24 - No DB
 @app.route("/admin/admin_dashboard")
 def admin_dashboard():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+    
     return render_template("admin/admin_dashboard.html")
 
 # 25 - routed to trek_id, treks,slots,staff
 @app.route("/admin/admin_edit_trek/<int:trek_id>")
 def admin_edit_trek(trek_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
 
     # Matching trek
     trek = (
@@ -508,6 +519,9 @@ def admin_login():
 @app.route("/admin/admin_staff")
 def admin_staff():
 
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
     # Pending staff applications - all fields
     pending_staff = (
         Staff.query
@@ -539,6 +553,9 @@ def admin_staff():
 @app.route("/admin/admin_treks")
 def admin_treks():
 
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
     treks = (
         db.session.query(
             Trek.trek_id,
@@ -561,6 +578,9 @@ def admin_treks():
 # 29 - user
 @app.route("/admin/admin_users")
 def admin_users():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
 
     users = (
         db.session.query(
