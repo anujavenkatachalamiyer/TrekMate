@@ -149,17 +149,29 @@ def book_slot(slot_id):
         booking=booking
     )
 
-# 8 - user for pre-filled info
+# 8
 @app.route("/user/edit_profile")
 def edit_profile():
     return render_template(
         "user/edit_profile.html"
     )
 
-# 9
-@app.route("/user/leave_review")
-def leave_review():
-    return render_template("user/leave_review.html")
+# 9 - bookings, treks (join with slot_id to link to treks)
+@app.route("/user/leave_review/<int:booking_id>")
+def leave_review(booking_id):
+
+    booking = (
+        db.session.query(Booking, Trek) # only tables template needs
+        .join(Slot, Booking.slot_id == Slot.slot_id)
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .filter(Booking.booking_id == booking_id)
+        .first()
+    )
+
+    return render_template(
+        "user/leave_review.html",
+        booking=booking
+    )
 
 # 10
 @app.route("/user/login")
