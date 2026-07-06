@@ -149,10 +149,18 @@ def book_slot(slot_id):
         booking=booking
     )
 
-# 8
+# 8 - user for pre-filled info
 @app.route("/user/edit_profile")
 def edit_profile():
-    return render_template("user/edit_profile.html")
+
+    user = User.query.filter_by(
+        user_id=session["user_id"]
+    ).first()
+
+    return render_template(
+        "user/edit_profile.html",
+        user=user
+    )
 
 # 9
 @app.route("/user/leave_review")
