@@ -295,6 +295,9 @@ def user_dashboard():
 @app.route("/staff/staff_dashboard")
 def staff_dashboard():
 
+    if "employee_id" not in session:
+        return redirect(url_for("staff_login"))
+
     staff = (
         db.session.query(
             Staff.first_name,
@@ -332,6 +335,9 @@ def staff_login():
 @app.route("/staff/staff_participants")
 def staff_participants():
 
+    if "employee_id" not in session:
+        return redirect(url_for("staff_login"))
+
     participants = (
     db.session.query(
         Slot.slot_id,
@@ -365,6 +371,9 @@ def staff_register():
 # 21 - route has trek_id, treks, slots
 @app.route("/staff/staff_trek_details/<int:trek_id>")
 def staff_trek_details(trek_id):
+        
+    if "employee_id" not in session:
+        return redirect(url_for("staff_login"))
 
     trek = (
         db.session.query(Trek)
@@ -397,6 +406,9 @@ def staff_trek_details(trek_id):
 # 22 - route has slot_id, treks, slots
 @app.route("/staff/staff_update_trek/<int:slot_id>")
 def staff_update_trek(slot_id):
+
+    if "employee_id" not in session:
+        return redirect(url_for("staff_login"))
 
     slot = (
         db.session.query(
