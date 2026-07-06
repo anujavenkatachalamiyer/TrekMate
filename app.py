@@ -7,7 +7,7 @@ from flask import (
     redirect,
     url_for
 )
-from flask_sqlalchemy import SQLAlchemy, session
+from flask_sqlalchemy import SQLAlchemy
 from datetime import date
 from dotenv import load_dotenv
 from werkzeug.security import check_password_hash
