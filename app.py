@@ -232,6 +232,9 @@ def reset_password():
 @app.route("/user/user_bookings")
 def user_bookings():
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
     bookings = (
         db.session.query(
             Booking.booking_id,
