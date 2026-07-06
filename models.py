@@ -120,3 +120,11 @@ class ContactQuery(db.Model):
     question      = db.Column(db.Text, nullable=False)
     submitted_at  = db.Column(db.DateTime)
     status        = db.Column(db.String(20), default='Open')
+
+
+class Admin(db.Model):
+    __tablename__ = "admin"
+
+    admin_id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
