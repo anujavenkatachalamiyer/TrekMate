@@ -19,15 +19,19 @@
             <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
             <p><strong>Status:</strong> {{ booking.status }}</p>
 
+            {% if booking.start_date >= today and booking.status == "Confirmed" %}
             <a href="{{ url_for('modify_booking', booking_id=booking.booking_id) }}"
-               class="btn btn-dark btn-sm">
+            class="btn btn-dark btn-sm">
                 Modify Booking
             </a>
+            {% endif %}
 
+            {% if booking.start_date < today %}
             <a href="{{ url_for('leave_review', booking_id=booking.booking_id) }}"
-               class="btn btn-outline-dark btn-sm">
+            class="btn btn-outline-dark btn-sm">
                 Leave Review
             </a>
+            {% endif %}
 
         </div>
     </div>
