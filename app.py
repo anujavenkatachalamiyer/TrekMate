@@ -231,10 +231,10 @@ def login():
 
     return render_template("user/login.html")
 
-# LOGOUT
-@app.route("/logout")
-def logout():
-    session.clear()
+# USER LOGOUT
+@app.route("/user/logout")
+def user_logout():
+    session.pop("user_id", None)
     return redirect(url_for("login"))
 
 # 11
@@ -359,9 +359,47 @@ def staff_dashboard():
     )
 
 # 18- No DB
-@app.route("/staff/staff_login")
+@app.route("/staff/login", methods=["GET", "POST"])
 def staff_login():
+
+    if request.method == "POST":
+
+        # Get staff object using username
+        staff = Staff.query.filter_by(
+            username=request.form["username"]
+        ).first()
+
+        # Check password
+        if staff and check_password_hash(
+            staff.password_hash,
+            request.form["password"]
+        ):
+
+            # Only approved staff can login - redirect to staff_login
+            if staff.status != "Approved":
+                return render_template(
+                    "staff/staff_login.html",
+                    error="Pending Approval"
+                )
+
+            # Store session
+            session["employee_id"] = staff.employee_id
+
+            # Redirect to dashboard
+            return redirect(url_for("staff_dashboard"))
+
+        return render_template(
+            "staff/staff_login.html",
+            error="Invalid username or password."
+        )
+
     return render_template("staff/staff_login.html")
+
+# STAFF LOGOUT
+@app.route("/staff/logout")
+def staff_logout():
+    session.pop("employee_id", None)
+    return redirect(url_for("staff_login"))
 
 # 19 - slots, treks, bookings, user
 @app.route("/staff/staff_participants")
@@ -543,9 +581,39 @@ def admin_edit_trek(trek_id):
     )
 
 # 26
-@app.route("/admin/admin_login")
+@app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
+
+    if request.method == "POST":
+
+        # Get admin object using username
+        admin = Admin.query.filter_by(
+            username=request.form["username"]
+        ).first()
+
+        # Check password
+        if admin and check_password_hash(
+            admin.password_hash,
+            request.form["password"]
+        ):
+
+            # Store session
+            session["admin_id"] = admin.admin_id
+
+            # Redirect to dashboard
+            return redirect(url_for("admin_dashboard"))
+
+        return render_template(
+            "admin/admin_login.html",
+            error="Invalid username or password."
+        )
+
     return render_template("admin/admin_login.html")
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin_id", None)
+    return redirect(url_for("admin_login"))
 
 # 27 - staff
 @app.route("/admin/admin_staff")
@@ -631,12 +699,6 @@ def admin_users():
         "admin/admin_users.html",
         users=users
     )
-
-# LOGOUT - redirect to home 
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect(url_for("home"))
 
 
 # RUN APP
