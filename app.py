@@ -10,6 +10,7 @@ from flask import (
 from flask_sqlalchemy import SQLAlchemy, session
 from datetime import date
 from dotenv import load_dotenv
+from werkzeug.security import check_password_hash
 from models import *
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
@@ -200,10 +201,41 @@ def leave_review(booking_id):
         booking=booking
     )
 
-# 10
-@app.route("/user/login")
+# 10 - users
+@app.route("/user/login", methods=["GET", "POST"])
 def login():
+
+    if request.method == "POST":
+
+        # Find the user
+        user = User.query.filter_by(
+            username=request.form["username"]
+        ).first()
+
+        # Validate password
+        if user and check_password_hash(
+            user.password_hash,
+            request.form["password"]
+        ):
+            # Save login session
+            session["user_id"] = user.user_id
+
+            # Redirect to dashboard
+            return redirect(url_for("user_dashboard"))
+
+        # Login failed
+        return render_template(
+            "user/login.html",
+            error="Invalid username or password."
+        )
+
     return render_template("user/login.html")
+
+# LOGOUT
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 # 11
 @app.route("/user/modify_booking/<int:booking_id>")
