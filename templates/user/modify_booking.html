@@ -10,38 +10,52 @@
 
     <div class="row">
         <div class="col-md-6">
+
             <form action="{{ url_for('modify_booking', booking_id=booking.booking_id) }}" method="post">
 
                 <div class="mb-3">
                     <label class="form-label">Participants</label>
-                    <input type="number" name="participants" value="{{ booking.participants }}" min="1" class="form-control">
+                    <input type="number"
+                           name="participants"
+                           min="1"
+                           class="form-control"
+                           required>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Food Preference</label>
-                    <select name="food_preference" class="form-select">
-                        <option>Vegetarian</option>
-                        <option>Non-Vegetarian</option>
+                    <select name="food_preference" class="form-select" required>
+                        <option value="">Select Food Preference</option>
+                        <option value="Vegetarian">Vegetarian</option>
+                        <option value="Non-Vegetarian">Non-Vegetarian</option>
                     </select>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Offloading Service</label>
-                    <select name="offloading" class="form-select">
-                        <option>No</option>
-                        <option>Yes</option>
+                    <select name="offloading" class="form-select" required>
+                        <option value="">Select an Option</option>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-dark">Save Changes</button>
+                <button type="submit" class="btn btn-dark">
+                    Save Changes
+                </button>
 
             </form>
 
             <hr>
 
             <form action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}" method="post">
-                <button type="submit" class="btn btn-danger">Cancel Booking</button>
+
+                <button type="submit" class="btn btn-danger">
+                    Cancel Booking
+                </button>
+
             </form>
+
         </div>
     </div>
 
