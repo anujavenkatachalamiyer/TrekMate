@@ -1,6 +1,7 @@
 from app import app, db
 from models import *
 from datetime import date
+from werkzeug.security import generate_password_hash
 
 with app.app_context():
 
@@ -129,14 +130,25 @@ with app.app_context():
 
     # Contact
     query1 = ContactQuery(
-    name="Rahul Sharma",
-    email="rahul@example.com",
-    phone="+919876500000",
-    subject="Difficulty Level",
-    question="Is Everest Base Camp suitable for a beginner runner?",
-    status="Open"
+        name="Rahul Sharma",
+        email="rahul@example.com",
+        phone="+919876500000",
+        subject="Difficulty Level",
+        question="Is Everest Base Camp suitable for a beginner runner?",
+        status="Open"
     )   
 
     
     db.session.add(query1)
     db.session.commit()
+
+
+    # Admin
+    admin1 = Admin(
+        username="admin"
+        password_hash=generate_password_hash("gt36281bL")
+    )
+
+    db.session.add(admin1)
+    db.session.commit()
+
