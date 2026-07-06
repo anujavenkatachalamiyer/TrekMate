@@ -20,7 +20,7 @@ with app.app_context():
         activities="Running, Trekking, Mountaineering",
         experience="Completed BMC and climbed Lobuche East",
         username="anuja",
-        password_hash="hashed_password",
+        password_hash=generate_password_hash("hy3y73tg"),
         status="Active"
     )
     # Staff
@@ -32,7 +32,7 @@ with app.app_context():
         email="dawa@example.com",
         phone="+9779812345678",
         username="dawa",
-        password_hash="hashed_password",
+        password_hash=generate_password_hash("2rwvdgvu4"),
         position="Lead Guide",
         description="Experienced high-altitude trekking guide.",
         img="dawa.jpg",
@@ -145,7 +145,7 @@ with app.app_context():
 
     # Admin
     admin1 = Admin(
-        username="admin"
+        username="admin",
         password_hash=generate_password_hash("gt36281bL")
     )
 
