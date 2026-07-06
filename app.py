@@ -1,17 +1,30 @@
 import os
-from flask import Flask, render_template, request
+from flask import (
+    Flask,
+    render_template,
+    request,
+    session,
+    redirect,
+    url_for
+)
 from flask_sqlalchemy import SQLAlchemy, session
 from datetime import date
+from dotenv import load_dotenv
+from models import *
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
+load_dotenv()
 
 app = Flask(__name__)
+
+# secret key to store session cookies
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+
+# db config
 app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///" + os.path.join(current_dir, "trekmate.db")
 db = SQLAlchemy()
 db.init_app(app)
 app.app_context().push()
-
-from models import *
 
 db.create_all()
 
