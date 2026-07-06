@@ -4,38 +4,40 @@
 
 {% block content %}
 
-    <h2 class="mb-4">My Bookings</h2>
+<h2 class="mb-4">My Bookings</h2>
 
-    <h3>Upcoming Treks</h3>
-
-    {% for booking in upcoming_bookings %}
+{% if bookings %}
+    {% for booking in bookings %}
     <div class="card mb-3">
         <div class="card-body">
+
             <h4 class="card-title">{{ booking.trek_name }}</h4>
+
             <p><strong>Location:</strong> {{ booking.country }}</p>
             <p><strong>Difficulty:</strong> {{ booking.difficulty }}</p>
-            <p><strong>Start Date:</strong> {{ booking.start_date }}</p>
-            <p><strong>End Date:</strong> {{ booking.end_date }}</p>
+            <p><strong>Departure:</strong> {{ booking.start_date }}</p>
+            <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
             <p><strong>Status:</strong> {{ booking.status }}</p>
-            <a href="{{ url_for('modify_booking', booking_id=booking.booking_id) }}" class="btn btn-dark btn-sm">Modify Booking</a>
+
+            <a href="{{ url_for('modify_booking', booking_id=booking.booking_id) }}"
+               class="btn btn-dark btn-sm">
+                Modify Booking
+            </a>
+
+            <a href="{{ url_for('leave_review', booking_id=booking.booking_id) }}"
+               class="btn btn-outline-dark btn-sm">
+                Leave Review
+            </a>
+
         </div>
     </div>
     {% endfor %}
+{% else %}
+    <p>You have not made any bookings yet.</p>
+{% endif %}
 
-    <h3 class="mt-4">Past Treks</h3>
-
-    {% for booking in past_bookings %}
-    <div class="card mb-3">
-        <div class="card-body">
-            <h4 class="card-title">{{ booking.trek_name }}</h4>
-            <p><strong>Location:</strong> {{ booking.country }}</p>
-            <p><strong>Difficulty:</strong> {{ booking.difficulty }}</p>
-            <p><strong>Dates:</strong> {{ booking.start_date }} - {{ booking.end_date }}</p>
-            <a href="{{ url_for('leave_review', booking_id=booking.booking_id) }}" class="btn btn-outline-dark btn-sm">Leave Review</a>
-        </div>
-    </div>
-    {% endfor %}
-
-    <a href="{{ url_for('treks') }}" class="btn btn-dark mt-3">Book Another Trek</a>
+<a href="{{ url_for('treks') }}" class="btn btn-dark mt-3">
+    Book Another Trek
+</a>
 
 {% endblock %}
