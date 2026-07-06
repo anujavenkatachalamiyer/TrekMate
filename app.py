@@ -549,6 +549,13 @@ def admin_users():
         users=users
     )
 
+# LOGOUT - redirect to home 
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
+
+
 # RUN APP
 if __name__ == "__main__":
     app.run(debug=True)
