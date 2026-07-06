@@ -139,6 +139,9 @@ def treks():
 @app.route("/user/book_slot/<int:slot_id>")
 def book_slot(slot_id):
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
     booking = (
         db.session.query(
             Slot.slot_id,
@@ -166,6 +169,10 @@ def book_slot(slot_id):
 # 8
 @app.route("/user/edit_profile")
 def edit_profile():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+    
     return render_template(
         "user/edit_profile.html"
     )
@@ -173,6 +180,9 @@ def edit_profile():
 # 9 - bookings, treks (join with slot_id to link to treks)
 @app.route("/user/leave_review/<int:booking_id>")
 def leave_review(booking_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
 
     booking = (
         db.session.query(
@@ -198,6 +208,9 @@ def login():
 # 11
 @app.route("/user/modify_booking/<int:booking_id>")
 def modify_booking(booking_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
 
     booking = (
     db.session.query(
