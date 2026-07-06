@@ -260,6 +260,9 @@ def user_bookings():
 @app.route("/user/user_dashboard")
 def user_dashboard():
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
     user = (
         User.query
         .filter_by(user_id=session["user_id"])
