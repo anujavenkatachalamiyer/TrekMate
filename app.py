@@ -1,6 +1,7 @@
 import os
 from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy, session
+from datetime import date
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
 
@@ -161,7 +162,10 @@ def edit_profile():
 def leave_review(booking_id):
 
     booking = (
-        db.session.query(Booking, Trek) # only tables template needs
+        db.session.query(
+            Booking.booking_id,
+            Trek.trek_name
+        )
         .join(Slot, Booking.slot_id == Slot.slot_id)
         .join(Trek, Slot.trek_id == Trek.trek_id)
         .filter(Booking.booking_id == booking_id)
@@ -179,9 +183,20 @@ def login():
     return render_template("user/login.html")
 
 # 11
-@app.route("/user/modify_booking")
-def modify_booking():
-    return render_template("user/modify_booking.html")
+@app.route("/user/modify_booking/<int:booking_id>")
+def modify_booking(booking_id):
+
+    booking = (
+    db.session.query(
+        Booking.booking_id,
+        Trek.trek_name
+    )
+    .join(Slot, Booking.slot_id == Slot.slot_id)
+    .join(Trek, Slot.trek_id == Trek.trek_id)
+    .filter(Booking.booking_id == booking_id)
+    .first()
+)
+    return render_template("user/modify_booking.html", booking=booking)
 
 # 12
 @app.route("/user/recover_username")
@@ -200,16 +215,48 @@ def reset_password():
     return render_template("user/reset_password.html")
 
 
-# 15
+# 15 - bookings, date
 @app.route("/user/user_bookings")
 def user_bookings():
-    return render_template("user/user_bookings.html")
+
+    bookings = (
+        db.session.query(
+            Booking.booking_id,
+            Booking.booking_date,
+            Booking.status,
+            Trek.trek_name,
+            Trek.country,
+            Trek.difficulty,
+            Slot.start_date
+        )
+        .join(Slot, Booking.slot_id == Slot.slot_id)
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .filter(Booking.user_id == session["user_id"])
+        .order_by(Booking.booking_date.desc())
+        .all()
+    )
+
+    return render_template(
+        "user/user_bookings.html",
+        bookings=bookings,
+        today=date.today()
+    )
 
 
-# 16
+# 16 - users
 @app.route("/user/user_dashboard")
 def user_dashboard():
-    return render_template("user/user_dashboard.html")
+
+    user = (
+        User.query
+        .filter_by(user_id=session["user_id"])
+        .first()
+    )
+
+    return render_template(
+        "user/user_dashboard.html",
+        user=user
+    )
 
 # STAFF
 # 17 - staff, slots and treks + session
