@@ -428,9 +428,27 @@ def cancel_booking(booking_id):
 
     return redirect(url_for("user_bookings"))
 
-# 12
-@app.route("/user/recover_username")
+# 12 - check users table and retrieve username
+@app.route("/user/recover_username", methods=["GET", "POST"])
 def recover_username():
+
+    if request.method == "POST":
+
+        user = User.query.filter_by(
+            email=request.form["email"]
+        ).first()
+
+        if user:
+            return render_template(
+                "user/recover_username.html",
+                username=user.username
+            )
+
+        return render_template(
+            "user/recover_username.html",
+            error="No account found with the email address."
+        )
+
     return render_template("user/recover_username.html")
 
 # 13
