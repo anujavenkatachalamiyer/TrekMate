@@ -7,6 +7,18 @@
     <h2 class="mb-4">Recover Username</h2>
 
     <p>Enter the email address associated with your account. We will send your username to that email address.</p>
+    
+    {% if username %}
+    <div class="alert alert-success">
+        Your username is <strong>{{ username }}</strong>.
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
 
     <div class="row">
         <div class="col-md-4">
