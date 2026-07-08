@@ -893,13 +893,32 @@ def staff_update_trek(slot_id):
     )
 
 # ADMIN
-# 23 - No DB
-@app.route("/admin/admin_add_trek")
+# 23 - add to treks
+@app.route("/admin/add_trek", methods=["GET", "POST"])
 def admin_add_trek():
 
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
-    
+
+    if request.method == "POST":
+
+        trek = Trek(
+            trek_name=request.form["trek_name"],
+            country=request.form["country"],
+            region=request.form["region"],
+            duration=int(request.form["duration"]),
+            difficulty=request.form["difficulty"],
+            season=request.form["season"],
+            itinerary=request.form["itinerary"],
+            image=request.form["image"] or None,
+            status=request.form["status"]
+        )
+
+        db.session.add(trek)
+        db.session.commit()
+
+        return redirect(url_for("admin_treks"))
+
     return render_template("admin/admin_add_trek.html")
 
 # 24 - No DB
