@@ -8,6 +8,12 @@
 
     <p>Create an account to book treks, manage your profile, and view your booking history.</p>
 
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
     <div class="row">
         <div class="col-md-5">
             <form action="{{ url_for('register') }}" method="post">

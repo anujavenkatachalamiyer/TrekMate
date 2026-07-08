@@ -451,9 +451,57 @@ def recover_username():
 
     return render_template("user/recover_username.html")
 
-# 13
-@app.route("/user/register")
+# 13 - users
+@app.route("/user/register", methods=["GET", "POST"])
 def register():
+
+    if request.method == "POST":
+
+        # Password confirmation
+        if request.form["password"] != request.form["confirm_password"]:
+            return render_template(
+                "user/register.html",
+                error="Passwords do not match."
+            )
+
+        # Username already exists
+        existing_username = User.query.filter_by(
+            username=request.form["username"]
+        ).first()
+
+        if existing_username:
+            return render_template(
+                "user/register.html",
+                error="Username already exists."
+            )
+
+        # Email already exists
+        existing_email = User.query.filter_by(
+            email=request.form["email"]
+        ).first()
+
+        if existing_email:
+            return render_template(
+                "user/register.html",
+                error="Email is already registered."
+            )
+
+        # Create user
+        user = User(
+            first_name=request.form["first_name"],
+            last_name=request.form["last_name"],
+            email=request.form["email"],
+            phone=request.form["phone"],
+            username=request.form["username"],
+            password_hash=generate_password_hash(request.form["password"]),
+            status="Active"
+        )
+
+        db.session.add(user)
+        db.session.commit()
+
+        return redirect(url_for("login"))
+
     return render_template("user/register.html")
 
 
