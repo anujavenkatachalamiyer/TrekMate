@@ -6,6 +6,20 @@
 
     <h2 class="mb-4">User Management</h2>
 
+    <form method="GET" class="mb-3">
+        <div class="input-group">
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Search..."
+                value="{{ request.args.get('q', '') }}">
+            <button class="btn btn-dark" type="submit">
+                Search
+            </button>
+        </div>
+    </form>
+
     {% if users %}
     <table class="table table-bordered table-hover">
         <thead class="table-dark">
