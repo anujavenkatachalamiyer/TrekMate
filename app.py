@@ -1126,6 +1126,66 @@ def admin_staff():
         approved_staff=approved_staff
     )
 
+# 27.1 - approve staff - assigned employee id and status changed to approved
+@app.route("/admin/approve_staff/<int:staff_id>", methods=["POST"])
+def admin_approve_staff(staff_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    staff.status = "Approved"
+    staff.employee_id = f"TM{staff.staff_id:04d}"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
+# 27.2 - reject staff - deleted from staff
+@app.route("/admin/reject_staff/<int:staff_id>", methods=["POST"])
+def admin_reject_staff(staff_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    db.session.delete(staff)
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
+# 27.3 - remove staff - deleted from staff
+@app.route("/admin/remove_staff/<int:staff_id>", methods=["POST"])
+def admin_remove_staff(staff_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    db.session.delete(staff)
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
+# 27.4 - blacklist staff - remove from staff
+@app.route("/admin/blacklist_staff/<int:staff_id>", methods=["POST"])
+def admin_blacklist_staff(staff_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    staff.status = "Blacklisted"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
+
 # 28 - treks
 @app.route("/admin/admin_treks")
 def admin_treks():
