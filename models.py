@@ -79,7 +79,6 @@ class Slot(db.Model):
     start_date       = db.Column(db.Date)
     capacity         = db.Column(db.Integer)
     booked           = db.Column(db.Integer, default=0)
-    available_places = db.Column(db.Integer)
     status           = db.Column(db.String(20), default='Open')
     employee_id      = db.Column(db.String(20), db.ForeignKey('staff.employee_id'))
 
