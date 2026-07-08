@@ -948,6 +948,7 @@ def admin_edit_trek(trek_id):
             Trek.difficulty,
             Trek.image,
             Trek.itinerary,
+            Trek.season,
             Trek.status
         )
         .filter_by(trek_id=trek_id)
@@ -1004,6 +1005,7 @@ def admin_update_trek(trek_id):
     trek.difficulty = request.form["difficulty"]
     trek.image = request.form["image"]
     trek.itinerary = request.form["itinerary"]
+    trek.season = request.form["season"]
     trek.status = request.form["status"]
 
     db.session.commit()
