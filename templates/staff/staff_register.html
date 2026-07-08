@@ -10,7 +10,7 @@
 
     <div class="row">
         <div class="col-md-7">
-            <form action="{{ url_for('staff_register') }}" method="post" enctype="multipart/form-data">
+            <form action="{{ url_for('staff_register') }}" method="post">
 
                 <h4 class="mb-3">Personal Information</h4>
 
@@ -48,11 +48,12 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Description</label>
+                    <textarea name="description" rows="3" class="form-control" placeholder="Tell us about your guiding experience"
                     <input type="text" name="description" class="form-control">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Image Upload</label>
-                    <input type="file" name="img" class="form-control">
+                    <input type="text" name="img" class="form-control" placeholder="Optional">
                 </div>
 
                 <hr>
@@ -77,7 +78,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Certificate Upload</label>
-                    <input type="file" name="bmc_certificate" class="form-control">
+                    <input type="text" name="bmc_certificate" class="form-control" placeholder="Optional">
                 </div>
 
                 <hr>
@@ -101,7 +102,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Certificate Upload</label>
-                    <input type="file" name="amc_certificate" class="form-control">
+                    <input type="text" name="amc_certificate" class="form-control" place="Optional">
                 </div>
 
                 <hr>
@@ -125,7 +126,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Certificate Upload</label>
-                    <input type="file" name="sar_certificate" class="form-control">
+                    <input type="text" name="sar_certificate" class="form-control" placeholder="Optional">
                 </div>
 
                 <hr>
@@ -149,7 +150,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Certificate Upload</label>
-                    <input type="file" name="moi_certificate" class="form-control">
+                    <input type="text" name="moi_certificate" class="form-control" placeholder="Optional">
                 </div>
 
                 <hr>
