@@ -137,13 +137,53 @@ def treks():
 
 # USER
 # 7 - slot_id in route, treks, slots
-@app.route("/user/book_slot/<int:slot_id>")
+## book if slots available
+@app.route("/user/book_slot/<int:slot_id>", methods=["GET", "POST"])
 def book_slot(slot_id):
 
     if "user_id" not in session:
         return redirect(url_for("login"))
+    
+    if request.method == "POST":
+        # query the slot from slots
+        slot_model = Slot.query.get_or_404(slot_id)
 
-    booking = (
+        # get # participants in form - min 1
+        participants = max(1,int(request.form["participants"])) 
+        # calc available places
+        available_places = slot.capacity - slot.booked
+
+        # book only if participants < available_places
+        if participants > available_places:
+
+            return render_template(
+                "user/book_slot.html",
+                slot=slot,
+                error="Not enough slots available"
+            )
+    
+        # else, log booking in bookings table
+        booking = Booking(
+            user_id=session["user_id"],
+            slot_id=slot.slot_id,
+            participants=participants,
+            emergency_contact=request.form["emergency_contact"],
+            emergency_phone=request.form["emergency_phone"],
+            offloading=request.form["offloading"],
+            food_preference=request.form["food_preference"],
+            comments=request.form["comments"],
+            status="Confirmed",
+            booking_date=date.today()
+        )
+
+        db.session.add(booking)
+
+        # increment booked count in slot table
+        slot.booked += participants
+        db.session.commit()
+        return redirect(url_for("user_bookings"))
+
+    slot = (
         db.session.query(
             Slot.slot_id,
             Slot.start_date,
@@ -164,7 +204,7 @@ def book_slot(slot_id):
 
     return render_template(
         "user/book_slot.html",
-        booking=booking
+        slot=slot
     )
 
 # 8
