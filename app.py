@@ -825,27 +825,65 @@ def staff_trek_details(trek_id):
     )
 
 # 22 - route has slot_id, treks, slots
-@app.route("/staff/staff_update_trek/<int:slot_id>")
+@app.route("/staff/update_trek/<int:slot_id>", methods=["GET", "POST"])
 def staff_update_trek(slot_id):
 
     if "employee_id" not in session:
         return redirect(url_for("staff_login"))
 
+    if request.method == "POST":
+
+        # Get slot
+        slot = Slot.query.get_or_404(slot_id)
+
+        # Only assigned staff can update
+        if slot.employee_id != session["employee_id"]:
+            return redirect(url_for("staff_dashboard"))
+
+        # Capacity cannot be less than booked
+        if int(request.form["capacity"]) < slot.booked:
+
+            slot_details = (
+                db.session.query(
+                    Slot.slot_id,
+                    Slot.start_date,
+                    Slot.capacity,
+                    Slot.booked,
+                    (Slot.capacity - Slot.booked).label("available_places"),
+                    Slot.status,
+                    Trek.trek_name
+                )
+                .join(Trek, Slot.trek_id == Trek.trek_id)
+                .filter(Slot.slot_id == slot_id)
+                .first()
+            )
+
+            return render_template(
+                "staff/staff_update_trek.html",
+                slot=slot_details,
+                error="Capacity cannot be less than the number of booked participants."
+            )
+
+        # Update slot capacity, status
+        slot.capacity = int(request.form["capacity"])
+        slot.status = request.form["status"]
+
+        db.session.commit()
+
+        return redirect(url_for("staff_dashboard"))
+
     slot = (
         db.session.query(
             Slot.slot_id,
-            Trek.trek_name,
             Slot.start_date,
             Slot.capacity,
             Slot.booked,
             (Slot.capacity - Slot.booked).label("available_places"),
-            Slot.status
+            Slot.status,
+            Trek.trek_name
         )
-        .join(Trek, Trek.trek_id == Slot.trek_id)
-        .filter(
-            Slot.slot_id == slot_id,
-            Slot.employee_id == session["employee_id"]
-        )
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .filter(Slot.slot_id == slot_id)
         .first()
     )
 
