@@ -6,10 +6,62 @@
 
     <h2 class="mb-4">Administrator Dashboard</h2>
 
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Treks</h5>
+                    <h2>{{ total_treks }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Staff</h5>
+                    <h2>{{ total_staff }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Bookings</h5>
+                    <h2>{{ total_bookings }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
     <div class="list-group col-md-3">
-        <a href="{{ url_for('admin_treks') }}" class="list-group-item list-group-item-action">Manage Treks</a>
-        <a href="{{ url_for('admin_staff') }}" class="list-group-item list-group-item-action">Manage Staff</a>
-        <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">Manage Users</a>
+        <a href="{{ url_for('admin_treks') }}" class="list-group-item list-group-item-action">
+            Manage Treks
+        </a>
+
+        <a href="{{ url_for('admin_staff') }}" class="list-group-item list-group-item-action">
+            Manage Staff
+        </a>
+
+        <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">
+            Manage Users
+        </a>
+
+        <a href="{{ url_for('admin_bookings') }}" class="list-group-item list-group-item-action">
+            View Bookings
+        </a>
     </div>
 
 {% endblock %}
