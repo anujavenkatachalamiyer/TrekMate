@@ -627,7 +627,7 @@ def staff_dashboard():
         treks=treks
     )
 
-# 18- No DB
+# 18- staff
 @app.route("/staff/login", methods=["GET", "POST"])
 def staff_login():
 
@@ -702,9 +702,91 @@ def staff_participants():
 )
     return render_template("staff/staff_participants.html", participants=participants)
 
-# 20 - No DB
-@app.route("/staff/staff_register")
+# 20 - staff
+from werkzeug.security import generate_password_hash
+
+@app.route("/staff/register", methods=["GET", "POST"])
 def staff_register():
+
+    if request.method == "POST":
+
+        # check passwords match
+        if request.form["password"] != request.form["confirm_password"]:
+            return render_template(
+                "staff/staff_register.html",
+                error="Passwords do not match."
+            )
+
+        # username/email already exists
+        existing = Staff.query.filter_by(
+            username=request.form["username"]
+        ).first()
+
+        if existing:
+            return render_template(
+                "staff/staff_register.html",
+                error="Username already exists."
+            )
+
+        staff = Staff(
+
+            # Generated after admin approval
+            employee_id=None,
+
+            # Personal details
+            first_name=request.form["first_name"],
+            last_name=request.form["last_name"],
+            email=request.form["email"],
+            phone=request.form["phone"],
+            username=request.form["username"],
+            password_hash=generate_password_hash(request.form["password"]),
+            position=request.form["position"],
+            description=request.form["description"],
+
+            # File uploads (store filename for now)
+            img=None,
+
+            # Pending until admin approves
+            status="Pending",
+
+            # BMC
+            bmc_completed="bmc_completed" in request.form,
+            bmc_institute=request.form["bmc_institute"],
+            bmc_year=request.form["bmc_year"] or None,
+            bmc_grade=request.form["bmc_grade"],
+            bmc_certificate=None,
+
+            # AMC
+            amc_completed="amc_completed" in request.form,
+            amc_institute=request.form["amc_institute"],
+            amc_year=request.form["amc_year"] or None,
+            amc_grade=request.form["amc_grade"],
+            amc_certificate=None,
+
+            # SAR
+            sar_completed="sar_completed" in request.form,
+            sar_institute=request.form["sar_institute"],
+            sar_year=request.form["sar_year"] or None,
+            sar_grade=request.form["sar_grade"],
+            sar_certificate=None,
+
+            # MOI
+            moi_completed="moi_completed" in request.form,
+            moi_institute=request.form["moi_institute"],
+            moi_year=request.form["moi_year"] or None,
+            moi_grade=request.form["moi_grade"],
+            moi_certificate=None,
+
+            # Other
+            other_certifications=request.form["other_certifications"],
+            experience=request.form["experience"]
+        )
+
+        db.session.add(staff)
+        db.session.commit()
+
+        return redirect(url_for("staff_login"))
+
     return render_template("staff/staff_register.html")
 
 # 21 - route has trek_id, treks, slots
