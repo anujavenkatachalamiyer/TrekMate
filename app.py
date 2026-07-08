@@ -1109,27 +1109,22 @@ def admin_staff():
 
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
+    
+    query = request.args.get("q", "")
 
-    # Pending staff applications - all fields
-    pending_staff = (
-        Staff.query
-        .filter_by(status="Pending")
-        .all()
-    )
+    staff = Staff.query
 
-    # Approved staff
-    approved_staff = (
-        db.session.query(
-            Staff.staff_id,
-            Staff.employee_id,
-            Staff.first_name,
-            Staff.last_name,
-            Staff.position,
-            Staff.status
+    # seach function
+    if query:
+        staff = staff.filter(
+            db.or_(
+                Staff.first_name.ilike(f"%{query}%"),
+                Staff.last_name.ilike(f"%{query}%")
+            )
         )
-        .filter_by(status="Approved")
-        .all()
-    )
+
+    pending_staff = staff.filter_by(status="Pending").all()
+    approved_staff = staff.filter_by(status="Approved").all()
 
     return render_template(
         "admin/admin_staff.html",
@@ -1203,7 +1198,9 @@ def admin_treks():
 
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
-
+    
+    query = request.args.get("q", "")
+    
     treks = (
         db.session.query(
             Trek.trek_id,
@@ -1215,8 +1212,14 @@ def admin_treks():
             Trek.season,
             Trek.status
         )
-        .all()
     )
+
+    # search function
+    if query:
+        treks = treks.filter(Trek.trek_name.ilike(f"%{query}%")
+        )
+    
+    treks=treks.all() # get rows from object
 
     return render_template(
         "admin/admin_treks.html",
@@ -1229,6 +1232,8 @@ def admin_users():
 
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
+    
+    query = request.args.get("q","")
 
     users = (
         db.session.query(
@@ -1240,8 +1245,16 @@ def admin_users():
             User.username,
             User.status
         )
-        .all()
     )
+
+    # search function
+    if query:
+        users = users.filter(
+            db.or_(
+                User.first_name.ilike(f"%{query}%"),
+                User.last_name.ilike(f"%{query}%")
+            )
+        )
 
     return render_template(
         "admin/admin_users.html",
