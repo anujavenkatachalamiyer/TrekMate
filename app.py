@@ -921,14 +921,25 @@ def admin_add_trek():
 
     return render_template("admin/admin_add_trek.html")
 
-# 24 - No DB
-@app.route("/admin/admin_dashboard")
+# 24 - Query from treks, users, staff and bookings to show summary stats
+@app.route("/admin/dashboard")
 def admin_dashboard():
 
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
-    
-    return render_template("admin/admin_dashboard.html")
+
+    total_treks = Trek.query.count()
+    total_users = User.query.count()
+    total_staff = Staff.query.count()
+    total_bookings = Booking.query.count()
+
+    return render_template(
+        "admin/admin_dashboard.html",
+        total_treks=total_treks,
+        total_users=total_users,
+        total_staff=total_staff,
+        total_bookings=total_bookings
+    )
 
 # 25 - routed to trek_id, treks,slots,staff
 @app.route("/admin/admin_edit_trek/<int:trek_id>")
