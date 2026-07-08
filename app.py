@@ -1237,6 +1237,34 @@ def admin_users():
         users=users
     )
 
+# 29.1 - remove user - delete from users
+@app.route("/admin/remove_user/<int:user_id>", methods=["POST"])
+def admin_remove_user(user_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    user = User.query.get_or_404(user_id)
+
+    db.session.delete(user)
+    db.session.commit()
+
+    return redirect(url_for("admin_users"))
+
+# 29.2 - blacklist user - change status in users
+@app.route("/admin/blacklist_user/<int:user_id>", methods=["POST"])
+def admin_blacklist_user(user_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    user = User.query.get_or_404(user_id)
+
+    user.status = "Blacklisted"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_users"))
 
 # RUN APP
 if __name__ == "__main__":
