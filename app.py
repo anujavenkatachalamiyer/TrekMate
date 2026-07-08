@@ -988,6 +988,73 @@ def admin_edit_trek(trek_id):
         approved_staff=approved_staff
     )
 
+# 25.1 update trek in treks
+@app.route("/admin/update_trek/<int:trek_id>", methods=["POST"])
+def admin_update_trek(trek_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    trek.trek_name = request.form["trek_name"]
+    trek.country = request.form["country"]
+    trek.region = request.form["region"]
+    trek.duration = int(request.form["duration"])
+    trek.difficulty = request.form["difficulty"]
+    trek.image = request.form["image"]
+    trek.itinerary = request.form["itinerary"]
+    trek.status = request.form["status"]
+
+    db.session.commit()
+
+    return redirect(url_for("admin_edit_trek", trek_id=trek_id))
+
+
+# 25.2 - Update existing slot in slots
+@app.route("/admin/update_slot/<int:slot_id>", methods=["POST"])
+def admin_update_slot(slot_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    slot = Slot.query.get_or_404(slot_id)
+
+    slot.start_date = request.form["start_date"]
+    slot.capacity = int(request.form["capacity"])
+    slot.status = request.form["status"]
+
+    employee = request.form["employee_id"]
+
+    slot.employee_id = employee if employee else None
+
+    db.session.commit()
+
+    return redirect(url_for("admin_edit_trek", trek_id=slot.trek_id))
+
+# 25.3 - add new slot in slots
+@app.route("/admin/add_slot/<int:trek_id>", methods=["POST"])
+def admin_add_slot(trek_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    employee = request.form["employee_id"]
+
+    slot = Slot(
+        trek_id=trek_id,
+        start_date=request.form["start_date"],
+        capacity=int(request.form["capacity"]),
+        booked=0,
+        status=request.form["status"],
+        employee_id=employee if employee else None
+    )
+
+    db.session.add(slot)
+    db.session.commit()
+
+    return redirect(url_for("admin_edit_trek", trek_id=trek_id))
+
 # 26
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
