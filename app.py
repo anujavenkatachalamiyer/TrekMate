@@ -10,7 +10,7 @@ from flask import (
 from flask_sqlalchemy import SQLAlchemy
 from datetime import date
 from dotenv import load_dotenv
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 from models import *
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
@@ -207,9 +207,7 @@ def book_slot(slot_id):
         slot=slot
     )
 
-# 8
-from werkzeug.security import generate_password_hash
-
+# 8 - update users table
 @app.route("/user/edit_profile", methods=["GET", "POST"])
 def edit_profile():
 
@@ -251,11 +249,42 @@ def edit_profile():
     )
 
 # 9 - bookings, treks (join with slot_id to link to treks)
-@app.route("/user/leave_review/<int:booking_id>")
+## update reviews table
+@app.route("/user/leave_review/<int:booking_id>", methods=["GET", "POST"])
 def leave_review(booking_id):
 
+    # protected route
     if "user_id" not in session:
         return redirect(url_for("login"))
+
+    if request.method == "POST":
+
+        # Get the booking from bookings with booking_id and user_id
+        booking = Booking.query.filter_by(booking_id=booking_id, user_id=session["user_id"]).first_or_404()
+
+        # Get trek name to input into reviews table
+        slot = Slot.query.get_or_404(booking.slot_id)
+        trek = Trek.query.get_or_404(slot.trek_id)
+
+        # Check no duplicate reviews
+        existing_review = Review.query.filter_by(booking_id=booking_id).first()
+        if existing_review:
+            return redirect(url_for("user_bookings"))
+
+        # Create review
+        review = Review(
+            booking_id=booking.booking_id,
+            user_id=session["user_id"],
+            trek_name=trek.trek_name,
+            rating=request.form["rating"],
+            message=request.form["message"],
+            month_year=date.today().strftime("%B %Y")
+        )
+        # add new record
+        db.session.add(review)
+        db.session.commit()
+
+        return redirect(url_for("user_bookings"))
 
     booking = (
         db.session.query(
