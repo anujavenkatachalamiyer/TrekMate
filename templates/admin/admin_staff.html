@@ -25,12 +25,6 @@
                     <p>Institute: {{ staff.bmc_institute }}</p>
                     <p>Year: {{ staff.bmc_year }}</p>
                     <p>Grade: {{ staff.bmc_grade }}</p>
-                    <p>Certificate:
-                        {% if staff.bmc_certificate %}
-                            <a href="{{ url_for('static', filename='uploads/' ~ staff.bmc_certificate) }}">View Certificate</a>
-                        {% else %}Not Uploaded{% endif %}
-                    </p>
-
                     <hr>
 
                     <h5>Advanced Mountaineering Course</h5>
@@ -38,12 +32,6 @@
                     <p>Institute: {{ staff.amc_institute }}</p>
                     <p>Year: {{ staff.amc_year }}</p>
                     <p>Grade: {{ staff.amc_grade }}</p>
-                    <p>Certificate:
-                        {% if staff.amc_certificate %}
-                            <a href="{{ url_for('static', filename='uploads/' ~ staff.amc_certificate) }}">View Certificate</a>
-                        {% else %}Not Uploaded{% endif %}
-                    </p>
-
                     <hr>
 
                     <h5>Search & Rescue</h5>
@@ -51,12 +39,6 @@
                     <p>Institute: {{ staff.sar_institute }}</p>
                     <p>Year: {{ staff.sar_year }}</p>
                     <p>Grade: {{ staff.sar_grade }}</p>
-                    <p>Certificate:
-                        {% if staff.sar_certificate %}
-                            <a href="{{ url_for('static', filename='uploads/' ~ staff.sar_certificate) }}">View Certificate</a>
-                        {% else %}Not Uploaded{% endif %}
-                    </p>
-
                     <hr>
 
                     <h5>Method of Instruction</h5>
@@ -64,12 +46,6 @@
                     <p>Institute: {{ staff.moi_institute }}</p>
                     <p>Year: {{ staff.moi_year }}</p>
                     <p>Grade: {{ staff.moi_grade }}</p>
-                    <p>Certificate:
-                        {% if staff.moi_certificate %}
-                            <a href="{{ url_for('static', filename='uploads/' ~ staff.moi_certificate) }}">View Certificate</a>
-                        {% else %}Not Uploaded{% endif %}
-                    </p>
-
                     <hr>
 
                     <p><strong>Other Certifications</strong><br>{{ staff.other_certifications }}</p>
