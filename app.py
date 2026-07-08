@@ -505,9 +505,40 @@ def register():
     return render_template("user/register.html")
 
 
-# 14
-@app.route("/user/reset_password")
+# 14 - update users
+@app.route("/user/reset_password", methods=["GET", "POST"])
 def reset_password():
+
+    if request.method == "POST":
+
+        # Check passwords match
+        if request.form["password"] != request.form["confirm_password"]:
+            return render_template(
+                "user/reset_password.html",
+                error="Passwords do not match."
+            )
+
+        # Find user with username and email
+        user = User.query.filter_by(
+            username=request.form["username"],
+            email=request.form["email"]
+        ).first()
+
+        if not user: # if not found, add error
+            return render_template(
+                "user/reset_password.html",
+                error="Username and email do not match."
+            )
+
+        # Hash + update password
+        user.password_hash = generate_password_hash(
+            request.form["password"]
+        )
+
+        db.session.commit()
+
+        return redirect(url_for("login"))
+
     return render_template("user/reset_password.html")
 
 
