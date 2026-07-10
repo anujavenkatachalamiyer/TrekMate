@@ -506,7 +506,7 @@ def register():
 
 
 # 14 - update users
-@app.route("/user/reset_password", methods=["GET", "POST"])
+@app.route("reset_password", methods=["GET", "POST"])
 def reset_password():
 
     if request.method == "POST":
@@ -514,7 +514,7 @@ def reset_password():
         # Check passwords match
         if request.form["password"] != request.form["confirm_password"]:
             return render_template(
-                "user/reset_password.html",
+                "reset_password.html",
                 error="Passwords do not match."
             )
 
@@ -526,7 +526,7 @@ def reset_password():
 
         if not user: # if not found, add error
             return render_template(
-                "user/reset_password.html",
+                "reset_password.html",
                 error="Username and email do not match."
             )
 
@@ -539,7 +539,7 @@ def reset_password():
 
         return redirect(url_for("login"))
 
-    return render_template("user/reset_password.html")
+    return render_template("reset_password.html")
 
 
 # 15 - bookings, date
