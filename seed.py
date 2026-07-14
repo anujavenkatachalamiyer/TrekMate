@@ -331,15 +331,15 @@ with app.app_context():
     review2 = Review(
         booking_id=booking2.booking_id,
         user_id=user2.user_id,
-        message="Good trek. I had a great time!",
-        rating=4
+        message="Good trek",
+        rating=3
     )
 
     review3 = Review(
         booking_id=booking3.booking_id,
         user_id=user3.user_id,
-        message="Okay trek",
-        rating=2
+        message="I had a great time with the ABC team.",
+        rating=4
     )
 
 
