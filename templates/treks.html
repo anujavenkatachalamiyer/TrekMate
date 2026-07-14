@@ -8,79 +8,148 @@
 
     <section class="mb-4">
         <h3>Filters</h3>
+
         <div class="row">
             <div class="col-md-6">
+
                 <form method="GET" action="{{ url_for('treks') }}">
 
+                    <!-- Country -->
                     <div class="mb-3">
                         <label class="form-label">Country</label>
                         <select name="country" class="form-select">
                             <option value="">All Countries</option>
-                            {% for country in countries %}
-                            <option value="{{ country }}">{{ country }}</option>
+                            {% for c in countries %}
+                            <option value="{{ c }}"
+                                    {% if c == country %}selected{% endif %}>
+                                {{ c }}
+                            </option>
                             {% endfor %}
                         </select>
                     </div>
 
+                    <!-- Region -->
                     <div class="mb-3">
                         <label class="form-label">Region</label>
                         <select name="region" class="form-select">
                             <option value="">All Regions</option>
-                            {% for region in regions %}
-                            <option value="{{ region }}">{{ region }}</option>
+                            {% for r in regions %}
+                            <option value="{{ r }}"
+                                    {% if r == region %}selected{% endif %}>
+                                {{ r }}
+                            </option>
                             {% endfor %}
                         </select>
                     </div>
 
+                    <!-- Duration -->
                     <div class="mb-3">
                         <label class="form-label">Duration</label><br>
+
                         <div class="form-check form-check-inline">
-                            <input type="radio" name="duration" value="7-10" class="form-check-input">
+                            <input class="form-check-input"
+                                type="radio"
+                                name="duration"
+                                value="7-10"
+                                {% if duration == "7-10" %}checked{% endif %}>
                             <label class="form-check-label">7–10 Days</label>
                         </div>
+
                         <div class="form-check form-check-inline">
-                            <input type="radio" name="duration" value="11-15" class="form-check-input">
+                            <input class="form-check-input"
+                                type="radio"
+                                name="duration"
+                                value="11-15"
+                                {% if duration == "11-15" %}checked{% endif %}>
                             <label class="form-check-label">11–15 Days</label>
                         </div>
+
                         <div class="form-check form-check-inline">
-                            <input type="radio" name="duration" value="15+" class="form-check-input">
+                            <input class="form-check-input"
+                                type="radio"
+                                name="duration"
+                                value="15+"
+                                {% if duration == "15+" %}checked{% endif %}>
                             <label class="form-check-label">15+ Days</label>
                         </div>
                     </div>
 
+                    <!-- Difficulty -->
                     <div class="mb-3">
                         <label class="form-label">Difficulty</label>
                         <select name="difficulty" class="form-select">
                             <option value="">All</option>
-                            <option>Easy</option>
-                            <option>Moderate</option>
-                            <option>Difficult</option>
+                            <option value="Easy"
+                                    {% if difficulty == "Easy" %}selected{% endif %}>
+                                Easy
+                            </option>
+                            <option value="Moderate"
+                                    {% if difficulty == "Moderate" %}selected{% endif %}>
+                                Moderate
+                            </option>
+                            <option value="Difficult"
+                                    {% if difficulty == "Difficult" %}selected{% endif %}>
+                                Difficult
+                            </option>
                         </select>
                     </div>
 
+                    <!-- Season -->
                     <div class="mb-3">
                         <label class="form-label">Season</label>
                         <select name="season" class="form-select">
                             <option value="">All Seasons</option>
-                            <option>Spring</option>
-                            <option>Summer</option>
-                            <option>Autumn</option>
-                            <option>Winter</option>
+
+                            <option value="Spring"
+                                    {% if season == "Spring" %}selected{% endif %}>
+                                Spring
+                            </option>
+
+                            <option value="Summer"
+                                    {% if season == "Summer" %}selected{% endif %}>
+                                Summer
+                            </option>
+
+                            <option value="Autumn"
+                                    {% if season == "Autumn" %}selected{% endif %}>
+                                Autumn
+                            </option>
+
+                            <option value="Winter"
+                                    {% if season == "Winter" %}selected{% endif %}>
+                                Winter
+                            </option>
                         </select>
                     </div>
 
+                    <!-- Status -->
                     <div class="mb-3">
                         <label class="form-label">Status</label>
                         <select name="status" class="form-select">
                             <option value="">All</option>
-                            <option>Open</option>
-                            <option>Closed</option>
+
+                            <option value="Open"
+                                    {% if status == "Open" %}selected{% endif %}>
+                                Open
+                            </option>
+
+                            <option value="Closed"
+                                    {% if status == "Closed" %}selected{% endif %}>
+                                Closed
+                            </option>
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-dark">Apply Filters</button>
+                    <button type="submit" class="btn btn-dark">
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('treks') }}" class="btn btn-outline-secondary ms-2">
+                        Clear Filters
+                    </a>
 
                 </form>
+
             </div>
         </div>
     </section>
@@ -102,7 +171,6 @@
             <strong>Difficulty:</strong> {{ trek.difficulty }}
             <a href="{{ url_for('difficulty') }}">Learn More</a>
         </p>
-        <p><strong>Season:</strong> {{ trek.season }}</p>
         <p><strong>Itinerary:</strong><br>{{ trek.itinerary }}</p>
 
         <h4>Available Slots</h4>
@@ -110,6 +178,7 @@
             <thead class="table-dark">
                 <tr>
                     <th>Slot</th>
+                    <th>Season</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -119,6 +188,7 @@
                 {% if slot.trek_id == trek.trek_id %}
                 <tr>
                     <td>{{ slot.slot }}</td>
+                    <td>{{ slot.season }}</td>
                     <td>{{ slot.status }} ({{ slot.booked }}/{{ slot.capacity }} booked)</td>
                     <td>
                         {% if slot.status == 'Open' %}
