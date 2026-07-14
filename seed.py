@@ -344,7 +344,7 @@ with app.app_context():
 
 
 
-    db.session.add(review1, review2, review3)
+    db.session.add_all([review1, review2, review3])
     db.session.commit()
 
     # Contact
