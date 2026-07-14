@@ -38,7 +38,7 @@ db.create_all()
 def home():
     return render_template("home.html")
 
-# 2 - staff, reviews
+# 2 - staff, reviews - join with bookings, treks, slots
 @app.route("/about")
 def about():
     staff = (
@@ -52,14 +52,19 @@ def about():
     .filter(Staff.status == "Approved")
     .all()
 )
+    
     reviews = (
     db.session.query(
         Review.message,
-        Review.trek_name,
-        Review.month_year,
-        User.first_name
-    )
+        Trek.trek_name,
+        Booking.booking_date,
+        User.first_name,
+        Review.rating
+        )
     .join(User, Review.user_id == User.user_id)
+    .join(Booking, Review.booking_id == Booking.booking_id)
+    .join(Slot, Booking.slot_id == Slot.slot_id)
+    .join(Trek, Slot.trek_id == Trek.trek_id)
     .filter(Review.rating > 3)
     .limit(3)
     .all()
