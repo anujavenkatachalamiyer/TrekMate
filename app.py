@@ -206,27 +206,23 @@ def book_slot(slot_id):
         return redirect(url_for("login"))
     
     if request.method == "POST":
-        # query the slot from slots
+
         slot_model = Slot.query.get_or_404(slot_id)
 
-        # get # participants in form - min 1
-        participants = max(1,int(request.form["participants"])) 
-        # calc available places
-        available_places = slot.capacity - slot.booked
+        participants = max(1, int(request.form["participants"]))
 
-        # book only if participants < available_places
+        available_places = slot_model.capacity - slot_model.booked
+
         if participants > available_places:
-
             return render_template(
                 "user/book_slot.html",
-                slot=slot,
+                slot=slot_model,
                 error="Not enough slots available"
             )
-    
-        # else, log booking in bookings table
+
         booking = Booking(
             user_id=session["user_id"],
-            slot_id=slot.slot_id,
+            slot_id=slot_model.slot_id,
             participants=participants,
             emergency_contact=request.form["emergency_contact"],
             emergency_phone=request.form["emergency_phone"],
@@ -239,9 +235,10 @@ def book_slot(slot_id):
 
         db.session.add(booking)
 
-        # increment booked count in slot table
-        slot.booked += participants
+        slot_model.booked += participants
+
         db.session.commit()
+
         return redirect(url_for("user_bookings"))
 
     slot = (
