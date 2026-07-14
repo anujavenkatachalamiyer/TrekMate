@@ -103,10 +103,8 @@ class Review(db.Model):
     review_id     = db.Column(db.Integer, primary_key=True, autoincrement=True)
     booking_id    = db.Column(db.Integer, db.ForeignKey('bookings.booking_id'), nullable=False)
     user_id       = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
-    trek_name     = db.Column(db.String(100))
     message       = db.Column(db.Text, nullable=False)
     rating        = db.Column(db.Integer)
-    month_year    = db.Column(db.String(20))
 
 
 class ContactQuery(db.Model):
