@@ -508,7 +508,7 @@ def register():
 
 
 # 14 - update users
-@app.route("reset_password", methods=["GET", "POST"])
+@app.route("/reset_password", methods=["GET", "POST"])
 def reset_password():
 
     if request.method == "POST":
