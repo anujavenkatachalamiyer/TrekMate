@@ -3,6 +3,10 @@ from models import *
 from datetime import date
 from werkzeug.security import generate_password_hash
 
+# added helper function to set method
+def hash_password(password):
+    return generate_password_hash(password, method="pbkdf2:sha256")
+
 with app.app_context():
 
     db.drop_all()
@@ -22,7 +26,7 @@ with app.app_context():
         activities="Running, Trekking, Mountaineering",
         experience="Completed BMC and climbed Lobuche East",
         username="anuja",
-        password_hash=generate_password_hash("hy3y73tg"),
+        password_hash=hash_password("hy3y73tg"),
         status="Active"
     )
 
@@ -40,7 +44,7 @@ with app.app_context():
     activities="Trekking",
     experience="Completed several Himalayan treks",
     username="rahul",
-    password_hash=generate_password_hash("rahul123"),
+    password_hash=hash_password("rahul123"),
     status="Active"
 )
     
@@ -58,7 +62,7 @@ with app.app_context():
     activities="Running, Hiking",
     experience="Beginner trekker",
     username="priya",
-    password_hash=generate_password_hash("priya123"),
+    password_hash=hash_password("priya123"),
     status="Active"
 )
     # Staff 1 - Approved
@@ -69,7 +73,7 @@ with app.app_context():
         email="dawa@example.com",
         phone="+9779812345678",
         username="dawa",
-        password_hash=generate_password_hash("2rwvdgvu4"),
+        password_hash=hash_password("2rwvdgvu4"),
         position="Lead Guide",
         description="Experienced high-altitude trekking guide.",
         img="dawa.jpg",
@@ -107,7 +111,7 @@ with app.app_context():
     email="lakpa@example.com",
     phone="+977981111111",
     username="lakpa",
-    password_hash=generate_password_hash("lakpa123"),
+    password_hash=hash_password("lakpa123"),
     position="Assistant Guide",
     description="Aspiring trek leader.",
     img="lakpa.jpg",
@@ -133,7 +137,7 @@ with app.app_context():
     email="nima@example.com",
     phone="+977982222222",
     username="nima",
-    password_hash=generate_password_hash("nima123"),
+    password_hash=hash_password("nima123"),
     position="Lead Guide",
     description="High altitude expedition guide.",
     img="nima.jpg",
@@ -348,7 +352,7 @@ with app.app_context():
     # Admin
     admin1 = Admin(
         username="admin",
-        password_hash=generate_password_hash("gt36281bL")
+        password_hash=hash_password("gt36281bL")
     )
 
     db.session.add(admin1)
