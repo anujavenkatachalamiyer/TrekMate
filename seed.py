@@ -25,7 +25,43 @@ with app.app_context():
         password_hash=generate_password_hash("hy3y73tg"),
         status="Active"
     )
-    # Staff
+
+    # User 2
+    user2 = User(
+    first_name="Rahul",
+    last_name="Sharma",
+    email="rahul@example.com",
+    phone="+919876500001",
+    address="Delhi",
+    age=29,
+    gender="Male",
+    height=175,
+    weight=72,
+    activities="Trekking",
+    experience="Completed several Himalayan treks",
+    username="rahul",
+    password_hash=generate_password_hash("rahul123"),
+    status="Active"
+)
+    
+    # User 3
+    user3 = User(
+    first_name="Priya",
+    last_name="Menon",
+    email="priya@example.com",
+    phone="+919876500002",
+    address="Chennai",
+    age=31,
+    gender="Female",
+    height=162,
+    weight=58,
+    activities="Running, Hiking",
+    experience="Beginner trekker",
+    username="priya",
+    password_hash=generate_password_hash("priya123"),
+    status="Active"
+)
+    # Staff 1 - Approved
     staff1 = Staff(
         employee_id="TEST001",
         first_name="Dawa",
@@ -63,7 +99,71 @@ with app.app_context():
         experience="10 years guiding in the Khumbu region."
     )
 
-    # Trek
+    # Staff 2 - Pending (Employee ID none)
+    staff2 = Staff(
+    employee_id=None,
+    first_name="Lakpa",
+    last_name="Sherpa",
+    email="lakpa@example.com",
+    phone="+977981111111",
+    username="lakpa",
+    password_hash=generate_password_hash("lakpa123"),
+    position="Assistant Guide",
+    description="Aspiring trek leader.",
+    img="lakpa.jpg",
+    status="Pending",
+
+    bmc_completed=True,
+    bmc_institute="HMI",
+    bmc_year=2022,
+    bmc_grade="A",
+
+    amc_completed=False,
+    sar_completed=False,
+    moi_completed=False,
+
+    other_certifications="First Aid",
+    experience="Assisted on EBC treks."
+)
+    # Staff 3 - Approved
+    staff3 = Staff(
+    employee_id="TEST002",
+    first_name="Nima",
+    last_name="Sherpa",
+    email="nima@example.com",
+    phone="+977982222222",
+    username="nima",
+    password_hash=generate_password_hash("nima123"),
+    position="Lead Guide",
+    description="High altitude expedition guide.",
+    img="nima.jpg",
+    status="Approved",
+
+    bmc_completed=True,
+    bmc_institute="NIMAS",
+    bmc_year=2017,
+    bmc_grade="A",
+
+    amc_completed=True,
+    amc_institute="NIMAS",
+    amc_year=2018,
+    amc_grade="A",
+
+    sar_completed=True,
+    sar_institute="NIMAS",
+    sar_year=2019,
+    sar_grade="A",
+
+    moi_completed=True,
+    moi_institute="NIMAS",
+    moi_year=2020,
+    moi_grade="A",
+
+    other_certifications="Wilderness First Responder",
+    experience="12 years guiding expeditions."
+)
+
+    # Trek 1
     trek1 = Trek(
     trek_name="Everest Base Camp",
     country="Nepal",
@@ -76,7 +176,40 @@ with app.app_context():
     status="Open"
     )
 
-    db.session.add_all([user1, staff1, trek1])
+    # Trek 2
+    trek2 = Trek(
+    trek_name="Annapurna Base Camp",
+    country="Nepal",
+    region="Annapurna",
+    duration=10,
+    difficulty="Moderate",
+    season="Autumn",
+    itinerary="Pokhara → Chhomrong → ABC",
+    image="abc.jpg",
+    status="Open"
+)
+    
+    trek3 = Trek(
+    trek_name="Kedarkantha",
+    country="India",
+    region="Uttarakhand",
+    duration=6,
+    difficulty="Easy",
+    season="Winter",
+    itinerary="Sankri → Juda Ka Talab → Summit",
+    image="kedarkantha.jpg",
+    status="Open"
+)
+    db.session.add_all([user1, 
+                        user2,
+                        user3,
+                        staff1,
+                        staff2,
+                        staff3,
+                        trek1,
+                        trek2,
+                        trek3])
+
     db.session.commit()
 
     # Slot - dependant on Trek, Staff
@@ -89,7 +222,42 @@ with app.app_context():
         status="Open",
         employee_id=staff1.employee_id
     )
-    db.session.add(slot1)
+
+
+    # Slot 2
+    slot2 = Slot(
+    trek_id=trek1.trek_id,
+    slot="Autumn 2027",
+    start_date=date(2027,10,10),
+    capacity=12,
+    booked=5,
+    status="Open",
+    employee_id=staff3.employee_id
+    )
+
+    # Slot 3
+
+    slot3 = Slot(
+        trek_id=trek2.trek_id,
+        slot="October Batch",
+        start_date=date(2027,10,20),
+        capacity=15,
+        booked=7,
+        status="Open",
+        employee_id=staff1.employee_id
+    )
+
+    slot4 = Slot(
+        trek_id=trek3.trek_id,
+        slot="December Batch",
+        start_date=date(2027,12,15),
+        capacity=20,
+        booked=10,
+        status="Open",
+        employee_id=staff3.employee_id
+    )
+
+    db.session.add_all([slot1, slot2, slot3, slot4])
     db.session.commit()
 
     # Booking - dependant on User, Slot
@@ -106,8 +274,46 @@ with app.app_context():
         booking_date=date(2026, 6, 10)
     )
 
+    booking2 = Booking(
+    user_id=user2.user_id,
+    slot_id=slot2.slot_id,
+    participants=1,
+    emergency_contact="Anita Sharma",
+    emergency_phone="+919999111111",
+    offloading="No",
+    food_preference="Vegetarian",
+    comments="",
+    status="Confirmed",
+    booking_date=date(2026,7,1)
+    )
 
-    db.session.add(booking1)
+    booking3 = Booking(
+        user_id=user3.user_id,
+        slot_id=slot3.slot_id,
+        participants=2,
+        emergency_contact="Ravi Menon",
+        emergency_phone="+919999222222",
+        offloading="Yes",
+        food_preference="Non-Vegetarian",
+        comments="Need rental equipment.",
+        status="Confirmed",
+        booking_date=date(2026,7,2)
+    )
+
+    booking4 = Booking(
+        user_id=user1.user_id,
+        slot_id=slot4.slot_id,
+        participants=1,
+        emergency_contact="Ramesh V",
+        emergency_phone="+919999333333",
+        offloading="No",
+        food_preference="Vegetarian",
+        comments="",
+        status="Confirmed",
+        booking_date=date(2026,7,3)
+    )
+
+    db.session.add_all([booking1, booking2, booking3, booking4])
     db.session.commit()
 
     # Review dependant on User, Booking
