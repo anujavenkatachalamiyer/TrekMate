@@ -268,45 +268,44 @@ def book_slot(slot_id):
         slot=slot
     )
 
-# 8 - update users table
+# 8 - get, update users table
 @app.route("/user/edit_profile", methods=["GET", "POST"])
 def edit_profile():
 
     if "user_id" not in session:
         return redirect(url_for("login"))
 
+    user = User.query.get_or_404(session["user_id"])
+
     if request.method == "POST":
 
-        # Retrieve user from user table
-        user = User.query.get_or_404(session["user_id"])
-
-        # Update Personal Information
+        # Personal Information
         user.first_name = request.form["first_name"]
         user.last_name = request.form["last_name"]
         user.email = request.form["email"]
         user.phone = request.form["phone"]
         user.address = request.form["address"]
-        user.age = request.form["age"]
+        user.age = int(request.form["age"])
         user.gender = request.form["gender"]
 
         # Fitness Information
-        user.height = request.form["height"]
-        user.weight = request.form["weight"]
+        user.height = float(request.form["height"])
+        user.weight = float(request.form["weight"])
         user.activities = request.form["activities"]
         user.experience = request.form["experience"]
 
-        # Update username, password (converted to hash)
-        user.username = request.form["username"]
-        user.password_hash = generate_password_hash(
-            request.form["password"]
-        )
+        # Update password (if provided)
+        password = request.form.get("password")
+        if password:
+            user.password_hash = generate_password_hash(password)
 
         db.session.commit()
 
         return redirect(url_for("user_dashboard"))
 
     return render_template(
-        "user/edit_profile.html"
+        "user/edit_profile.html",
+        user=user
     )
 
 # 9 - bookings, treks (join with slot_id to link to treks)
