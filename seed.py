@@ -174,7 +174,6 @@ with app.app_context():
     region="Khumbu",
     duration=14,
     difficulty="Difficult",
-    season="Spring",
     itinerary="Lukla → Namche → Tengboche → Dingboche → EBC",
     image="ebc.jpg",
     status="Open"
@@ -187,7 +186,6 @@ with app.app_context():
     region="Annapurna",
     duration=10,
     difficulty="Moderate",
-    season="Autumn",
     itinerary="Pokhara → Chhomrong → ABC",
     image="abc.jpg",
     status="Open"
@@ -199,7 +197,6 @@ with app.app_context():
     region="Uttarakhand",
     duration=6,
     difficulty="Easy",
-    season="Winter",
     itinerary="Sankri → Juda Ka Talab → Summit",
     image="kedarkantha.jpg",
     status="Open"
@@ -217,44 +214,48 @@ with app.app_context():
     db.session.commit()
 
     # Slot - dependant on Trek, Staff
+    # Slot 1 - Everest Base Camp
     slot1 = Slot(
         trek_id=trek1.trek_id,
         slot="Spring 2027 Batch",
         start_date=date(2027, 4, 5),
+        season="Spring",
         capacity=12,
         booked=3,
         status="Open",
         employee_id=staff1.employee_id
     )
 
-
-    # Slot 2
+    # Slot 2 - Everest Base Camp
     slot2 = Slot(
-    trek_id=trek1.trek_id,
-    slot="Autumn 2027",
-    start_date=date(2027,10,10),
-    capacity=12,
-    booked=5,
-    status="Open",
-    employee_id=staff3.employee_id
+        trek_id=trek1.trek_id,
+        slot="Autumn 2027 Batch",
+        start_date=date(2027, 10, 10),
+        season='Autumn',
+        capacity=12,
+        booked=5,
+        status="Open",
+        employee_id=staff3.employee_id
     )
 
-    # Slot 3
-
+    # Slot 3 - Annapurna Base Camp
     slot3 = Slot(
         trek_id=trek2.trek_id,
-        slot="October Batch",
-        start_date=date(2027,10,20),
+        slot="Autumn 2027 Batch",
+        start_date=date(2027, 10, 20),
+        season="Autumn",
         capacity=15,
         booked=7,
         status="Open",
         employee_id=staff1.employee_id
     )
 
+    # Slot 4 - Kedarkantha
     slot4 = Slot(
         trek_id=trek3.trek_id,
-        slot="December Batch",
-        start_date=date(2027,12,15),
+        slot="Winter 2027 Batch",
+        start_date=date(2027, 12, 15),
+        season="Winter",
         capacity=20,
         booked=10,
         status="Open",
