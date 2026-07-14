@@ -262,7 +262,31 @@ with app.app_context():
         employee_id=staff3.employee_id
     )
 
-    db.session.add_all([slot1, slot2, slot3, slot4])
+    # Slot 5 - Completed Everest Base Camp
+    slot5 = Slot(
+        trek_id=trek1.trek_id,
+        slot="Spring 2026 Batch",
+        start_date=date(2026, 4, 5),
+        season="Spring",
+        capacity=12,
+        booked=12,
+        status="Completed",
+        employee_id=staff1.employee_id
+    )
+
+    # Slot 6 - Completed Annapurna Base Camp
+    slot6 = Slot(
+        trek_id=trek2.trek_id,
+        slot="Autumn 2025 Batch",
+        start_date=date(2025, 10, 15),
+        season="Autumn",
+        capacity=15,
+        booked=15,
+        status="Completed",
+        employee_id=staff3.employee_id
+    )
+
+    db.session.add_all([slot1, slot2, slot3, slot4, slot5, slot6])
     db.session.commit()
 
     # Booking - dependant on User, Slot
@@ -318,34 +342,52 @@ with app.app_context():
         booking_date=date(2026,7,3)
     )
 
-    db.session.add_all([booking1, booking2, booking3, booking4])
+    booking5 = Booking(
+        user_id=user1.user_id,
+        slot_id=slot5.slot_id,
+        participants=1,
+        emergency_contact="Ramesh V",
+        emergency_phone="+919999999999",
+        offloading="No",
+        food_preference="Vegetarian",
+        comments="",
+        status="Completed",
+        booking_date=date(2026, 3, 15)
+    )
+
+    booking6 = Booking(
+        user_id=user2.user_id,
+        slot_id=slot6.slot_id,
+        participants=1,
+        emergency_contact="Anita Sharma",
+        emergency_phone="+919999111111",
+        offloading="No",
+        food_preference="Vegetarian",
+        comments="The trek was enjoyable overall.",
+        status="Completed",
+        booking_date=date(2025, 10, 1)
+    )
+
+    db.session.add_all([booking1, booking2, booking3, booking4, booking5, booking6])
     db.session.commit()
 
     # Review dependant on User, Booking - 5
     review1 = Review(
-        booking_id=booking1.booking_id,
+        booking_id=booking5.booking_id,
         user_id=user1.user_id,
         message="Excellent guides and very well organised trek.",
         rating=5
     )
 
     review2 = Review(
-        booking_id=booking2.booking_id,
+        booking_id=booking6.booking_id,
         user_id=user2.user_id,
-        message="Good trek",
+        message="The trek was well organised and the scenery was beautiful, but I felt the pace was a little rushed on some days.",
         rating=3
     )
 
-    review3 = Review(
-        booking_id=booking3.booking_id,
-        user_id=user3.user_id,
-        message="I had a great time with the ABC team.",
-        rating=4
-    )
 
-
-
-    db.session.add_all([review1, review2, review3])
+    db.session.add_all([review1, review2])
     db.session.commit()
 
     # Contact
