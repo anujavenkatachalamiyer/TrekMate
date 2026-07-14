@@ -15,7 +15,7 @@ with app.app_context():
     # User
     user1 = User(
         first_name="Anuja",
-        last_name="Test",
+        last_name="V",
         email="anuja@example.com",
         phone="+919876543210",
         address="Bangalore, Karnataka",
@@ -69,7 +69,7 @@ with app.app_context():
     staff1 = Staff(
         employee_id="TEST001",
         first_name="Dawa",
-        last_name="Test",
+        last_name="Lama",
         email="dawa@example.com",
         phone="+9779812345678",
         username="dawa",
