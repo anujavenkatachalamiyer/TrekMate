@@ -132,6 +132,7 @@ def treks():
         Trek.image,
         Trek.status
     )
+    .join(Slot, Trek.trek_id == Slot.trek_id)
 )
 
     # 5. Apply filters
@@ -159,7 +160,7 @@ def treks():
     elif duration == "15+":
         treks = treks.filter(Trek.duration >= 15)
 
-    treks = treks.all()
+    treks = treks.distinct(Trek.trek_id).all()
 
     # 6. Slots
     slots = (
@@ -178,13 +179,22 @@ def treks():
     if season:
         slots = slots.filter(Slot.season == season)
     
-    slots = slots.all()
+    if status:
+        slots = slots.filter(Slot.status == status)
     
+    slots = slots.all()
+
     return render_template("treks.html", 
                            countries=countries, 
                            regions=regions, 
                            treks=treks, 
-                           slots=slots)
+                           slots=slots,
+                           country=country,
+                           region=region,
+                           duration=duration,
+                           difficulty=difficulty,
+                           season=season,
+                           status=status)
 
 # USER
 # 7 - slot_id in route, treks, slots
