@@ -6,6 +6,12 @@
 
     <h2 class="mb-4">Modify Booking</h2>
 
+    {% if error %}
+        <div class="alert alert-danger">
+        {{ error }}
+        </div>
+    {% endif %}
+
     <p><strong>Trek:</strong> {{ booking.trek_name }}</p>
 
     <div class="row">
@@ -19,6 +25,7 @@
                            name="participants"
                            min="1"
                            class="form-control"
+                           value="{{ booking.participants }}"
                            required>
                 </div>
 
@@ -26,8 +33,15 @@
                     <label class="form-label">Food Preference</label>
                     <select name="food_preference" class="form-select" required>
                         <option value="">Select Food Preference</option>
-                        <option value="Vegetarian">Vegetarian</option>
-                        <option value="Non-Vegetarian">Non-Vegetarian</option>
+                        <option value="Vegetarian"
+                            {% if booking.food_preference == "Vegetarian" %}selected{% endif %}>
+                            Vegetarian
+                        </option>
+
+                        <option value="Non-Vegetarian"
+                            {% if booking.food_preference == "Non-Vegetarian" %}selected{% endif %}>
+                            Non-Vegetarian
+                        </option>
                     </select>
                 </div>
 
@@ -35,8 +49,15 @@
                     <label class="form-label">Offloading Service</label>
                     <select name="offloading" class="form-select" required>
                         <option value="">Select an Option</option>
-                        <option value="No">No</option>
-                        <option value="Yes">Yes</option>
+                        <option value="No"
+                            {% if booking.offloading == "No" %}selected{% endif %}>
+                            No
+                        </option>
+
+                        <option value="Yes"
+                            {% if booking.offloading == "Yes" %}selected{% endif %}>
+                            Yes
+                        </option>
                     </select>
                 </div>
 
