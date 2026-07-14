@@ -47,7 +47,7 @@
             <p>{{ review.message }}</p>
             <footer class="blockquote-footer">
                 {{ review.first_name }} —
-                {{ review.trek_name }} | {{ review.month_year }}
+                {{ review.trek_name }} | {{ review.booking_date.strftime("%B %Y") }}
             </footer>
         </blockquote>
         {% endfor %}
