@@ -121,18 +121,18 @@ def treks():
     regions = [r.region for r in regions_query.distinct().all()]
 
     # 4. Treks query
-    treks = db.session.query(
+    treks = (db.session.query(
         Trek.trek_name,
         Trek.trek_id,
         Trek.country,
         Trek.region,
         Trek.duration,
         Trek.difficulty,
-        Trek.season,
         Trek.itinerary,
         Trek.image,
         Trek.status
     )
+)
 
     # 5. Apply filters
     if status:
@@ -150,7 +150,7 @@ def treks():
         treks = treks.filter(Trek.difficulty == difficulty)
 
     if season:
-        treks = treks.filter(Trek.season == season)
+        treks = treks.filter(Slot.season == season)
 
     if duration == "7-10":
         treks = treks.filter(Trek.duration.between(7, 10))
@@ -168,11 +168,18 @@ def treks():
             Slot.slot_id,
             Slot.slot,
             Slot.status,
+            Slot.season,
             Slot.booked,
             Slot.capacity
         )
-        .all()
     )
+
+    # Apply season filter
+    if season:
+        slots = slots.filter(Slot.season == season)
+    
+    slots = slots.all()
+    
     return render_template("treks.html", 
                            countries=countries, 
                            regions=regions, 
@@ -852,6 +859,7 @@ def staff_trek_details(trek_id):
             Slot.start_date,
             Slot.capacity,
             Slot.booked,
+            Slot.season,
             (Slot.capacity - Slot.booked).label("available_places"),
             Slot.status
         )
@@ -1018,6 +1026,7 @@ def admin_edit_trek(trek_id):
             Slot.start_date,
             Slot.capacity,
             Slot.booked,
+            Slot.season,
             (Slot.capacity - Slot.booked).label("available_places"),
             Slot.status,
             Slot.employee_id
