@@ -396,65 +396,64 @@ def user_logout():
     return redirect(url_for("login"))
 
 # 11
+# 11 - Modify booking
 @app.route("/user/modify_booking/<int:booking_id>", methods=["GET", "POST"])
 def modify_booking(booking_id):
 
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    if request.method == "POST":
-
-        booking = Booking.query.get_or_404(booking_id)
-        slot = Slot.query.get_or_404(booking.slot_id)
-
-        new_participants = int(request.form["participants"])
-
-        # Available places after updating participants
-        available_places = slot.capacity - slot.booked + booking.participants
-
-        # Show error if updated # participants > slots available
-        if new_participants > available_places:
-
-            booking_details = (
-                db.session.query(
-                    Booking.booking_id,
-                    Trek.trek_name
-                )
-                .join(Slot, Booking.slot_id == Slot.slot_id)
-                .join(Trek, Slot.trek_id == Trek.trek_id)
-                .filter(Booking.booking_id == booking_id)
-                .first()
-            )
-
-            return render_template(
-                "user/modify_booking.html",
-                booking=booking_details,
-                error="Not enough slots available."
-            )
-
-        # Update booked count
-        slot.booked = slot.booked - booking.participants + new_participants
-
-        # Update booking
-        booking.participants = new_participants
-        booking.food_preference = request.form["food_preference"]
-        booking.offloading = request.form["offloading"]
-
-        db.session.commit()
-
-        return redirect(url_for("user_bookings"))
-
-    # GET route
     booking = (
         db.session.query(
             Booking.booking_id,
+            Booking.slot_id,
+            Booking.participants,
+            Booking.food_preference,
+            Booking.offloading,
             Trek.trek_name
         )
         .join(Slot, Booking.slot_id == Slot.slot_id)
         .join(Trek, Slot.trek_id == Trek.trek_id)
         .filter(Booking.booking_id == booking_id)
-        .first()
+        .first_or_404()
     )
+
+    if request.method == "POST":
+
+        booking_model = Booking.query.get_or_404(booking_id)
+        slot = Slot.query.get_or_404(booking_model.slot_id)
+
+        new_participants = int(request.form["participants"])
+
+        # Available places after accounting for current booking
+        available_places = (
+            slot.capacity
+            - slot.booked
+            + booking_model.participants
+        )
+
+        if new_participants > available_places:
+            return render_template(
+                "user/modify_booking.html",
+                booking=booking,
+                error="Not enough slots available."
+            )
+
+        # Update slot count
+        slot.booked = (
+            slot.booked
+            - booking_model.participants
+            + new_participants
+        )
+
+        # Update booking
+        booking_model.participants = new_participants
+        booking_model.food_preference = request.form["food_preference"]
+        booking_model.offloading = request.form["offloading"]
+
+        db.session.commit()
+
+        return redirect(url_for("user_bookings"))
 
     return render_template(
         "user/modify_booking.html",
