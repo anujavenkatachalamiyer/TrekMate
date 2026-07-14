@@ -11,7 +11,6 @@ from flask_sqlalchemy import SQLAlchemy
 from datetime import date
 from dotenv import load_dotenv
 from werkzeug.security import check_password_hash, generate_password_hash
-from models import *
 
 current_dir = os.path.abspath(os.path.dirname(__file__))
 load_dotenv()
@@ -24,6 +23,9 @@ app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 # db config
 app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///" + os.path.join(current_dir, "trekmate.db")
 db = SQLAlchemy()
+
+from models import *
+
 db.init_app(app)
 app.app_context().push()
 
