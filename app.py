@@ -92,39 +92,76 @@ def terms():
 @app.route("/treks")
 def treks():
 
-    countries_query = (
+    # 1. Read Filter values
+    country = request.args.get("country")
+    region = request.args.get("region")
+    duration = request.args.get("duration")
+    difficulty = request.args.get("difficulty")
+    season = request.args.get("season")
+    status = request.args.get("status")
+
+    # 2. Countries dropdown
+    countries = (
         db.session.query(Trek.country)
-        .filter_by(status="Open")
+        .filter(Trek.status == "Open")
         .distinct()
-        .all())
-    
-    countries = [row.country for row in countries_query]
-
-
-    regions_query = (
-        db.session.query(Trek.region)
-        .filter_by(status="Open")
-        .distinct()
-        .all())
-
-    regions = [row.region for row in regions_query]
-
-    treks = (
-        db.session.query(
-            Trek.trek_name,
-            Trek.trek_id,
-            Trek.country,
-            Trek.region,
-            Trek.duration,
-            Trek.difficulty,
-            Trek.season,
-            Trek.itinerary,
-            Trek.image
-        )
-        .filter_by(status="Open")
         .all()
     )
+    countries = [c.country for c in countries]
 
+    # 3. Regions dropdown
+    regions_query = (
+        db.session.query(Trek.region)
+        .filter(Trek.status == "Open")
+    )
+
+    if country:
+        regions_query = regions_query.filter(Trek.country == country)
+
+    regions = [r.region for r in regions_query.distinct().all()]
+
+    # 4. Treks query
+    treks = db.session.query(
+        Trek.trek_name,
+        Trek.trek_id,
+        Trek.country,
+        Trek.region,
+        Trek.duration,
+        Trek.difficulty,
+        Trek.season,
+        Trek.itinerary,
+        Trek.image,
+        Trek.status
+    )
+
+    # 5. Apply filters
+    if status:
+        treks = treks.filter(Trek.status == status)
+    else:
+        treks = treks.filter(Trek.status == "Open")
+
+    if country:
+        treks = treks.filter(Trek.country == country)
+
+    if region:
+        treks = treks.filter(Trek.region == region)
+
+    if difficulty:
+        treks = treks.filter(Trek.difficulty == difficulty)
+
+    if season:
+        treks = treks.filter(Trek.season == season)
+
+    if duration == "7-10":
+        treks = treks.filter(Trek.duration.between(7, 10))
+    elif duration == "11-15":
+        treks = treks.filter(Trek.duration.between(11, 15))
+    elif duration == "15+":
+        treks = treks.filter(Trek.duration >= 15)
+
+    treks = treks.all()
+
+    # 6. Slots
     slots = (
         db.session.query(
             Slot.trek_id,
