@@ -320,18 +320,31 @@ with app.app_context():
     db.session.add_all([booking1, booking2, booking3, booking4])
     db.session.commit()
 
-    # Review dependant on User, Booking
+    # Review dependant on User, Booking - 5
     review1 = Review(
         booking_id=booking1.booking_id,
         user_id=user1.user_id,
-        trek_name="Everest Base Camp",
         message="Excellent guides and very well organised trek.",
-        rating=5,
-        month_year="June 2026"
+        rating=5
+    )
+
+    review2 = Review(
+        booking_id=booking2.booking_id,
+        user_id=user2.user_id,
+        message="Good trek. I had a great time!",
+        rating=4
+    )
+
+    review3 = Review(
+        booking_id=booking3.booking_id,
+        user_id=user3.user_id,
+        message="Okay trek",
+        rating=2
     )
 
 
-    db.session.add(review1)
+
+    db.session.add(review1, review2, review3)
     db.session.commit()
 
     # Contact
