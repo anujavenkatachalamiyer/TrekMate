@@ -395,7 +395,6 @@ def user_logout():
     session.pop("user_id", None)
     return redirect(url_for("login"))
 
-# 11
 # 11 - Modify booking
 @app.route("/user/modify_booking/<int:booking_id>", methods=["GET", "POST"])
 def modify_booking(booking_id):
