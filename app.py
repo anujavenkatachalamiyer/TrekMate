@@ -395,6 +395,7 @@ def user_logout():
     session.pop("user_id", None)
     return redirect(url_for("login"))
 
+
 # 11 - Modify booking
 @app.route("/user/modify_booking/<int:booking_id>", methods=["GET", "POST"])
 def modify_booking(booking_id):
@@ -666,7 +667,7 @@ def staff_dashboard():
 
     treks = (
         db.session.query(
-            Slot.trek_id,
+            Slot.slot_id,
             Trek.trek_name,
             Slot.start_date,
             Slot.status
@@ -845,8 +846,8 @@ def staff_register():
     return render_template("staff/staff_register.html")
 
 # 21 - route has trek_id, treks, slots
-@app.route("/staff/staff_trek_details/<int:trek_id>")
-def staff_trek_details(trek_id):
+@app.route("/staff/staff_trek_details/<int:slot_id>")
+def staff_trek_details(slot_id):
         
     if "employee_id" not in session:
         return redirect(url_for("staff_login"))

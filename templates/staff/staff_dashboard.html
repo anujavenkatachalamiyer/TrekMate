@@ -23,13 +23,13 @@
     {% else %}
 
     <section class="mb-4">
-        <h3>Assigned Treks</h3>
+        <h3>Assigned Departures</h3>
 
         {% if treks %}
         <table class="table table-bordered table-hover">
             <thead class="table-dark">
                 <tr>
-                    <th>Trek ID</th>
+                    <th>Slot ID</th>
                     <th>Trek Name</th>
                     <th>Start Date</th>
                     <th>Status</th>
@@ -39,14 +39,19 @@
             <tbody>
                 {% for trek in treks %}
                 <tr>
-                    <td>{{ trek.trek_id }}</td>
+                    <td>{{ trek.slot_id }}</td>
                     <td>{{ trek.trek_name }}</td>
                     <td>{{ trek.start_date }}</td>
                     <td>{{ trek.status }}</td>
                     <td>
-                        <a href="{{ url_for('staff_trek_details', trek_id=trek.trek_id) }}" class="btn btn-secondary btn-sm">View Details</a>
-                        <a href="{{ url_for('staff_participants', trek_id=trek.trek_id) }}" class="btn btn-secondary btn-sm">Participants</a>
-                        <a href="{{ url_for('staff_update_trek', slot_id=trek.slot_id) }}" class="btn btn-secondary btn-sm">Update Slot</a>
+                        <a href="{{ url_for('staff_trek_details', slot_id=trek.slot_id) }}"
+                        class="btn btn-secondary btn-sm">View Details</a>
+
+                        <a href="{{ url_for('staff_participants', slot_id=trek.slot_id) }}"
+                        class="btn btn-secondary btn-sm">Participants</a>
+
+                        <a href="{{ url_for('staff_update_trek', slot_id=trek.slot_id) }}"
+                        class="btn btn-secondary btn-sm">Update Slot</a>
                     </td>
                 </tr>
                 {% endfor %}
