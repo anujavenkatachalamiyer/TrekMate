@@ -1205,7 +1205,8 @@ def admin_staff():
         staff = staff.filter(
             db.or_(
                 Staff.first_name.ilike(f"%{query}%"),
-                Staff.last_name.ilike(f"%{query}%")
+                Staff.last_name.ilike(f"%{query}%"),
+                Staff.employee_id.ilike(f"%{query}%")
             )
         )
 
