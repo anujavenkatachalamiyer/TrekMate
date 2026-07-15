@@ -4,57 +4,82 @@
 
 {% block content %}
 
-    <h2 class="mb-4">Manage Treks</h2>
+<h2 class="mb-4">Manage Treks</h2>
 
-    <form method="GET" class="mb-3">
-        <div class="input-group">
-            <input
-                type="text"
-                name="q"
-                class="form-control"
-                placeholder="Search..."
-                value="{{ request.args.get('q', '') }}">
-            <button class="btn btn-dark" type="submit">
-                Search
-            </button>
-        </div>
-    </form>
+<form method="GET" class="mb-3">
+    <div class="input-group">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Search by trek name, country or region..."
+            value="{{ request.args.get('q', '') }}">
+        <button class="btn btn-dark" type="submit">
+            Search
+        </button>
+    </div>
+</form>
 
-    <p><a href="{{ url_for('admin_add_trek') }}" class="btn btn-dark mb-3">Add New Trek</a></p>
+<p>
+    <a href="{{ url_for('admin_add_trek') }}" class="btn btn-dark">
+        Add New Trek
+    </a>
+</p>
 
-    {% if treks %}
-    <table class="table table-bordered table-hover">
-        <thead class="table-dark">
-            <tr>
-                <th>Trek ID</th>
-                <th>Trek Name</th>
-                <th>Country</th>
-                <th>Region</th>
-                <th>Duration</th>
-                <th>Difficulty</th>
-                <th>Season</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for trek in treks %}
-            <tr>
-                <td>{{ trek.trek_id }}</td>
-                <td>{{ trek.trek_name }}</td>
-                <td>{{ trek.country }}</td>
-                <td>{{ trek.region }}</td>
-                <td>{{ trek.duration }} days</td>
-                <td>{{ trek.difficulty }}</td>
-                <td>{{ trek.season }}</td>
-                <td>{{ trek.status }}</td>
-                <td><a href="{{ url_for('admin_edit_trek', trek_id=trek.trek_id) }}" class="btn btn-secondary btn-sm">Edit</a></td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {% else %}
-        <p>No treks found.</p>
-    {% endif %}
+{% if treks %}
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Trek ID</th>
+            <th>Trek Name</th>
+            <th>Country</th>
+            <th>Region</th>
+            <th>Duration</th>
+            <th>Difficulty</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for trek in treks %}
+
+        <tr>
+            <td>{{ trek.trek_id }}</td>
+            <td>{{ trek.trek_name }}</td>
+            <td>{{ trek.country }}</td>
+            <td>{{ trek.region }}</td>
+            <td>{{ trek.duration }} days</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.status }}</td>
+
+            <td>
+                <a href="{{ url_for('admin_edit_trek', trek_id=trek.trek_id) }}"
+                   class="btn btn-secondary btn-sm">
+                    Edit Trek
+                </a>
+
+                <a href="{{ url_for('admin_slots', trek_id=trek.trek_id) }}"
+                   class="btn btn-dark btn-sm">
+                    Manage Slots
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p>No treks found.</p>
+
+{% endif %}
 
 {% endblock %}
