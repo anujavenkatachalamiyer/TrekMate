@@ -1028,10 +1028,19 @@ def admin_dashboard():
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
 
-    total_treks = Trek.query.count()
-    total_users = User.query.count()
-    total_staff = Staff.query.count()
-    total_bookings = Booking.query.count()
+    total_treks = Trek.query.filter(Trek.status != "Cancelled").count()
+
+    total_users = User.query.filter(
+        User.status != "Removed"
+    ).count()
+
+    total_staff = Staff.query.filter(
+        Staff.status != "Removed"
+    ).count()
+
+    total_bookings = Booking.query.filter(
+        Booking.status != "Cancelled"
+    ).count()
 
     return render_template(
         "admin/admin_dashboard.html",
