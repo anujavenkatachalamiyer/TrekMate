@@ -1346,6 +1346,37 @@ def admin_blacklist_user(user_id):
 
     return redirect(url_for("admin_users"))
 
+
+# 20. Admin view bookings
+@app.route("/admin/bookings")
+def admin_bookings():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    bookings = (
+        db.session.query(
+            Booking.booking_id,
+            Booking.booking_date,
+            Booking.status,
+            Booking.participants,
+            User.first_name,
+            User.last_name,
+            Trek.trek_name,
+            Slot.start_date
+        )
+        .join(User, Booking.user_id == User.user_id)
+        .join(Slot, Booking.slot_id == Slot.slot_id)
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .order_by(Booking.booking_date.desc())
+        .all()
+    )
+
+    return render_template(
+        "admin/admin_bookings.html",
+        bookings=bookings
+    )
+
 # RUN APP
 if __name__ == "__main__":
     app.run(debug=True)
