@@ -853,40 +853,41 @@ def staff_register():
 
     return render_template("staff/staff_register.html")
 
-# 21 - route has trek_id, treks, slots
+# 21 - slot + trek details
 @app.route("/staff/staff_trek_details/<int:slot_id>")
 def staff_trek_details(slot_id):
-        
+
     if "employee_id" not in session:
         return redirect(url_for("staff_login"))
 
-    trek = (
-        db.session.query(Trek)
-        .filter_by(trek_id=trek_id)
-        .first()
-    )
-
-    slots = (
+    slot = (
         db.session.query(
             Slot.slot_id,
             Slot.start_date,
+            Slot.season,
             Slot.capacity,
             Slot.booked,
-            Slot.season,
             (Slot.capacity - Slot.booked).label("available_places"),
-            Slot.status
+            Slot.status,
+            Trek.trek_name,
+            Trek.country,
+            Trek.region,
+            Trek.duration,
+            Trek.difficulty,
+            Trek.itinerary,
+            Trek.image
         )
+        .join(Trek, Slot.trek_id == Trek.trek_id)
         .filter(
-            Slot.trek_id == trek_id,
+            Slot.slot_id == slot_id,
             Slot.employee_id == session["employee_id"]
         )
-        .all()
+        .first_or_404()
     )
 
     return render_template(
         "staff/staff_trek_details.html",
-        trek=trek,
-        slots=slots
+        slot=slot
     )
 
 # 22 - route has slot_id, treks, slots
