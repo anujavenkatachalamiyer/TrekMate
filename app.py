@@ -1391,6 +1391,8 @@ def admin_bookings():
             Booking.booking_date,
             Booking.status,
             Booking.participants,
+            Booking.food_preference,
+            Booking.offloading,
             User.first_name,
             User.last_name,
             Trek.trek_name,
