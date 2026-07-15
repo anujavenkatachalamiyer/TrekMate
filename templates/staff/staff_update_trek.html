@@ -4,10 +4,11 @@
 
 {% block content %}
 
-<h2 class="mb-4">Update Trek</h2>
+<h2 class="mb-4">Update Slot</h2>
 
 <section class="mb-4">
     <h3>{{ slot.trek_name }}</h3>
+    <p><strong>Season:</strong> {{ slot.season }}</p>
     <p><strong>Departure Date:</strong> {{ slot.start_date }}</p>
     <p><strong>Current Capacity:</strong> {{ slot.capacity }}</p>
     <p><strong>Booked:</strong> {{ slot.booked }}</p>
@@ -18,7 +19,7 @@
 <hr>
 
 <section class="mb-4">
-    <h3>Update Trek Information</h3>
+    <h3>Update Slot Information</h3>
 
     <div class="row">
         <div class="col-md-5">
@@ -32,6 +33,7 @@
                         id="capacity"
                         name="capacity"
                         min="{{ slot.booked }}"
+                        value="{{ slot.capacity }}"
                         class="form-control"
                         required>
                 </div>
@@ -43,11 +45,18 @@
                         name="status"
                         class="form-select"
                         required>
-
-                        <option value="">Select Status</option>
-                        <option value="Open">Open</option>
-                        <option value="Closed">Closed</option>
-                        <option value="Completed">Completed</option>
+                        <option value="Open"
+                            {% if slot.status == "Open" %}selected{% endif %}>
+                            Open
+                        </option>
+                        <option value="Closed"
+                            {% if slot.status == "Closed" %}selected{% endif %}>
+                            Closed
+                        </option>
+                        <option value="Completed"
+                            {% if slot.status == "Completed" %}selected{% endif %}>
+                            Completed
+                        </option>
 
                     </select>
                 </div>

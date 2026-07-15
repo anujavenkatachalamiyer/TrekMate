@@ -890,58 +890,20 @@ def staff_trek_details(slot_id):
         slot=slot
     )
 
-# 22 - route has slot_id, treks, slots
+# 22 - Update assigned slot
 @app.route("/staff/update_trek/<int:slot_id>", methods=["GET", "POST"])
 def staff_update_trek(slot_id):
 
     if "employee_id" not in session:
         return redirect(url_for("staff_login"))
 
-    if request.method == "POST":
-
-        # Get slot
-        slot = Slot.query.get_or_404(slot_id)
-
-        # Only assigned staff can update
-        if slot.employee_id != session["employee_id"]:
-            return redirect(url_for("staff_dashboard"))
-
-        # Capacity cannot be less than booked
-        if int(request.form["capacity"]) < slot.booked:
-
-            slot_details = (
-                db.session.query(
-                    Slot.slot_id,
-                    Slot.start_date,
-                    Slot.capacity,
-                    Slot.booked,
-                    (Slot.capacity - Slot.booked).label("available_places"),
-                    Slot.status,
-                    Trek.trek_name
-                )
-                .join(Trek, Slot.trek_id == Trek.trek_id)
-                .filter(Slot.slot_id == slot_id)
-                .first()
-            )
-
-            return render_template(
-                "staff/staff_update_trek.html",
-                slot=slot_details,
-                error="Capacity cannot be less than the number of booked participants."
-            )
-
-        # Update slot capacity, status
-        slot.capacity = int(request.form["capacity"])
-        slot.status = request.form["status"]
-
-        db.session.commit()
-
-        return redirect(url_for("staff_dashboard"))
-
+    # Get slot and verify ownership
     slot = (
         db.session.query(
             Slot.slot_id,
+            Slot.employee_id,
             Slot.start_date,
+            Slot.season,
             Slot.capacity,
             Slot.booked,
             (Slot.capacity - Slot.booked).label("available_places"),
@@ -950,8 +912,35 @@ def staff_update_trek(slot_id):
         )
         .join(Trek, Slot.trek_id == Trek.trek_id)
         .filter(Slot.slot_id == slot_id)
-        .first()
+        .first_or_404()
     )
+
+    # Only assigned guide can update
+    if slot.employee_id != session["employee_id"]:
+        return redirect(url_for("staff_dashboard"))
+
+    if request.method == "POST":
+
+        # Retrieve ORM object for updating
+        slot_model = Slot.query.get_or_404(slot_id)
+
+        new_capacity = int(request.form["capacity"])
+
+        # Capacity cannot be less than booked
+        if new_capacity < slot_model.booked:
+
+            return render_template(
+                "staff/staff_update_trek.html",
+                slot=slot,
+                error="Capacity cannot be less than the number of booked participants."
+            )
+
+        slot_model.capacity = new_capacity
+        slot_model.status = request.form["status"]
+
+        db.session.commit()
+
+        return redirect(url_for("staff_dashboard"))
 
     return render_template(
         "staff/staff_update_trek.html",
