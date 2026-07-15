@@ -10,7 +10,7 @@ A web application for managing trekking activities, participants, trek leaders, 
 - Trek schedules and itineraries
 - Staff assignment
 - Booking and approval workflow
-- Dashboard for admins and trek leaders
+- Dashboard for admins, users and staff
 
 ## Tech Stack
 
@@ -25,22 +25,27 @@ A web application for managing trekking activities, participants, trek leaders, 
 ``` text
 TrekMate/
 │
-├── app.py                     
-├── config.py                   
-├── models.py                  
+├── app.py                                      
+├── models.py      
+├── seed.py               
 ├── requirements.txt            
 ├── README.md                
-├── .gitignore                
+├── .gitignore   
+├── .env
 │
-├── instance/                  
-│   └── trekking.db             
+├── trekmate.db                              
 │
 ├── static/                            
 │   ├── images/
-│       ├── banner.png      
+│       ├── abc.png  
+│       ├── banner.png    
+│       ├── dawa.png   
+│       ├── ebc.png     
 │       ├── founder.png  
-│       ├── logo.png     
-│   │   └── 
+│       ├── kedarkantha.png   
+│       ├── lakpa.png   
+│       ├── logo.png   
+│       ├── nima.png     
 │
 ├── templates/                 
 │   ├── about.html               
@@ -48,11 +53,13 @@ TrekMate/
 │   ├── contact.html
 │   ├── difficulty.html
 │   ├── home.html
+│   ├── reset_password.html
 │   ├── terms.html
 │   ├── treks.html
 │   │
 │   ├── admin/
 │   │   ├── admin_add_trek.html
+│   │   ├── admin_bookings.html
 │   │   ├── admin_dashboard.html
 │   │   ├── admin_edit_trek.html
 │   │   ├── admin_login.html
@@ -76,19 +83,10 @@ TrekMate/
 │       ├── modify_booking.html
 │       ├── recover_username.html
 │       ├── register.html
-│       ├── reset_password.html
 │       ├── user_bookings.html
 │       └── user_dashboard.html
 │
-├── routes/                    
-│   ├── __init__.py
-│   ├── auth.py               
-│   ├── admin.py               
-│   ├── staff.py              
-│   └── user.py             
-│
 └── docs/                    
-    ├── ER_diagram.png
     ├── report.pdf
     └── wireframe.pdf
 ```
