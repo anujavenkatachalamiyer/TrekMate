@@ -5,7 +5,8 @@ from flask import (
     request,
     session,
     redirect,
-    url_for
+    url_for,
+    abort
 )
 from flask_sqlalchemy import SQLAlchemy
 from datetime import date
@@ -219,6 +220,13 @@ def book_slot(slot_id):
                 slot=slot_model,
                 error="Not enough slots available"
             )
+        
+        # check that bookings are only made to open slots and where capacity < booked
+        if slot_model.status != "Open":
+            abort(400)
+
+        if slot_model.booked >= slot_model.capacity:
+            abort(400)
 
         booking = Booking(
             user_id=session["user_id"],
@@ -436,6 +444,10 @@ def modify_booking(booking_id):
     if request.method == "POST":
 
         booking_model = Booking.query.get_or_404(booking_id)
+
+        # check that booking to be modified is not cancelled.
+        if booking_model.status == "Cancelled":
+            abort(400)
         slot = Slot.query.get_or_404(booking_model.slot_id)
 
         new_participants = int(request.form["participants"])
@@ -486,6 +498,10 @@ def cancel_booking(booking_id):
         booking_id=booking_id,
         user_id=session["user_id"]
     ).first_or_404()
+
+    # if booking is already cancelled, show error
+    if booking.status == "Cancelled":
+        abort(400)
 
     slot = Slot.query.get_or_404(booking.slot_id)
 
@@ -1032,7 +1048,6 @@ def admin_edit_trek(trek_id):
     if "admin_id" not in session:
         return redirect(url_for("admin_login"))
 
-    # Matching trek
     trek = (
         db.session.query(
             Trek.trek_id,
@@ -1049,7 +1064,9 @@ def admin_edit_trek(trek_id):
         .first()
     )
 
-    # Slots for the trek
+    if trek is None:
+        abort(404)
+
     slots = (
         db.session.query(
             Slot.slot_id,
@@ -1061,12 +1078,11 @@ def admin_edit_trek(trek_id):
             (Slot.capacity - Slot.booked).label("available_places"),
             Slot.status,
             Slot.employee_id
-    )
-    .filter_by(trek_id=trek_id)
-    .all()
+        )
+        .filter_by(trek_id=trek_id)
+        .all()
     )
 
-    # Approved staff for dropdown
     approved_staff = (
         db.session.query(
             Staff.employee_id,
@@ -1077,11 +1093,14 @@ def admin_edit_trek(trek_id):
         .all()
     )
 
+    has_slots = len(slots) > 0
+
     return render_template(
         "admin/admin_edit_trek.html",
         trek=trek,
         slots=slots,
-        approved_staff=approved_staff
+        approved_staff=approved_staff,
+        has_slots=has_slots
     )
 
 # 25.1 update trek in treks
@@ -1106,8 +1125,25 @@ def admin_update_trek(trek_id):
 
     return redirect(url_for("admin_edit_trek", trek_id=trek_id))
 
+# 25.2 - Delete trek
+@app.route("/admin/delete_trek/<int:trek_id>", methods=["POST"])
+def admin_delete_trek(trek_id):
 
-# 25.2 - Update existing slot in slots
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    # Safety check
+    if Slot.query.filter_by(trek_id=trek_id).first():
+        abort(400)
+
+    db.session.delete(trek)
+    db.session.commit()
+
+    return redirect(url_for("admin_treks"))
+
+# 25.3 - Update existing slot in slots
 @app.route("/admin/update_slot/<int:slot_id>", methods=["POST"])
 def admin_update_slot(slot_id):
 
@@ -1117,7 +1153,16 @@ def admin_update_slot(slot_id):
     slot = Slot.query.get_or_404(slot_id)
 
     slot.start_date = request.form["start_date"]
-    slot.capacity = int(request.form["capacity"])
+    # check capacity > booked
+    new_capacity = int(request.form["capacity"])
+
+    if new_capacity < slot.booked:
+        return redirect(url_for(
+            "admin_edit_trek",
+            trek_id=slot.trek_id
+        ))
+
+    slot.capacity = new_capacity
     slot.season = request.form["season"]
     slot.status = request.form["status"]
 
@@ -1129,7 +1174,7 @@ def admin_update_slot(slot_id):
 
     return redirect(url_for("admin_edit_trek", trek_id=slot.trek_id))
 
-# 25.3 - add new slot in slots
+# 25.4 - add new slot in slots
 @app.route("/admin/add_slot/<int:trek_id>", methods=["POST"])
 def admin_add_slot(trek_id):
 
@@ -1149,6 +1194,25 @@ def admin_add_slot(trek_id):
     )
 
     db.session.add(slot)
+    db.session.commit()
+
+    return redirect(url_for("admin_edit_trek", trek_id=trek_id))
+
+# 25.5 - delete slot
+@app.route("/admin/delete_slot/<int:slot_id>", methods=["POST"])
+def admin_delete_slot(slot_id):
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    slot = Slot.query.get_or_404(slot_id)
+
+    if slot.booked > 0:
+        abort(400)
+
+    trek_id = slot.trek_id
+
+    db.session.delete(slot)
     db.session.commit()
 
     return redirect(url_for("admin_edit_trek", trek_id=trek_id))
