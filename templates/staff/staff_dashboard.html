@@ -50,8 +50,12 @@
                         <a href="{{ url_for('staff_participants', slot_id=trek.slot_id) }}"
                         class="btn btn-secondary btn-sm">Participants</a>
 
-                        <a href="{{ url_for('staff_update_trek', slot_id=trek.slot_id) }}"
-                        class="btn btn-secondary btn-sm">Update Slot</a>
+                        {% if trek.status != "Completed" %}
+                            <a href="{{ url_for('staff_update_trek', slot_id=trek.slot_id) }}"
+                            class="btn btn-secondary btn-sm">
+                                Update Slot
+                            </a>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
