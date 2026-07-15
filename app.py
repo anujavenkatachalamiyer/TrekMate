@@ -358,14 +358,13 @@ def leave_review(booking_id):
         "user/leave_review.html",
         booking=booking
     )
-
-# 10 - users
+# 10 - User Login
 @app.route("/user/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
 
-        # Find the user
+        # Find user by username
         user = User.query.filter_by(
             username=request.form["username"]
         ).first()
@@ -375,13 +374,29 @@ def login():
             user.password_hash,
             request.form["password"]
         ):
-            # Save login session
-            session["user_id"] = user.user_id
 
-            # Redirect to dashboard
-            return redirect(url_for("user_dashboard"))
+            # Active users can login
+            if user.status == "Active":
 
-        # Login failed
+                session["user_id"] = user.user_id
+
+                return redirect(url_for("user_dashboard"))
+
+            # Blacklisted
+            if user.status == "Blacklisted":
+                return render_template(
+                    "user/login.html",
+                    error="Your account has been blacklisted. Please contact the administrator."
+                )
+
+            # Removed
+            if user.status == "Removed":
+                return render_template(
+                    "user/login.html",
+                    error="Your account has been removed."
+                )
+
+        # Invalid credentials
         return render_template(
             "user/login.html",
             error="Invalid username or password."
@@ -1342,7 +1357,7 @@ def admin_remove_user(user_id):
 
     user = User.query.get_or_404(user_id)
 
-    db.session.delete(user)
+    user.status = "Removed"
     db.session.commit()
 
     return redirect(url_for("admin_users"))
