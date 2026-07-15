@@ -727,36 +727,44 @@ def staff_logout():
     return redirect(url_for("staff_login"))
 
 # 19 - slots, treks, bookings, user
-@app.route("/staff/staff_participants")
-def staff_participants():
+@app.route("/staff/staff_participants/<int:slot_id>")
+def staff_participants(slot_id):
 
     if "employee_id" not in session:
         return redirect(url_for("staff_login"))
 
     participants = (
-    db.session.query(
-        Slot.slot_id,
-        Trek.trek_name,
-        Slot.start_date,
-        Booking.booking_id,
-        User.first_name,
-        User.last_name,
-        User.email,
-        User.phone,
-        Booking.participants,
-        Booking.emergency_contact,
-        Booking.emergency_phone,
-        Booking.food_preference,
-        Booking.offloading,
-        Booking.status
+        db.session.query(
+            Trek.trek_name,
+            Slot.slot_id,
+            Slot.start_date,
+            Slot.season,
+            Booking.booking_id,
+            User.first_name,
+            User.last_name,
+            User.email,
+            User.phone,
+            Booking.participants,
+            Booking.emergency_contact,
+            Booking.emergency_phone,
+            Booking.food_preference,
+            Booking.offloading,
+            Booking.status
+        )
+        .join(Trek, Slot.trek_id == Trek.trek_id)
+        .join(Booking, Slot.slot_id == Booking.slot_id)
+        .join(User, Booking.user_id == User.user_id)
+        .filter(
+            Slot.slot_id == slot_id,
+            Slot.employee_id == session["employee_id"]
+        )
+        .all()
     )
-    .join(Trek, Slot.trek_id == Trek.trek_id)
-    .join(Booking, Slot.slot_id == Booking.slot_id)
-    .join(User, Booking.user_id == User.user_id)
-    .filter(Slot.employee_id == session["employee_id"])
-    .all()
-)
-    return render_template("staff/staff_participants.html", participants=participants)
+
+    return render_template(
+        "staff/staff_participants.html",
+        participants=participants
+    )
 
 # 20 - staff
 from werkzeug.security import generate_password_hash
