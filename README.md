@@ -85,10 +85,6 @@ TrekMate/
 │       ├── register.html
 │       ├── user_bookings.html
 │       └── user_dashboard.html
-│
-└── docs/                    
-    ├── report.pdf
-    └── wireframe.pdf
 ```
 
 ## Installation
