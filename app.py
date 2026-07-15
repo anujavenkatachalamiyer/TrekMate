@@ -683,35 +683,50 @@ def staff_dashboard():
         treks=treks
     )
 
-# 18- staff
+# 18 - Staff Login
 @app.route("/staff/login", methods=["GET", "POST"])
 def staff_login():
 
     if request.method == "POST":
 
-        # Get staff object using username
+        # Get staff by username
         staff = Staff.query.filter_by(
             username=request.form["username"]
         ).first()
 
-        # Check password
+        # Check username and password
         if staff and check_password_hash(
             staff.password_hash,
             request.form["password"]
         ):
 
-            # Only approved staff can login - redirect to staff_login
-            if staff.status != "Approved":
+            # Pending approval
+            if staff.status == "Pending":
                 return render_template(
                     "staff/staff_login.html",
-                    error="Pending Approval"
+                    error="Your application is awaiting administrator approval."
                 )
 
-            # Store session
-            session["employee_id"] = staff.employee_id
+            # Blacklisted
+            if staff.status == "Blacklisted":
+                return render_template(
+                    "staff/staff_login.html",
+                    error="Your staff account has been blacklisted. Please contact the administrator."
+                )
 
-            # Redirect to dashboard
-            return redirect(url_for("staff_dashboard"))
+            # Removed
+            if staff.status == "Removed":
+                return render_template(
+                    "staff/staff_login.html",
+                    error="Your staff account has been removed."
+                )
+
+            # Approved staff
+            if staff.status == "Approved":
+
+                session["employee_id"] = staff.employee_id
+
+                return redirect(url_for("staff_dashboard"))
 
         return render_template(
             "staff/staff_login.html",
@@ -963,7 +978,6 @@ def admin_add_trek():
             region=request.form["region"],
             duration=int(request.form["duration"]),
             difficulty=request.form["difficulty"],
-            season=request.form["season"],
             itinerary=request.form["itinerary"],
             image=request.form["image"] or None,
             status=request.form["status"]
@@ -1014,7 +1028,6 @@ def admin_edit_trek(trek_id):
             Trek.difficulty,
             Trek.image,
             Trek.itinerary,
-            Trek.season,
             Trek.status
         )
         .filter_by(trek_id=trek_id)
@@ -1072,7 +1085,6 @@ def admin_update_trek(trek_id):
     trek.difficulty = request.form["difficulty"]
     trek.image = request.form["image"]
     trek.itinerary = request.form["itinerary"]
-    trek.season = request.form["season"]
     trek.status = request.form["status"]
 
     db.session.commit()
@@ -1091,6 +1103,7 @@ def admin_update_slot(slot_id):
 
     slot.start_date = request.form["start_date"]
     slot.capacity = int(request.form["capacity"])
+    slot.season = request.form["season"]
     slot.status = request.form["status"]
 
     employee = request.form["employee_id"]
@@ -1115,6 +1128,7 @@ def admin_add_slot(trek_id):
         start_date=request.form["start_date"],
         capacity=int(request.form["capacity"]),
         booked=0,
+        season=request.form["season"],
         status=request.form["status"],
         employee_id=employee if employee else None
     )
@@ -1154,12 +1168,13 @@ def admin_login():
 
     return render_template("admin/admin_login.html")
 
+# 27. admin logout
 @app.route("/admin/logout")
 def admin_logout():
     session.pop("admin_id", None)
     return redirect(url_for("admin_login"))
 
-# 27 - staff
+# 28 - staff
 @app.route("/admin/admin_staff")
 def admin_staff():
 
@@ -1188,7 +1203,7 @@ def admin_staff():
         approved_staff=approved_staff
     )
 
-# 27.1 - approve staff - assigned employee id and status changed to approved
+# 28.1 - approve staff - assigned employee id and status changed to approved
 @app.route("/admin/approve_staff/<int:staff_id>", methods=["POST"])
 def admin_approve_staff(staff_id):
 
@@ -1204,7 +1219,7 @@ def admin_approve_staff(staff_id):
 
     return redirect(url_for("admin_staff"))
 
-# 27.2 - reject staff - deleted from staff
+# 28.2 - reject staff - deleted from staff
 @app.route("/admin/reject_staff/<int:staff_id>", methods=["POST"])
 def admin_reject_staff(staff_id):
 
@@ -1218,7 +1233,7 @@ def admin_reject_staff(staff_id):
 
     return redirect(url_for("admin_staff"))
 
-# 27.3 - remove staff - deleted from staff
+# 28.3 - remove staff - deleted from staff
 @app.route("/admin/remove_staff/<int:staff_id>", methods=["POST"])
 def admin_remove_staff(staff_id):
 
@@ -1227,12 +1242,12 @@ def admin_remove_staff(staff_id):
 
     staff = Staff.query.get_or_404(staff_id)
 
-    db.session.delete(staff)
+    staff.status = "Removed"
     db.session.commit()
 
     return redirect(url_for("admin_staff"))
 
-# 27.4 - blacklist staff - remove from staff
+# 28.4 - blacklist staff - remove from staff
 @app.route("/admin/blacklist_staff/<int:staff_id>", methods=["POST"])
 def admin_blacklist_staff(staff_id):
 
@@ -1248,7 +1263,7 @@ def admin_blacklist_staff(staff_id):
     return redirect(url_for("admin_staff"))
 
 
-# 28 - treks
+# 29 - treks
 @app.route("/admin/admin_treks")
 def admin_treks():
 
@@ -1265,7 +1280,6 @@ def admin_treks():
             Trek.region,
             Trek.duration,
             Trek.difficulty,
-            Trek.season,
             Trek.status
         )
     )
@@ -1282,7 +1296,7 @@ def admin_treks():
         treks=treks
     )
 
-# 29 - user
+# 30 - user
 @app.route("/admin/admin_users")
 def admin_users():
 
@@ -1312,12 +1326,14 @@ def admin_users():
             )
         )
 
+    users = users.all()
+
     return render_template(
         "admin/admin_users.html",
         users=users
     )
 
-# 29.1 - remove user - delete from users
+# 30.1 - remove user - delete from users
 @app.route("/admin/remove_user/<int:user_id>", methods=["POST"])
 def admin_remove_user(user_id):
 
@@ -1331,7 +1347,7 @@ def admin_remove_user(user_id):
 
     return redirect(url_for("admin_users"))
 
-# 29.2 - blacklist user - change status in users
+# 30.2 - blacklist user - change status in users
 @app.route("/admin/blacklist_user/<int:user_id>", methods=["POST"])
 def admin_blacklist_user(user_id):
 
@@ -1347,7 +1363,7 @@ def admin_blacklist_user(user_id):
     return redirect(url_for("admin_users"))
 
 
-# 20. Admin view bookings
+# 31. Admin view bookings
 @app.route("/admin/bookings")
 def admin_bookings():
 
