@@ -4,179 +4,385 @@
 
 {% block content %}
 
-    <h2 class="mb-4">Edit Trek</h2>
+<h2 class="mb-4">Edit Trek</h2>
 
-    <section class="mb-4">
-        <h3>Trek Information</h3>
-        <div class="row">
-            <div class="col-md-6">
-                <form action="{{ url_for('admin_update_trek', trek_id=trek.trek_id) }}" method="post">
+<section class="mb-4">
+    <h3>Trek Information</h3>
 
-                    <div class="mb-3">
-                        <label class="form-label">Trek Name</label>
-                        <input type="text" name="trek_name" value="{{ trek.trek_name }}" class="form-control" required>
-                    </div>
+    <div class="row">
+        <div class="col-md-6">
 
-                    <div class="mb-3">
-                        <label class="form-label">Country</label>
-                        <input type="text" name="country" value="{{ trek.country }}" class="form-control" required>
-                    </div>
+            <form action="{{ url_for('admin_update_trek', trek_id=trek.trek_id) }}" method="post">
 
-                    <div class="mb-3">
-                        <label class="form-label">Region</label>
-                        <input type="text" name="region" value="{{ trek.region }}" class="form-control" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Duration (Days)</label>
-                        <input type="number" name="duration" value="{{ trek.duration }}" class="form-control" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Difficulty</label>
-                        <select name="difficulty" class="form-select">
-                            <option value="Easy" {% if trek.difficulty == 'Easy' %}selected{% endif %}>Easy</option>
-                            <option value="Moderate" {% if trek.difficulty == 'Moderate' %}selected{% endif %}>Moderate</option>
-                            <option value="Difficult" {% if trek.difficulty == 'Difficult' %}selected{% endif %}>Difficult</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Season</label>
-                        <select name="season" class="form-select">
-                            <option value="Spring" {% if trek.season == "Spring" %}selected{% endif %}>Spring</option>
-                            <option value="Summer" {% if trek.season == "Summer" %}selected{% endif %}>Summer</option>
-                            <option value="Autumn" {% if trek.season == "Autumn" %}selected{% endif %}>Autumn</option>
-                            <option value="Winter" {% if trek.season == "Winter" %}selected{% endif %}>Winter</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Image Filename</label>
-                        <input type="text" name="image" value="{{ trek.image }}" class="form-control">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Itinerary</label>
-                        <textarea name="itinerary" rows="8" class="form-control">{{ trek.itinerary }}</textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Status</label>
-                        <select name="status" class="form-select">
-                            <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
-                            <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
-                            <option value="Cancelled" {% if trek.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn btn-dark">Update Trek</button>
-
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <hr>
-
-    <section class="mb-4">
-        <h3>Slots</h3>
-
-        {% if slots %}
-            {% for slot in slots %}
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <form action="{{ url_for('admin_update_slot', slot_id=slot.slot_id) }}" method="post">
-
-                        <h4>Slot ID: {{ slot.slot_id }}</h4>
-
-                        <div class="mb-3">
-                            <label class="form-label">Start Date</label>
-                            <input type="date" name="start_date" value="{{ slot.start_date }}" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Capacity</label>
-                            <input type="number" name="capacity" value="{{ slot.capacity }}" min="1" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <select name="status" class="form-select">
-                                <option value="Open" {% if slot.status == 'Open' %}selected{% endif %}>Open</option>
-                                <option value="Closed" {% if slot.status == 'Closed' %}selected{% endif %}>Closed</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Staff (Employee ID)</label>
-                            <select name="employee_id" class="form-select">
-                                <option value="">Unassigned</option>
-                                {% for staff in approved_staff %}
-                                <option value="{{ staff.employee_id }}" {% if slot.employee_id == staff.employee_id %}selected{% endif %}>
-                                    {{ staff.employee_id }} - {{ staff.first_name }} {{ staff.last_name }}
-                                </option>
-                                {% endfor %}
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-dark">Update Slot</button>
-
-                    </form>
+                <div class="mb-3">
+                    <label class="form-label">Trek Name</label>
+                    <input type="text"
+                           name="trek_name"
+                           value="{{ trek.trek_name }}"
+                           class="form-control"
+                           required>
                 </div>
-            </div>
-            <hr>
-            {% endfor %}
-        {% else %}
-            <p>No slots have been created for this trek.</p>
-        {% endif %}
 
-    </section>
+                <div class="mb-3">
+                    <label class="form-label">Country</label>
+                    <input type="text"
+                           name="country"
+                           value="{{ trek.country }}"
+                           class="form-control"
+                           required>
+                </div>
 
-    <section class="mb-4">
-        <h3>Add New Slot</h3>
-        <div class="row">
+                <div class="mb-3">
+                    <label class="form-label">Region</label>
+                    <input type="text"
+                           name="region"
+                           value="{{ trek.region }}"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Duration (Days)</label>
+                    <input type="number"
+                           name="duration"
+                           value="{{ trek.duration }}"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Difficulty</label>
+                    <select name="difficulty" class="form-select">
+
+                        <option value="Easy"
+                            {% if trek.difficulty == "Easy" %}selected{% endif %}>
+                            Easy
+                        </option>
+
+                        <option value="Moderate"
+                            {% if trek.difficulty == "Moderate" %}selected{% endif %}>
+                            Moderate
+                        </option>
+
+                        <option value="Difficult"
+                            {% if trek.difficulty == "Difficult" %}selected{% endif %}>
+                            Difficult
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Season</label>
+
+                    <select name="season" class="form-select">
+
+                        <option value="Spring"
+                            {% if trek.season == "Spring" %}selected{% endif %}>
+                            Spring
+                        </option>
+
+                        <option value="Summer"
+                            {% if trek.season == "Summer" %}selected{% endif %}>
+                            Summer
+                        </option>
+
+                        <option value="Autumn"
+                            {% if trek.season == "Autumn" %}selected{% endif %}>
+                            Autumn
+                        </option>
+
+                        <option value="Winter"
+                            {% if trek.season == "Winter" %}selected{% endif %}>
+                            Winter
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image Filename</label>
+                    <input type="text"
+                           name="image"
+                           value="{{ trek.image }}"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Itinerary</label>
+                    <textarea name="itinerary"
+                              rows="8"
+                              class="form-control">{{ trek.itinerary }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="Open"
+                            {% if trek.status == "Open" %}selected{% endif %}>
+                            Open
+                        </option>
+
+                        <option value="Closed"
+                            {% if trek.status == "Closed" %}selected{% endif %}>
+                            Closed
+                        </option>
+
+                        <option value="Cancelled"
+                            {% if trek.status == "Cancelled" %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-dark">
+                    Update Trek
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+<hr>
+
+<section class="mb-4">
+
+    <h3>Slots</h3>
+
+    {% if slots %}
+
+        {% for slot in slots %}
+
+        <div class="row mb-4">
+
             <div class="col-md-6">
-                <form action="{{ url_for('admin_add_slot', trek_id=trek.trek_id) }}" method="post">
+
+                <form action="{{ url_for('admin_update_slot', slot_id=slot.slot_id) }}"
+                      method="post">
+
+                    <h4>Slot ID: {{ slot.slot_id }}</h4>
 
                     <div class="mb-3">
                         <label class="form-label">Start Date</label>
-                        <input type="date" name="start_date" class="form-control" required>
+                        <input type="date"
+                               name="start_date"
+                               value="{{ slot.start_date }}"
+                               class="form-control"
+                               required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Capacity</label>
-                        <input type="number" name="capacity" min="1" class="form-control" required>
+                        <input type="number"
+                               name="capacity"
+                               value="{{ slot.capacity }}"
+                               min="{{ slot.booked }}"
+                               class="form-control"
+                               required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Status</label>
+
                         <select name="status" class="form-select">
-                            <option value="Open">Open</option>
-                            <option value="Closed">Closed</option>
+
+                            <option value="Open"
+                                {% if slot.status == "Open" %}selected{% endif %}>
+                                Open
+                            </option>
+
+                            <option value="Closed"
+                                {% if slot.status == "Closed" %}selected{% endif %}>
+                                Closed
+                            </option>
+
+                            <option value="Completed"
+                                {% if slot.status == "Completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+
                         </select>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Staff (Employee ID)</label>
+
                         <select name="employee_id" class="form-select">
+
                             <option value="">Unassigned</option>
+
                             {% for staff in approved_staff %}
-                            <option value="{{ staff.employee_id }}">
-                                {{ staff.employee_id }} - {{ staff.first_name }} {{ staff.last_name }}
+
+                            <option value="{{ staff.employee_id }}"
+                                {% if slot.employee_id == staff.employee_id %}selected{% endif %}>
+
+                                {{ staff.employee_id }} -
+                                {{ staff.first_name }} {{ staff.last_name }}
+
                             </option>
+
                             {% endfor %}
+
                         </select>
+
                     </div>
 
-                    <button type="submit" class="btn btn-dark">Add Slot</button>
+                    {% if slot.status != "Completed" %}
+
+                    <button type="submit" class="btn btn-dark">
+                        Update Slot
+                    </button>
+
+                    {% endif %}
 
                 </form>
-            </div>
-        </div>
-    </section>
 
-    <hr>
-    <p><a href="{{ url_for('admin_treks') }}">Back to Manage Treks</a></p>
+                {% if slot.booked == 0 %}
+
+                <form action="{{ url_for('admin_delete_slot', slot_id=slot.slot_id) }}"
+                      method="post"
+                      class="mt-2">
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('Delete this slot?');">
+
+                        Delete Slot
+
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No slots have been created for this trek.</p>
+
+    {% endif %}
+
+</section>
+
+{% if trek.status != "Cancelled" %}
+
+<section class="mb-4">
+
+    <h3>Add New Slot</h3>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form action="{{ url_for('admin_add_slot', trek_id=trek.trek_id) }}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="date"
+                           name="start_date"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Capacity</label>
+                    <input type="number"
+                           name="capacity"
+                           min="1"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Staff (Employee ID)</label>
+
+                    <select name="employee_id" class="form-select">
+
+                        <option value="">Unassigned</option>
+
+                        {% for staff in approved_staff %}
+
+                        <option value="{{ staff.employee_id }}">
+                            {{ staff.employee_id }} -
+                            {{ staff.first_name }} {{ staff.last_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="btn btn-dark">
+                    Add Slot
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<hr>
+
+{% if not has_slots %}
+
+<form action="{{ url_for('admin_delete_trek', trek_id=trek.trek_id) }}"
+      method="post"
+      class="mb-3">
+
+    <button type="submit"
+            class="btn btn-danger"
+            onclick="return confirm('Delete this trek?');">
+
+        Delete Trek
+
+    </button>
+
+</form>
+
+{% else %}
+
+<p class="text-muted">
+    Trek cannot be deleted while it still has slots.
+</p>
+
+{% endif %}
+
+<hr>
+
+<p>
+    <a href="{{ url_for('admin_treks') }}">
+        Back to Manage Treks
+    </a>
+</p>
 
 {% endblock %}
